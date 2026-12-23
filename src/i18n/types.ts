@@ -71,6 +71,75 @@ export type DemonstrationItem = { slug: string; title: string; desc: string };
 export type EquipmentGroup = { category: string; items: { label: string; value: string }[] };
 export type ServiceOption = { value: string; label: string };
 
+/* -------------------------------------------------------------------------- */
+/* V13 — competitive upgrade (see docs/upgrade/ANALYSIS.md)                    */
+/*                                                                             */
+/* Same contract discipline as V11/V12: every new visitor-facing string is a   */
+/* typed dictionary field, in all three languages, so no component can ever    */
+/* hard-code copy. Nothing here authorises a new CLAIM — the blocks these      */
+/* strings feed are explicitly restricted to verified company data (README     */
+/* "Factual rules"): no review, no client, no statistic, no price, no RC       */
+/* number in the marketing flow.                                               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Transparency band. The honest counterpart of a competitor's review wall:
+ * FEL DRONE publishes what it can prove and states plainly what it refuses to
+ * claim without evidence. Values are NOT part of this type — they come from
+ * `data/company.ts` and the existing `legal`/`place` fields, so no registry
+ * value is ever duplicated (or leaked into the marketing flow).
+ */
+export type CredentialsCopy = {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  factsTitle: string;
+  publishTitle: string;
+  publish: string[];
+  refuseTitle: string;
+  refuse: string[];
+  afterTitle: string;
+  after: string[];
+  legalCta: string;
+  note: string;
+};
+
+/** One assisted-selection need. `id` is language-independent and is the key
+ *  of the need → service mapping in `src/data/finder.ts`. */
+export type FinderNeed = { id: string; label: string; hint: string };
+/** Who carries the need — refines the wording of the recommendation only. */
+export type FinderContext = { id: string; label: string };
+
+export type ServiceFinderCopy = {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  aria: string;
+  questionNeed: string;
+  questionContext: string;
+  /** Step indicator, e.g. (1, 2) → "Question 1 sur 2". */
+  stepLabel: (n: number, total: number) => string;
+  pickHint: string;
+  needs: FinderNeed[];
+  contexts: FinderContext[];
+  resultTitle: string;
+  resultBody: string;
+  /** Keyed by `FinderContext.id` — one honest framing per context. */
+  contextNote: Record<string, string>;
+  alsoTitle: string;
+  resetCta: string;
+};
+
+/** Quick-fill for the quote form's wilaya field. `value` is ALWAYS the Latin
+ *  registry spelling in every language — like `Service.apiValue`, data bound
+ *  for the request register stays canonical so triage never has to normalise
+ *  it; only the visible `label` is translated. */
+export type WilayaQuick = {
+  label: string;
+  note: string;
+  suggestions: { label: string; value: string }[];
+};
+
 /** Alternative text for every photograph used by the site. */
 export type MediaAlts = {
   hero: string;
@@ -115,6 +184,13 @@ export type RoutesCopy = {
     ctaBody: string;
     relatedTitle: string;
     backHome: string;
+    /** V13 — service detail page: at-a-glance sheet + secondary CTAs. */
+    sheetTitle: string;
+    sheetPole: string;
+    sheetPriority: string;
+    sheetCoverage: string;
+    sheetSteps: string;
+    faqCta: string;
   };
   services: { meta: MetaCopy;
     eyebrow: string;
@@ -184,6 +260,8 @@ export type Dictionary = {
     languageAria: string;
     /** Accessible label of the services menu trigger. */
     servicesMenu: string;
+    /** V13 — accessible label of the persistent small-screen action dock. */
+    dockAria: string;
   };
 
   hero: {
@@ -279,6 +357,12 @@ export type Dictionary = {
 
   sectors: Sector[];
 
+  /** V13 — transparency band (verified facts + the claims we refuse to make). */
+  credentials: CredentialsCopy;
+
+  /** V13 — assisted service selection ("quelle prestation pour quel besoin ?"). */
+  finder: ServiceFinderCopy;
+
   /** V12 — real routes: one block of copy per page, in every language. */
   routes: RoutesCopy;
 
@@ -328,6 +412,10 @@ export type Dictionary = {
       submitting: string;
       footnote: string;
       options: ServiceOption[];
+      /** V13 — wilaya quick-fill chips (values stay canonical Latin). */
+      wilayaQuick: WilayaQuick;
+      /** V13 — one reassurance line at the decision point, above submit. */
+      reassure: string;
       errors: {
         nameRequired: string;
         nameLength: string;

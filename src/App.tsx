@@ -3,6 +3,7 @@ import { RouterProvider, useRouter } from "./router";
 import Header from "./components/Header";
 import LegalNotice from "./components/LegalNotice";
 import Footer from "./components/Footer";
+import MobileActionDock from "./components/MobileActionDock";
 import HomePage from "./pages/HomePage";
 import ServicesIndexPage from "./pages/ServicesIndexPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
@@ -56,6 +57,11 @@ function Shell() {
       </main>
       <LegalNotice />
       <Footer />
+      {/* V13 — the conversion action stays one tap away on a phone. Rendered
+          after the footer and below the mobile sheet in stacking order
+          (z-30 < z-40 < z-50), so opening the menu covers it instead of
+          stacking two quote buttons. Desktop is untouched (`lg:hidden`). */}
+      <MobileActionDock />
     </div>
   );
 }

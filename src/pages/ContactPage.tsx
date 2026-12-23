@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import QuoteForm from "../components/QuoteForm";
 import Reveal from "../components/Reveal";
@@ -7,6 +7,7 @@ import { PATHS } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
+import { breadcrumbNode } from "../router/jsonld";
 
 /**
  * `/contact` — the contact route.
@@ -25,7 +26,19 @@ export default function ContactPage() {
   const t = dict.routes.contact;
   const c = dict.routes.common;
   const ct = dict.contact;
-  usePageMeta({ title: t.meta.title, description: t.meta.description, path: PATHS.contact });
+  usePageMeta({
+    title: t.meta.title,
+    description: t.meta.description,
+    path: PATHS.contact,
+    // V13 — the route states its own position in the site: the same
+    // trail PageHeader prints below (Home › this page).
+    jsonLd: [
+      breadcrumbNode([
+        { name: dict.routes.common.home, path: "/" },
+        { name: t.title },
+      ]),
+    ],
+  });
 
   const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
     ct.whatsappMessage("", ""),
@@ -76,10 +89,9 @@ export default function ContactPage() {
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <Link
             to={PATHS.devis}
-            className="group inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white shadow-[0_16px_32px_-18px_rgba(14,31,48,0.65)] transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
+            className="inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
           >
             {c.quoteCta}
-            <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
           </Link>
           <a
             href={`tel:${company.phoneHref}`}
@@ -133,7 +145,7 @@ export default function ContactPage() {
                 })}
               </ul>
 
-              <Reveal delay={80}>
+              <Reveal>
                 <div className="no-print mt-10 aspect-[4/3] w-full overflow-hidden border border-line grayscale transition-[filter] duration-500 hover:grayscale-0">
                   <iframe
                     title={ct.mapTitle}

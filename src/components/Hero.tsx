@@ -1,5 +1,4 @@
-import { ArrowRight, PhoneCall, MessageCircle } from "lucide-react";
-import Reveal from "./Reveal";
+import { PhoneCall, MessageCircle } from "lucide-react";
 import { company } from "../data/company";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
@@ -7,14 +6,40 @@ import { useDict } from "../i18n";
 import { heroImage } from "../lib/images";
 
 /**
- * Hero — first viewport, white-first premium aviation.
- * V11: every string, the WhatsApp prefill and the image alternative text come
- * from the active dictionary; the phone number and the company identity stay
- * language-independent values from `data/company.ts`.
+ * Hero — the survey plate.
+ *
+ * V14 art direction (docs/upgrade/DESIGN.md). The hero is the one place the
+ * page spends boldness, and it opens with what is most characteristic of the
+ * subject rather than with a generic banner: a *georeferenced frame*. The
+ * photograph sits in a hard 1px ink plate with two opposing registration
+ * corners, and the plate's own foot carries a real datum — the company's Plus
+ * Code and locality — so the structure encodes information instead of
+ * decorating. The headline breaks across the mark's own 45° shear.
+ *
+ * Removed against the adopted skill's tell list, with evidence:
+ *  - five stacked fade-and-slide `Reveal`s (the "per-element entrance" default)
+ *    → ONE orchestrated load animation, `.hero-stage` + `data-i`, transform and
+ *    opacity only, staggered in CSS, disabled for `prefers-reduced-motion` and
+ *    for print, and built on `backwards` fill so the content is visible even
+ *    if animations never run;
+ *  - the `→` appended to the primary CTA — the label already says what
+ *    happens, and the arrow is the most repeated generated tell there is;
+ *  - the decorative gradient wash over the image (the caption lives outside it,
+ *    so nothing needs a scrim to stay legible);
+ *  - the soft drop shadow under the button, against a brand that is one flat
+ *    ink with no 3D;
+ *  - the uppercase micro-labels on the sector rail and the `PHONE — label`
+ *    em-dash meta string.
+ *
+ * Untouched, deliberately: `id="accueil"` (a legacy anchor must keep
+ * resolving), `aria-label`, every string from the active dictionary, the
+ * language-independent registry values, `rc` (never rendered outside the legal
+ * notice), the `tel:` and WhatsApp links with their prefills, and the image's
+ * intrinsic `width`/`height`, `loading="eager"` and `fetchPriority="high"`.
  */
 export default function Hero() {
   const dict = useDict();
-  const { hero } = dict;
+  const { hero, place } = dict;
 
   const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
     hero.whatsappMessage,
@@ -24,77 +49,80 @@ export default function Hero() {
     <section
       id="accueil"
       aria-label={hero.aria}
-      className="relative overflow-hidden bg-paper pb-20 pt-[calc(var(--header-h)+4.5rem)] lg:pb-24 lg:pt-[calc(var(--header-h)+7rem)]"
+      className="hero-stage relative overflow-hidden bg-paper pb-20 pt-[calc(var(--header-h)+4rem)] lg:pb-28 lg:pt-[calc(var(--header-h)+6.5rem)]"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-x-10 gap-y-16 px-6 lg:grid-cols-12 lg:px-12">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-x-12 gap-y-14 px-6 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-7">
-          <Reveal>
-            <div className="mb-7 flex items-start gap-3">
-              <span className="mt-2 h-px w-8 shrink-0 bg-signal-600" aria-hidden="true" />
-              <p className="max-w-md text-[13px] leading-relaxed text-ink-soft sm:text-[14px]">
-                {hero.eyebrow}
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <h1 className="font-display text-[2.4rem] leading-[1.05] font-semibold tracking-[-0.02em] text-navy-900 sm:text-[3rem] lg:text-[3.5rem]">
-              {hero.titleTop}
-              <br className="hidden sm:block" /> {hero.titleBottom}
-            </h1>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-ink-soft">
-              {hero.body(company)}
+          <div data-i="1" className="mb-7 flex items-start gap-3.5">
+            <span className="tick-rule mt-[7px] text-signal-600" aria-hidden="true" />
+            <p className="max-w-md text-[13.5px] leading-relaxed text-ink-soft sm:text-[14.5px]">
+              {hero.eyebrow}
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={240}>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link
-                to={PATHS.devis}
-                className="group inline-flex w-full items-center justify-center gap-2.5 bg-navy-900 px-8 py-4 text-[14px] font-medium tracking-wide text-white shadow-[0_18px_36px_-18px_rgba(14,31,48,0.7)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-navy-800 hover:shadow-[0_22px_40px_-18px_rgba(14,31,48,0.75)] active:translate-y-px sm:w-auto"
-              >
-                {hero.ctaPrimary}
-                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
-              </Link>
-              <Link
-                to={PATHS.services}
-                className="inline-flex w-full items-center justify-center border border-line-strong bg-white px-8 py-4 text-[14px] font-medium tracking-wide text-navy-900 transition-[border-color,background-color] duration-200 hover:border-navy-900 hover:bg-paper active:translate-y-px sm:w-auto"
-              >
-                {hero.ctaSecondary}
-              </Link>
-            </div>
-          </Reveal>
+          <h1
+            data-i="2"
+            className="font-display text-[clamp(2.3rem,6.4vw,4.35rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-navy-900"
+          >
+            {/* Each line is its own block, and the whitespace text node between
+                them is kept on purpose: JSX drops newline-only gaps, which would
+                hand assistive tech and every text extractor one glued word
+                ("aériensexploités"). The space collapses to nothing visually
+                because both siblings are blocks and the shear is `display:block`. */}
+            <span className="block">{hero.titleTop}</span>
+            <span className="hero-shear" aria-hidden="true" />{" "}
+            <span className="block">{hero.titleBottom}</span>
+          </h1>
 
-          <Reveal delay={300}>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+          <p data-i="3" className="mt-7 max-w-xl text-[16.5px] leading-[1.62] text-ink-soft">
+            {hero.body(company)}
+          </p>
+
+          <div data-i="4" className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <Link
+              to={PATHS.devis}
+              className="inline-flex w-full min-h-[3.25rem] items-center justify-center bg-navy-900 px-8 py-4 text-[14.5px] font-medium text-white transition-colors duration-200 hover:bg-navy-800 active:translate-y-px sm:w-auto"
+            >
+              {hero.ctaPrimary}
+            </Link>
+            <Link
+              to={PATHS.services}
+              className="inline-flex w-full min-h-[3.25rem] items-center justify-center border border-navy-900/30 px-8 py-4 text-[14.5px] font-medium text-navy-900 transition-colors duration-200 hover:border-navy-900 hover:bg-white active:translate-y-px sm:w-auto"
+            >
+              {hero.ctaSecondary}
+            </Link>
+          </div>
+
+          <div data-i="5" className="mt-9 border-t border-line pt-6">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <a
                 href={`tel:${company.phoneHref}`}
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-soft transition-colors hover:text-navy-900"
+                className="inline-flex items-baseline gap-2.5 text-[14px] font-medium text-navy-900 transition-colors hover:text-navy-700"
               >
-                <PhoneCall size={15} className="text-signal-600" aria-hidden="true" />
-                <span dir="ltr">{company.phone}</span> — {hero.phoneLabel}
+                <PhoneCall size={15} className="self-center text-signal-600" aria-hidden="true" />
+                <span dir="ltr" className="tabular-nums">
+                  {company.phone}
+                </span>
+                <span className="text-[12.5px] font-normal text-mute">{hero.phoneLabel}</span>
               </a>
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-soft transition-colors hover:text-navy-900"
+                className="inline-flex items-center gap-2.5 text-[14px] font-medium text-navy-900 transition-colors hover:text-navy-700"
               >
                 <MessageCircle size={15} className="text-signal-600" aria-hidden="true" />
                 {hero.whatsapp}
               </a>
             </div>
-            <p className="mt-3 text-[11.5px] leading-relaxed text-mute">{hero.verifiedNote}</p>
-          </Reveal>
+            <p className="mt-2.5 text-[11.5px] leading-relaxed text-mute">{hero.verifiedNote}</p>
+          </div>
         </div>
 
         <div className="relative lg:col-span-5">
-          <Reveal delay={120}>
-            <figure className="relative">
-              <div className="relative aspect-[16/11] w-full overflow-hidden bg-navy-900 sm:aspect-[4/3] lg:aspect-[4/5] lg:h-full lg:min-h-[540px]">
+          <figure data-i="3" className="relative">
+            <div className="survey-plate">
+              <div className="relative aspect-[16/11] w-full overflow-hidden bg-navy-900 sm:aspect-[4/3] lg:aspect-[4/5] lg:min-h-[520px]">
                 <img
                   src={heroImage.src}
                   srcSet={heroImage.srcSet}
@@ -107,32 +135,45 @@ export default function Hero() {
                   fetchPriority="high"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent" aria-hidden="true" />
               </div>
-              <figcaption className="mt-3 text-[11.5px] leading-snug text-mute">
-                {hero.figcaption}
-              </figcaption>
-            </figure>
-          </Reveal>
+              {/* The plate's foot: a real datum, not a caption bar. The Plus
+                  Code is a Latin identifier and stays LTR inside Arabic. */}
+              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 bg-white px-4 py-3">
+                <span
+                  dir="ltr"
+                  className="font-display text-[13px] font-semibold tracking-[0.02em] text-navy-900 tabular-nums"
+                >
+                  {company.plusCode}
+                </span>
+                <span className="text-[12px] text-mute">{place.placeName}</span>
+                <span className="tick-rule text-signal-600" aria-hidden="true" />
+              </div>
+            </div>
+            <figcaption className="mt-3 text-[11.5px] leading-snug text-mute">
+              {hero.figcaption}
+            </figcaption>
+          </figure>
         </div>
       </div>
 
-      <Reveal delay={200}>
-        <div className="mx-auto mt-20 max-w-[1400px] border-t border-line px-6 lg:px-12">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:grid-cols-4">
-            {dict.sectors.map((sector) => (
-              <div key={sector.label} className="border-s border-line ps-5">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-mute">
-                  {sector.label}
-                </dt>
-                <dd className="mt-2 text-[14px] font-semibold leading-snug tracking-tight text-navy-900">
-                  {sector.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Reveal>
+      <div
+        data-i="6"
+        className="mx-auto mt-16 max-w-[1400px] border-t border-line px-6 lg:mt-20 lg:px-12"
+      >
+        <dl className="grid grid-cols-1 gap-x-10 gap-y-8 py-9 sm:grid-cols-2 lg:grid-cols-4">
+          {dict.sectors.map((sector) => (
+            <div key={sector.label}>
+              <dt className="flex items-center gap-3 text-[13.5px] font-semibold text-navy-900">
+                <span className="tick-rule text-signal-600" aria-hidden="true" />
+                {sector.label}
+              </dt>
+              <dd className="mt-2 text-[13px] leading-snug text-ink-soft ps-[54px]">
+                {sector.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

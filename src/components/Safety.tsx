@@ -8,6 +8,15 @@ import { safetyImage } from "../lib/images";
  * as a register change, not as an aesthetic. Claims stay strictly at the level
  * the company's own positioning supports: certified remote pilots,
  * plan-before-fly, structured supervision. Imagery is UAV ground operations.
+ *
+ * V14 art direction (docs/upgrade/DESIGN.md §2). The `S.1 / S.2 / S.3`
+ * references stay: in a safety document those are clause designations that can
+ * be pointed at, not an invented order. What goes is the gradient wash over the
+ * photograph — the caption now sits under the frame instead of on top of it, so
+ * the image needs no scrim to stay legible — and the frame itself becomes the
+ * survey plate in its dark variant, which keeps the device a system. The three
+ * staggered reveals collapse into one.
+ *
  * V11: standards and captions come from the active dictionary.
  */
 export default function Safety() {
@@ -31,10 +40,10 @@ export default function Safety() {
               lede={t.lede}
             />
 
-            <dl className="mt-12">
-              {t.standards.map((item, i) => (
-                <Reveal key={item.n} delay={i * 90}>
-                  <div className="grid grid-cols-[4.25rem_1fr] gap-x-6 border-t border-white/15 py-6">
+            <Reveal>
+            <dl className="mt-12 border-b border-white/15">
+              {t.standards.map((item) => (
+                  <div key={item.n} className="grid grid-cols-[4.25rem_1fr] gap-x-6 border-t border-white/15 py-6">
                     <dt className="font-display text-[15px] font-medium tracking-wide text-signal-500">
                       <span dir="ltr">{item.n}</span>
                     </dt>
@@ -43,32 +52,30 @@ export default function Safety() {
                       <p className="mt-2 max-w-md text-[14px] leading-relaxed text-white/70">{item.detail}</p>
                     </dd>
                   </div>
-                </Reveal>
               ))}
             </dl>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <Reveal delay={100} className="h-full">
+            <Reveal className="h-full">
               <figure className="relative h-full">
-                <div className="relative aspect-[4/5] w-full overflow-hidden lg:h-full lg:min-h-[420px]">
-                  <img
-                    src={safetyImage.src}
-                    srcSet={safetyImage.srcSet}
-                    sizes={safetyImage.sizes}
-                    width={safetyImage.width}
-                    height={safetyImage.height}
-                    alt={dict.media.safety}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent"
-                    aria-hidden="true"
-                  />
+                <div className="survey-plate survey-plate--inverse h-full">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden lg:h-full lg:min-h-[420px]">
+                    <img
+                      src={safetyImage.src}
+                      srcSet={safetyImage.srcSet}
+                      sizes={safetyImage.sizes}
+                      width={safetyImage.width}
+                      height={safetyImage.height}
+                      alt={dict.media.safety}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </div>
-                <figcaption className="absolute bottom-5 start-5 end-5 text-[12.5px] leading-snug text-white/80">
+                <figcaption className="mt-3 text-[12.5px] leading-snug text-white/70">
                   {t.figcaption}
                 </figcaption>
               </figure>

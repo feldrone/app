@@ -219,6 +219,8 @@ export const fr: Dictionary = {
     language: "Langue",
     languageAria: "Choisir la langue du site",
     servicesMenu: "Prestations par drone",
+    // V13 — the persistent small-screen action dock (Devis / Appeler).
+    dockAria: "Actions rapides",
   },
 
   hero: {
@@ -479,6 +481,25 @@ export const fr: Dictionary = {
         q: "Comment demander un devis ?",
         a: "Formulaire en bas de page (nom, téléphone, société, wilaya du besoin, service demandé, précisions utiles) ou appel direct. Plus le contexte est précis, plus le chiffrage est juste. Sur devis.",
       },
+      // V13 — four additional entries, recomposed from content that is already
+      // validated elsewhere (service coverage points, the eight method steps,
+      // the form fields). No new capability, no delay, no permit is claimed.
+      {
+        q: "Quels livrables reçoit-on après une mission de topographie ?",
+        a: "Les livrables convenus au devis : orthophotos géoréférencées, modèle numérique de terrain et plans selon le besoin. Le contenu exact dépend du capteur employé et reste à renseigner au cas par cas. La livraison s'accompagne de l'archivage des données de la mission.",
+      },
+      {
+        q: "Quelles informations permettent un devis plus juste ?",
+        a: "La zone et sa surface, le livrable attendu, l'échéance, l'accessibilité du site et les contraintes d'accès. Ce sont exactement les champs du formulaire de devis : plus le contexte est précis, plus le chiffrage l'est.",
+      },
+      {
+        q: "Comment sont gérés les accès et les autorisations ?",
+        a: "Le plan de vol est formalisé avant chaque vol, avec les vérifications réglementaires, les autorisations d'accès au site, la météo et le briefing. Aucun vol n'est engagé sans ce cadrage : la méthode en huit étapes s'applique à chaque mission.",
+      },
+      {
+        q: "Que se passe-t-il après la livraison ?",
+        a: "Les livrables convenus sont remis et les données de la mission sont archivées. Les questions portant sur les livrables remis trouvent une réponse sur demande ; aucun suivi n'est promis au-delà de ce que le devis prévoit.",
+      },
     ],
   },
 
@@ -488,6 +509,94 @@ export const fr: Dictionary = {
     { label: "Maintenance", value: "Diagnostic & étalonnage — étude selon le besoin" },
     { label: "Agriculture", value: "NDVI & suivi de parcelles — exemple de démonstration" },
   ],
+
+  /**
+   * V13 — transparency band. The honest counterpart of a review wall: FEL DRONE
+   * has no published reviews, no client logos and no statistics, and the
+   * project rules forbid inventing them — so the band publishes what CAN be
+   * checked and states plainly what is deliberately absent. No registry value
+   * is duplicated here (they stay in `data/company.ts` / `legal`), and the
+   * Registre de Commerce number stays out of the marketing flow: the band links
+   * to the legal notice instead.
+   */
+  credentials: {
+    eyebrow: "Transparence",
+    title: "Ce que nous publions — et ce que nous refusons d'affirmer.",
+    lede: "Aucun avis client, aucune note, aucun logo, aucune statistique et aucun prix ne sont affichés tant qu'ils ne reposent pas sur une base vérifiable. À la place : les faits contrôlables — identité légale, activités déclarées, coordonnées réelles, méthode publiée.",
+    factsTitle: "Faits vérifiables",
+    publishTitle: "Publié, parce que vérifiable",
+    publish: [
+      "Identité légale et siège social — dans les mentions légales, en bas de page",
+      "Activités déclarées de la société, telles qu'enregistrées",
+      "Coordonnées réelles : ligne téléphonique, e-mail, WhatsApp et Plus Code du siège",
+      "Méthode en huit étapes et déroulé détaillé de chaque prestation",
+      "Équipement : seules les capacités vérifiées, le reste signalé comme à renseigner",
+    ],
+    refuseTitle: "Non publié, faute de base vérifiable",
+    refuse: [
+      "Avis clients et notes — aucune collecte publiée à ce jour",
+      "Logos de clients ou de partenaires — aucun accord d'utilisation",
+      "Statistiques, volumes, ancienneté ou taux de réussite",
+      "Prix affichés — la tarification dépend de la mission étudiée",
+      "Certifications ou agréments qui n'ont pas été délivrés à la société",
+    ],
+    afterTitle: "Après la mission",
+    after: [
+      "Remise des livrables convenus au devis",
+      "Archivage des données de la mission",
+      "Réponse aux questions portant sur les livrables remis, sur demande",
+    ],
+    legalCta: "Voir les mentions légales",
+    note: "Cette section ne promet aucun résultat : elle décrit ce qui est publié et ce qui ne l'est pas. Une information nouvelle n'est ajoutée qu'une fois vérifiée.",
+  },
+
+  /**
+   * V13 — assisted selection. Two questions, one orientation among the SEVEN
+   * existing poles (mapping in `src/data/finder.ts`, never in the copy). The
+   * result pre-fills the quote request with the canonical French `apiValue`, so
+   * the API contract is untouched — and it is labelled indicative, because the
+   * feasibility study still happens per request.
+   */
+  finder: {
+    eyebrow: "Assistant",
+    title: "Quelle prestation pour quel besoin ?",
+    lede: "Deux questions, une orientation. L'assistant ne remplace pas l'étude : il indique le pôle le plus proche du besoin et pré-remplit la demande de devis.",
+    aria: "Assistant de choix de prestation",
+    questionNeed: "Quel est votre besoin principal ?",
+    questionContext: "Qui porte ce besoin ?",
+    stepLabel: (n, total) => `Question ${n} sur ${total}`,
+    pickHint: "Choisir une réponse",
+    needs: [
+      { id: "relever", label: "Mesurer ou relever un terrain", hint: "Orthophoto, modèle numérique, plan" },
+      { id: "chantier", label: "Suivre un chantier", hint: "Avancement, inspection visuelle, images datées" },
+      { id: "installation", label: "Contrôler une installation", hint: "Contrastes thermiques, accès difficile" },
+      { id: "atelier", label: "Entretenir ou réparer un drone", hint: "Diagnostic, intervention, étalonnage" },
+      { id: "cultures", label: "Observer des parcelles agricoles", hint: "Imagerie de la végétation, suivi visuel" },
+      { id: "acheter", label: "Acheter du matériel", hint: "Drone et accessoires, selon l'usage" },
+      { id: "louer", label: "Louer un drone pour une mission", hint: "Mise à disposition ponctuelle, supervisée" },
+    ],
+    contexts: [
+      { id: "company", label: "Une société" },
+      { id: "institution", label: "Une administration ou une collectivité" },
+      { id: "individual", label: "Un particulier" },
+      { id: "undecided", label: "Je ne sais pas encore" },
+    ],
+    resultTitle: "Pôle recommandé",
+    resultBody:
+      "Orientation indicative — la faisabilité technique et réglementaire reste étudiée pour chaque demande.",
+    contextNote: {
+      company:
+        "Pour un besoin porté par une société, indiquez la raison sociale et la wilaya : l'étude porte sur l'accès au site et sur les livrables attendus.",
+      institution:
+        "Pour une administration ou une collectivité, précisez le service demandeur et le cadre du besoin : le devis est établi sur étude.",
+      individual:
+        "Pour un particulier, la demande est étudiée de la même manière : décrivez la zone et l'usage, la réponse porte sur la faisabilité.",
+      undecided:
+        "Sans contexte précisé, la demande part telle quelle : les questions utiles sont posées avant tout chiffrage.",
+    },
+    alsoTitle: "À considérer aussi",
+    resetCta: "Recommencer",
+  },
 
   place: {
     addressLine1: company.addressLine1,
@@ -541,6 +650,27 @@ export const fr: Dictionary = {
         { value: "Location", label: "Location" },
         { value: "Autre", label: "Autre" },
       ],
+      // V13 — the wilaya field is the one a mobile visitor abandons most often.
+      // Quick-fill only: the field stays free text, the payload is unchanged,
+      // and `value` keeps the canonical Latin spelling in every language (same
+      // principle as `apiValue`) so the request register stays easy to triage.
+      // The list is geography, not a coverage promise — the note says so.
+      wilayaQuick: {
+        label: "Remplissage rapide",
+        note: "Sélection facultative — la faisabilité est étudiée pour chaque demande, quelle que soit la wilaya indiquée.",
+        suggestions: [
+          { label: "El Tarf", value: "El Tarf" },
+          { label: "Annaba", value: "Annaba" },
+          { label: "Guelma", value: "Guelma" },
+          { label: "Souk Ahras", value: "Souk Ahras" },
+          { label: "Skikda", value: "Skikda" },
+          { label: "Constantine", value: "Constantine" },
+          { label: "Sétif", value: "Sétif" },
+          { label: "Alger", value: "Alger" },
+        ],
+      },
+      reassure:
+        "Réponse par téléphone ou par e-mail — la demande sert uniquement à vous répondre.",
       errors: {
         nameRequired: "Merci d'indiquer votre nom.",
         nameLength: "Entre 2 et 80 caractères.",
@@ -634,6 +764,14 @@ export const fr: Dictionary = {
         "Décrivez la zone, le livrable attendu et l'échéance : nous répondons avec une proposition d'intervention. Devis sur étude, tarification selon la mission.",
       relatedTitle: "Autres prestations",
       backHome: "Retour à l'accueil",
+      // V13 — service detail page: at-a-glance sheet, recomposed from content
+      // that is already validated (tag, priority, coverage points, steps).
+      sheetTitle: "Fiche de la prestation",
+      sheetPole: "Pôle",
+      sheetPriority: "Priorité",
+      sheetCoverage: "Points couverts",
+      sheetSteps: "Étapes du déroulé",
+      faqCta: "Voir les questions fréquentes",
     },
 
     services: {

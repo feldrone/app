@@ -105,6 +105,22 @@ footer a:active {
   opacity: 0.8;
 }
 
+/* ── V13 — clearance for the fixed mobile action dock ────────────────────────
+   `MobileActionDock` is `fixed` at the bottom below `lg`, where the header rail
+   has collapsed and the quote button would otherwise live inside the burger
+   sheet. A fixed element cannot reserve its own space, so the navy footer takes
+   the extra bottom padding on exactly those widths: the dock then covers footer
+   padding, never the copyright line or the "back to top" link.
+   Scoped on purpose — `screen` only (the print sheet keeps its clean document
+   rendering), small screens only (from `lg` the header rail carries the CTA and
+   the dock is `lg:hidden`), and unlayered so it wins over the `pb-10` utility
+   the same way the footer link rules above do. Nothing else on the page moves. */
+@media screen and (max-width: 1023.98px) {
+  footer {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Display type: optical sizing keeps large cuts tight and editorial */
 .font-display {
   font-optical-sizing: auto;
@@ -150,17 +166,20 @@ html[dir="rtl"] figcaption {
 }
 
 /* Reveal-on-scroll utility (progressive enhancement, respects reduced motion) */
+/* V14 — the reveal keeps its job (content arrives as you reach it) but loses
+   the template easing: one expo-out curve and a shorter travel, so blocks
+   settle instead of bouncing into place. */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translate3d(0, 10px, 0);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -185,6 +204,242 @@ html[dir="rtl"] figcaption {
 :focus-visible {
   outline: 2px solid var(--color-navy-800);
   outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* V14 — art direction layer (docs/upgrade/DESIGN.md)                   */
+/*                                                                      */
+/* No new colour, no new typeface, no new dependency: the identity is   */
+/* frozen by docs/BRAND.md. What changes is the *device language* —     */
+/* three signature elements drawn from the subject (a measured frame,   */
+/* a scale bar, the mark's own 45° shear) replacing the generic chrome  */
+/* the design audit found: tracked-out uppercase eyebrows, a dash       */
+/* before every label, an arrow after every CTA, soft shadows under     */
+/* every button, and per-element fade-and-slide entrances.             */
+/* ------------------------------------------------------------------ */
+
+/* Native controls must match the paper ground (scrollbars, date pickers,
+   autofill) and the tap highlight is chosen rather than left to the UA. */
+:root {
+  color-scheme: light;
+  --tick: var(--color-signal-600);
+}
+a,
+button,
+input,
+select,
+textarea,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(14, 31, 48, 0.12);
+}
+/* Body copy avoids widows/orphans without hand-tuning every paragraph. */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* ── 1. THE TICK RULE — the signature label device ──────────────────────────
+   A survey scale bar: one long tick and four short ones. It replaces the
+   `h-px w-8` dash that used to precede every label, and because it is drawn
+   with the label's own `currentColor` it inherits the tone of whatever band
+   it sits on (light sections, the navy Safety band, the footer). Decorative,
+   so it is always `aria-hidden`. */
+.tick-rule {
+  display: block;
+  flex: none;
+  inline-size: 42px;
+  block-size: 8px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 2px 8px no-repeat,
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 6px) 8px 3px / 34px 5px
+      no-repeat;
+  opacity: 0.9;
+}
+/* A scale bar has no reading direction, but the Arabic page must not show a
+   device that leans the wrong way next to RTL text — mirror it. */
+html[dir="rtl"] .tick-rule {
+  transform: scaleX(-1);
+}
+
+/* ── 2. THE SHEARED BAR — the mark's own geometry, used as a line break ─────
+   The C2 "STADIUM-D" symbol ends in a 45° sheared tail (docs/BRAND.md). The
+   hero headline borrows that exact shear as the break between its two lines:
+   one flat ink, no gradient, no glow, and the same 45° the brand is built on.
+   In Arabic the shear leans the other way, matching the reading direction. */
+.hero-shear {
+  display: block;
+  inline-size: 84px;
+  block-size: 12px;
+  margin-block: 0.32em 0.28em;
+  background: var(--tick);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+html[dir="rtl"] .hero-shear {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);
+}
+
+/* ── 3. THE SURVEY PLATE — a measured frame for real imagery ────────────────
+   A 1px ink frame with two opposing registration corners, the way a
+   georeferenced frame is marked. It carries the caption strip (real Plus Code
+   and seat) so the structure encodes information instead of decorating. */
+.survey-plate {
+  position: relative;
+  border: 1px solid var(--color-navy-900);
+  background: var(--color-navy-900);
+}
+.survey-plate::before,
+.survey-plate::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inline-size: 22px;
+  block-size: 22px;
+  pointer-events: none;
+  border: 0 solid var(--tick);
+}
+.survey-plate::before {
+  inset-block-start: 9px;
+  inset-inline-start: 9px;
+  border-block-start-width: 2px;
+  border-inline-start-width: 2px;
+}
+.survey-plate::after {
+  inset-block-end: 9px;
+  inset-inline-end: 9px;
+  border-block-end-width: 2px;
+  border-inline-end-width: 2px;
+}
+/* The plate's corners mark an image, so they must never trap a pointer. */
+.survey-plate img {
+  display: block;
+}
+
+/* ── 4. ONE ORCHESTRATED MOMENT — the hero builds itself once, on load ──────
+   The design brief prefers a single composed entrance over a cascade of
+   per-element fade-and-slide reveals. The hero is the one place the page
+   spends boldness, so it gets the one orchestrated motion; every other
+   section keeps the quiet existing reveal.
+   `backwards` fill (not `opacity: 0` in the base rule) is deliberate: if
+   animations are unsupported, blocked, or never run — a crawler, a text
+   browser, print — the content is simply visible. Nothing can be lost. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.hero-stage [data-i] {
+  animation: hero-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.hero-stage [data-i="1"] {
+  --i: 1;
+}
+.hero-stage [data-i="2"] {
+  --i: 2;
+}
+.hero-stage [data-i="3"] {
+  --i: 3;
+}
+.hero-stage [data-i="4"] {
+  --i: 4;
+}
+.hero-stage [data-i="5"] {
+  --i: 5;
+}
+.hero-stage [data-i="6"] {
+  --i: 6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage [data-i] {
+    animation: none;
+  }
+}
+
+/* ── 5. FOCUS ON THE DARK REGISTER ──────────────────────────────────────────
+   The global ring is `navy-800` (#15304a), which is all but invisible on a
+   `navy-900` (#0e1f30) button — every primary CTA on the site had a keyboard
+   focus indicator below 1.5:1 contrast. Any element sitting on the dark
+   register now rings in paper white. The attribute selector also catches the
+   state utilities (`focus:bg-navy-900`, the skip link), whose background only
+   exists once focused. */
+[class*="bg-navy-9"]:focus-visible,
+[class*="bg-navy-9"] :focus-visible {
+  outline-color: #fbfaf8;
+}
+
+/* ── 6. THE EDITORIAL INDEX — services as a table of poles, not a card kit ──
+   Seven identical cards with identical radii, identical shadows and identical
+   hover lifts are the most recognisable generated pattern there is. The poles
+   are a *list of capabilities*, so they are set as an index: one ruled row per
+   pole, the row's own reference number, the coverage stated inline, and the
+   actions at the end. Rows answer the pointer and the keyboard; nothing moves
+   on its own. */
+.index-row {
+  position: relative;
+  border-block-start: 1px solid var(--color-line);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.index-row:last-of-type {
+  border-block-end: 1px solid var(--color-line);
+}
+.index-row:hover,
+.index-row:focus-within {
+  background-color: #ffffff;
+  border-color: var(--color-line-strong);
+}
+/* The reference number is data, so it is set tabular; it darkens as the row is
+   addressed, which is the row's only autonomous movement. */
+.index-row__n {
+  font-variant-numeric: tabular-nums;
+  color: var(--tick);
+  transition: color 0.25s ease;
+}
+.index-row:hover .index-row__n,
+.index-row:focus-within .index-row__n {
+  color: var(--color-navy-900);
+}
+/* A priority pole carries a marker that encodes a real fact — three of the
+   seven poles are the company's priorities — instead of a decorative badge. */
+.index-row--lead {
+  background-color: #ffffff;
+}
+/* Square datum markers, not round dots: the brand is hard-edged (the C2 plate
+   has no radius at all), so the list marker follows the same geometry. */
+.datum {
+  display: inline-block;
+  flex: none;
+  inline-size: 3px;
+  block-size: 3px;
+  background: var(--tick);
+}
+/* Hollow datum: the same square, unfilled — used where a list states what is
+   deliberately NOT claimed, so filled and hollow read as one system. */
+.datum--void {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+/* The plate on a dark ground: paper hairline frame, signal-500 corners. */
+.survey-plate--inverse {
+  border-color: rgba(251, 250, 248, 0.32);
+  background: transparent;
+}
+.survey-plate--inverse::before,
+.survey-plate--inverse::after {
+  border-color: var(--color-signal-500);
+}
+/* Drawers and the mobile sheet must not chain their scroll to the page. */
+.sheet-scroll {
+  overscroll-behavior: contain;
 }
 
 /* ------------------------------------------------------------------ */
@@ -248,10 +503,13 @@ html[dir="rtl"] figcaption {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  /* Reveal elements must not stay hidden if never scrolled into view */
-  .reveal {
+  /* Reveal elements must not stay hidden if never scrolled into view, and the
+     hero's orchestrated entrance has no place on paper */
+  .reveal,
+  .hero-stage [data-i] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 }

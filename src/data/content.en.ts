@@ -208,6 +208,8 @@ export const en: Dictionary = {
     language: "Language",
     languageAria: "Choose the site language",
     servicesMenu: "Drone services",
+    // V13 — the persistent small-screen action dock (quote / call).
+    dockAria: "Quick actions",
   },
 
   hero: {
@@ -468,6 +470,25 @@ export const en: Dictionary = {
         q: "How do I request a quote?",
         a: "Form at the bottom of the page (name, phone, company, wilaya of the requirement, requested service, useful details) or a direct call. The more precise the context, the more accurate the quotation. On quotation.",
       },
+      // V13 — four additional entries, recomposed from content already
+      // validated elsewhere (coverage points, the eight method steps, the form
+      // fields). No new capability, lead time or permit is claimed.
+      {
+        q: "Which deliverables do I receive after a surveying mission?",
+        a: "The deliverables agreed in the quotation: georeferenced orthophotos, a digital terrain model and plans according to the need. The exact content depends on the sensor used and remains to be completed case by case. Delivery includes archiving of the mission data.",
+      },
+      {
+        q: "What information makes a quotation more accurate?",
+        a: "The area and its surface, the expected deliverable, the deadline, site accessibility and access constraints. These are exactly the fields of the quote form: the more precise the context, the more accurate the pricing.",
+      },
+      {
+        q: "How are site access and authorisations handled?",
+        a: "The flight plan is formalised before every flight, with the regulatory checks, the site access authorisations, the weather and the briefing. No flight is started without that framing: the eight-step method applies to every mission.",
+      },
+      {
+        q: "What happens after delivery?",
+        a: "The agreed deliverables are handed over and the mission data is archived. Questions about the delivered outputs are answered on request; no follow-up is promised beyond what the quotation provides.",
+      },
     ],
   },
 
@@ -477,6 +498,93 @@ export const en: Dictionary = {
     { label: "Maintenance", value: "Diagnostics & calibration — study according to the requirement" },
     { label: "Agriculture", value: "NDVI & plot monitoring — demonstration example" },
   ],
+
+  /**
+   * V13 — transparency band. FEL DRONE publishes no review, no rating, no logo
+   * and no statistic, because none is verified and the project rules forbid
+   * inventing them; the band therefore publishes the facts that CAN be checked
+   * and states plainly what is deliberately absent. Registry values are not
+   * duplicated here, and the Registre de Commerce number stays out of the
+   * marketing flow — the band links to the legal notice instead.
+   */
+  credentials: {
+    eyebrow: "Transparency",
+    title: "What we publish — and what we refuse to claim.",
+    lede: "No customer review, no rating, no logo, no statistic and no price is displayed unless it rests on a verifiable basis. Instead: the facts that can be checked — legal identity, declared activities, real contact details, published method.",
+    factsTitle: "Verifiable facts",
+    publishTitle: "Published, because it can be verified",
+    publish: [
+      "Legal identity and registered office — in the legal notice, at the bottom of the page",
+      "The declared activities of the company, as registered",
+      "Real contact details: phone line, email, WhatsApp and the Plus Code of the office",
+      "The eight-step method and the detailed workflow of every service",
+      "Equipment: verified capabilities only, everything else marked as to be completed",
+    ],
+    refuseTitle: "Not published, for lack of a verifiable basis",
+    refuse: [
+      "Customer reviews and ratings — no published collection to date",
+      "Customer or partner logos — no usage agreement",
+      "Statistics, volumes, years in activity or success rates",
+      "Displayed prices — pricing depends on the mission studied",
+      "Certifications or approvals that have not been issued to the company",
+    ],
+    afterTitle: "After the mission",
+    after: [
+      "Hand-over of the deliverables agreed in the quotation",
+      "Archiving of the mission data",
+      "Answers to questions about the delivered outputs, on request",
+    ],
+    legalCta: "Read the legal notice",
+    note: "This section promises no result: it describes what is published and what is not. New information is added only once it is verified.",
+  },
+
+  /**
+   * V13 — assisted selection. Two questions, one orientation among the SEVEN
+   * existing poles (the mapping lives in `src/data/finder.ts`, never in the
+   * copy). The result pre-fills the quote request with the canonical French
+   * `apiValue`, so the API contract is untouched, and it is labelled indicative
+   * because the feasibility study still happens per request.
+   */
+  finder: {
+    eyebrow: "Assistant",
+    title: "Which service for which need?",
+    lede: "Two questions, one orientation. The assistant does not replace the study: it points to the pole closest to the need and pre-fills the quote request.",
+    aria: "Service selection assistant",
+    questionNeed: "What is your main need?",
+    questionContext: "Who is this need for?",
+    stepLabel: (n, total) => `Question ${n} of ${total}`,
+    pickHint: "Choose an answer",
+    needs: [
+      { id: "relever", label: "Measure or survey a site", hint: "Orthophoto, digital model, plan" },
+      { id: "chantier", label: "Monitor a construction site", hint: "Progress, visual inspection, dated images" },
+      { id: "installation", label: "Inspect an installation", hint: "Thermal contrasts, difficult access" },
+      { id: "atelier", label: "Service or repair a drone", hint: "Diagnostics, intervention, calibration" },
+      { id: "cultures", label: "Observe agricultural plots", hint: "Vegetation imaging, visual monitoring" },
+      { id: "acheter", label: "Buy equipment", hint: "Drone and accessories, chosen for the use case" },
+      { id: "louer", label: "Rent a drone for a mission", hint: "One-off availability, supervised" },
+    ],
+    contexts: [
+      { id: "company", label: "A company" },
+      { id: "institution", label: "A public body or local authority" },
+      { id: "individual", label: "A private individual" },
+      { id: "undecided", label: "Not decided yet" },
+    ],
+    resultTitle: "Recommended pole",
+    resultBody:
+      "Indicative orientation — technical and regulatory feasibility is still studied for every request.",
+    contextNote: {
+      company:
+        "For a need carried by a company, give the registered name and the wilaya: the study covers site access and the expected deliverables.",
+      institution:
+        "For a public body or a local authority, state the requesting department and the framework of the need: the quotation is prepared on study.",
+      individual:
+        "For a private individual, the request is studied the same way: describe the area and the intended use, and the answer addresses feasibility.",
+      undecided:
+        "With no context given, the request is sent as it stands: the useful questions are asked before any pricing.",
+    },
+    alsoTitle: "Worth considering too",
+    resetCta: "Start again",
+  },
 
   place: {
     addressLine1: "Cité 150 Logements B",
@@ -530,6 +638,26 @@ export const en: Dictionary = {
         { value: "Location", label: "Equipment rental" },
         { value: "Autre", label: "Other" },
       ],
+      // V13 — wilaya quick-fill. Optional chips only: the field stays free
+      // text, the payload is unchanged, and `value` keeps the canonical Latin
+      // spelling in every language (same principle as `apiValue`). The list is
+      // geography, not a coverage promise — the note says so.
+      wilayaQuick: {
+        label: "Quick fill",
+        note: "Optional selection — feasibility is studied for every request, whatever the wilaya given.",
+        suggestions: [
+          { label: "El Tarf", value: "El Tarf" },
+          { label: "Annaba", value: "Annaba" },
+          { label: "Guelma", value: "Guelma" },
+          { label: "Souk Ahras", value: "Souk Ahras" },
+          { label: "Skikda", value: "Skikda" },
+          { label: "Constantine", value: "Constantine" },
+          { label: "Sétif", value: "Sétif" },
+          { label: "Algiers", value: "Alger" },
+        ],
+      },
+      reassure:
+        "Answer by phone or by email — the request is used only to answer you.",
       errors: {
         nameRequired: "Please give your name.",
         nameLength: "Between 2 and 80 characters.",
@@ -622,6 +750,14 @@ export const en: Dictionary = {
         "Describe the area, the deliverable you expect and the timeline — we answer with a proposed approach. Quoted per mission, priced on study.",
       relatedTitle: "Other services",
       backHome: "Back to home",
+      // V13 — service detail page: at-a-glance sheet, recomposed from content
+      // that is already validated (tag, priority, coverage points, steps).
+      sheetTitle: "Service sheet",
+      sheetPole: "Pole",
+      sheetPriority: "Priority",
+      sheetCoverage: "Coverage points",
+      sheetSteps: "Workflow steps",
+      faqCta: "Read the frequently asked questions",
     },
 
     services: {

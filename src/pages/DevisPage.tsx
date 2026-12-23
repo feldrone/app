@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import QuoteForm from "../components/QuoteForm";
 import Reveal from "../components/Reveal";
@@ -7,6 +7,7 @@ import { PATHS } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
+import { breadcrumbNode } from "../router/jsonld";
 
 /**
  * `/devis` — the quote route.
@@ -21,7 +22,19 @@ export default function DevisPage() {
   const dict = useDict();
   const t = dict.routes.devis;
   const ct = dict.contact;
-  usePageMeta({ title: t.meta.title, description: t.meta.description, path: PATHS.devis });
+  usePageMeta({
+    title: t.meta.title,
+    description: t.meta.description,
+    path: PATHS.devis,
+    // V13 — the route states its own position in the site: the same
+    // trail PageHeader prints below (Home › this page).
+    jsonLd: [
+      breadcrumbNode([
+        { name: dict.routes.common.home, path: "/" },
+        { name: t.title },
+      ]),
+    ],
+  });
 
   const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
     ct.whatsappMessage("", ""),
@@ -86,9 +99,9 @@ export default function DevisPage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={80}>
+              <Reveal>
                 <ol className="mt-10 border-t border-line pt-8" role="list">
-                  <p className="text-[11px] font-medium tracking-[0.16em] text-mute uppercase">{t.processTitle}</p>
+                  <p className="text-[12.5px] font-medium text-mute">{t.processTitle}</p>
                   {t.process.map((step, i) => (
                     <li key={step.title} className="mt-6 flex gap-5">
                       <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-600 tabular-nums">
@@ -105,10 +118,9 @@ export default function DevisPage() {
 
               <Link
                 to={PATHS.services}
-                className="mt-10 inline-flex items-center gap-2 text-[13px] font-medium tracking-wide text-navy-900 uppercase"
+                className="mt-10 inline-flex items-center gap-2 text-[13.5px] font-medium text-navy-900"
               >
                 {t.backToServices}
-                <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
               </Link>
             </aside>
           </div>

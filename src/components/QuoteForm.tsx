@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, ChevronDown, Loader2, Mail } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Mail } from "lucide-react";
 import { company } from "../data/company";
 import { useDict, type Dictionary } from "../i18n";
 import { PREFILL_EVENT, PENDING_SERVICE_KEY } from "../utils/quote";
@@ -100,6 +100,21 @@ export default function QuoteForm() {
   const blur = (field: keyof FormValues) => () => {
     setTouched((t) => ({ ...t, [field]: true }));
     setErrors((er) => ({ ...er, [field]: validate(values, t.form.errors)[field] }));
+  };
+
+  /**
+   * V13 — quick-fill the wilaya field from a suggestion chip.
+   *
+   * Additive only: the field stays free text, the chip writes the SAME canonical
+   * Latin value in every language (like `apiValue`, so the request register is
+   * easy to triage), the payload and the validation rules are untouched, and
+   * nothing here is a coverage promise — the note under the chips says the
+   * feasibility is studied for every request.
+   */
+  const pickWilaya = (value: string) => {
+    setValues((v) => ({ ...v, wilaya: value }));
+    setTouched((t) => ({ ...t, wilaya: true }));
+    setErrors((er) => ({ ...er, wilaya: undefined }));
   };
 
   /** Accept a service prefill from a service card — always a canonical value. */
@@ -229,7 +244,7 @@ export default function QuoteForm() {
   });
 
   return (
-    <div ref={statusRef} id="quote-form" className="border border-line bg-white p-7 shadow-[0_32px_64px_-48px_rgba(14,31,48,0.35)] sm:p-10">
+    <div ref={statusRef} id="quote-form" className="border border-line bg-white p-7 sm:p-10">
       {status === "success" ? (
         <div role="status" className="flex flex-col items-start gap-4 py-6">
           <CheckCircle2 size={34} className="text-success" aria-hidden="true" />
@@ -253,10 +268,9 @@ export default function QuoteForm() {
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="mt-2 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-navy-700 uppercase transition-colors hover:text-navy-900"
+            className="mt-2 inline-flex items-center gap-2 text-[13.5px] font-semibold text-navy-700 transition-colors hover:text-navy-900"
           >
             {t.form.success.again}
-            <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
           </button>
         </div>
       ) : (
@@ -265,7 +279,42 @@ export default function QuoteForm() {
             <TextField label={t.form.name} required {...field("name")} error={touched.name ? errors.name : undefined} autoComplete="name" placeholder={t.form.namePlaceholder} />
             <TextField label={t.form.phone} required {...field("phone")} error={touched.phone ? errors.phone : undefined} type="tel" inputMode="tel" autoComplete="tel" placeholder={t.form.phonePlaceholder} hint={t.form.phoneHint} />
             <TextField label={t.form.company} {...field("company")} error={touched.company ? errors.company : undefined} autoComplete="organization" placeholder={t.form.companyPlaceholder} />
-            <TextField label={t.form.wilaya} required {...field("wilaya")} error={touched.wilaya ? errors.wilaya : undefined} autoComplete="address-level1" placeholder={t.form.wilayaPlaceholder} />
+            <div>
+              {/* `value` is bound for this ONE field on purpose (V13): the rest of
+                  the form is uncontrolled by design and stays exactly as it was,
+                  but a quick-fill chip has to be *visible* in the field it fills.
+                  Binding the value changes nothing else — same onChange, same
+                  validation, same payload. */}
+              <TextField label={t.form.wilaya} required {...field("wilaya")} value={values.wilaya} error={touched.wilaya ? errors.wilaya : undefined} autoComplete="address-level1" placeholder={t.form.wilayaPlaceholder} />
+              <div className="mt-4">
+                <p className="text-[12px] font-medium text-mute">
+                  {t.form.wilayaQuick.label}
+                </p>
+                <ul className="mt-2.5 flex flex-wrap gap-2" role="list">
+                  {t.form.wilayaQuick.suggestions.map((suggestion) => {
+                    const selected = values.wilaya.trim() === suggestion.value;
+                    return (
+                      <li key={suggestion.value}>
+                        <button
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => pickWilaya(suggestion.value)}
+                          className={cn(
+                            "min-h-10 border px-3 py-1.5 text-[12px] leading-none transition-colors duration-200",
+                            selected
+                              ? "border-navy-900 bg-navy-900 text-white"
+                              : "border-line-strong text-ink-soft hover:border-navy-900 hover:text-navy-900",
+                          )}
+                        >
+                          {suggestion.label}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-2.5 text-[11.5px] leading-relaxed text-mute">{t.form.wilayaQuick.note}</p>
+              </div>
+            </div>
             <TextField label={t.form.email} {...field("email")} error={touched.email ? errors.email : undefined} type="email" inputMode="email" autoComplete="email" placeholder={t.form.emailPlaceholder} />
             <div>
               <label htmlFor={idOf("service")} className="mb-2 block text-[13px] font-medium text-navy-900">
@@ -323,10 +372,14 @@ export default function QuoteForm() {
             </div>
 
             <div className="sm:col-span-2">
+              {/* V13 — one line at the decision point: which channel answers, and
+                  what the data is used for. No delivery promise (the honest
+                  success/offline states below still own that). */}
+              <p className="mb-4 max-w-xl text-[12.5px] leading-relaxed text-ink-soft">{t.form.reassure}</p>
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex w-full items-center justify-center gap-2 bg-navy-900 px-8 py-4 text-[14px] font-medium tracking-wide text-white shadow-[0_16px_32px_-18px_rgba(14,31,48,0.65)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-navy-800 active:translate-y-px disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 bg-navy-900 px-8 py-4 text-[14px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px disabled:cursor-wait disabled:opacity-70 sm:w-auto"
               >
                 {status === "submitting" ? (
                   <>
@@ -336,7 +389,6 @@ export default function QuoteForm() {
                 ) : (
                   <>
                     {t.form.submit}
-                    <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
                   </>
                 )}
               </button>

@@ -10,6 +10,12 @@ import SectionHeading from "./SectionHeading";
  * `leadership.members` (or to `data/company.ts → teamMembers`); this layout
  * adapts to 1..N entries.
  *
+ * V14 art direction (docs/upgrade/DESIGN.md §2): the role is no longer a
+ * tracked-out uppercase label (that chrome was on every heading and every
+ * member), the monogram tiles take the brand's own ink so the three people read
+ * as one mark rather than three placeholders, and the per-member staggered
+ * reveals collapse into one for the list.
+ *
  * V11: proper names stay identical in every language; only the role and the
  * one-line note are translated.
  */
@@ -31,12 +37,13 @@ export default function Leadership() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
+            <Reveal>
             <ul className="border-t border-line">
-              {t.members.map((member, i) => (
-                <Reveal key={member.name} as="li" delay={i * 80} className="border-b border-line">
+              {t.members.map((member) => (
+                <li key={member.name} className="border-b border-line">
                   <div className="flex flex-col gap-4 py-8 sm:flex-row sm:items-start sm:gap-7">
                     <span
-                      className="flex h-14 w-14 shrink-0 items-center justify-center border border-line bg-paper font-display text-[14px] font-semibold tracking-wide text-navy-900"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center bg-navy-900 font-display text-[14px] font-semibold tracking-[0.02em] text-white"
                       aria-hidden="true"
                     >
                       <span dir="ltr">{member.initials}</span>
@@ -46,7 +53,7 @@ export default function Leadership() {
                         <h3 className="text-[17px] font-semibold tracking-tight text-navy-900">
                           {member.name}
                         </h3>
-                        <span className="text-balance text-[13px] font-bold tracking-[0.075em] text-signal-600 uppercase md:whitespace-nowrap">
+                        <span className="text-balance text-[13.5px] font-semibold text-signal-600 md:whitespace-nowrap">
                           {member.role}
                         </span>
                       </div>
@@ -57,9 +64,10 @@ export default function Leadership() {
                       )}
                     </div>
                   </div>
-                </Reveal>
+                </li>
               ))}
             </ul>
+            </Reveal>
             <p className="mt-5 text-[13px] leading-relaxed text-mute">{t.footnote}</p>
           </div>
         </div>

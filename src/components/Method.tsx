@@ -5,6 +5,15 @@ import { useDict } from "../i18n";
 /**
  * Method — "Eight steps, zero improvisation".
  * Truthful process description, no guarantees, no invented timelines.
+ *
+ * V14 art direction (docs/upgrade/DESIGN.md §2). This is the one block whose
+ * numbering is honest — eight steps really are a sequence — so the numbers
+ * stay, and they are now set as **waypoints on a flight path**: one continuous
+ * hairline down the inline-start edge with each step's reference in a square
+ * sitting on that line. A mission plan reads like a mission plan, and the
+ * section no longer looks like the ruled definition list next door. The eight
+ * per-item scroll-reveals collapse into one for the list.
+ *
  * V11: the eight steps and every caption come from the active dictionary.
  */
 export default function Method() {
@@ -26,31 +35,31 @@ export default function Method() {
               title={t.title}
               lede={t.lede}
             />
-            <Reveal delay={120}>
+            <Reveal>
               <p className="mt-8 max-w-md text-[13.5px] leading-relaxed text-mute">{t.note}</p>
             </Reveal>
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <ol className="border-t border-line" aria-label={t.aria}>
-              {t.steps.map((step, i) => (
-                <Reveal key={step.n} delay={i * 40}>
-                  <li className="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-line py-7">
-                    <span className="font-display text-[22px] font-semibold text-signal-600">
-                      {step.n}
+            <Reveal>
+              <ol className="border-s border-line ps-8 lg:ps-10" aria-label={t.aria}>
+                {t.steps.map((step) => (
+                  <li key={step.n} className="relative pb-9 last:pb-0">
+                    {/* Waypoint: the reference square sits on the path itself. */}
+                    <span
+                      className="absolute top-0 start-0 -ms-12 flex h-8 w-8 items-center justify-center border border-line-strong bg-white font-display text-[13px] font-semibold text-navy-900 tabular-nums lg:-ms-14"
+                      aria-hidden="true"
+                    >
+                      <span dir="ltr">{step.n}</span>
                     </span>
-                    <div>
-                      <h3 className="text-[16px] font-semibold tracking-tight text-navy-900">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-ink-soft">
-                        {step.desc}
-                      </p>
-                    </div>
+                    <h3 className="pt-1.5 text-[16px] leading-snug font-semibold tracking-[-0.01em] text-navy-900">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-[14.5px] leading-[1.62] text-ink-soft">{step.desc}</p>
                   </li>
-                </Reveal>
-              ))}
-            </ol>
+                ))}
+              </ol>
+            </Reveal>
           </div>
         </div>
       </div>

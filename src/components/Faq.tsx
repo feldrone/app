@@ -8,9 +8,13 @@ import { cn } from "../utils/cn";
 
 /**
  * FAQ — single-open accordion, quiet by design: hairline rules, a plus mark
- * that rotates into a minus, rows that expand via a grid-rows transition (no
+ * that rotates into a cross, rows that expand via a grid-rows transition (no
  * height measurement, no layout jank). Answers are process facts and contact
  * routes — never invented prices, delays or coverage.
+ *
+ * V14: the ten per-item scroll-reveals collapse into one for the list — ten
+ * staggered entrances on a long accordion is motion for its own sake, and the
+ * rows are already the quietest thing on the page.
  *
  * V11: questions and answers come from the active dictionary; the "ask a
  * question" button pre-fills the form with the canonical "Autre" service value
@@ -33,7 +37,7 @@ export default function Faq() {
               title={t.title}
               lede={t.lede}
             />
-            <Reveal delay={120}>
+            <Reveal>
               <button
                 type="button"
                 onClick={() => requestQuote("Autre")}
@@ -45,14 +49,14 @@ export default function Faq() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <dl className="border-t border-line">
-              {t.items.map((item, i) => {
-                const isOpen = open === i;
-                const btnId = `${uid}-q-${i}`;
-                const panelId = `${uid}-a-${i}`;
-                return (
-                  <Reveal key={item.q} delay={i * 40}>
-                    <div className="border-b border-line">
+            <Reveal>
+              <dl className="border-t border-line">
+                {t.items.map((item, i) => {
+                  const isOpen = open === i;
+                  const btnId = `${uid}-q-${i}`;
+                  const panelId = `${uid}-a-${i}`;
+                  return (
+                    <div key={item.q} className="border-b border-line">
                       <dt>
                         <button
                           id={btnId}
@@ -95,10 +99,10 @@ export default function Faq() {
                         </div>
                       </dd>
                     </div>
-                  </Reveal>
-                );
-              })}
-            </dl>
+                  );
+                })}
+              </dl>
+            </Reveal>
           </div>
         </div>
       </div>

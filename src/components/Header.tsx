@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { Link, useRouter } from "../router";
@@ -158,10 +158,9 @@ export default function Header() {
         <li className="border-t border-line">
           <Link
             to={PATHS.services}
-            className="flex items-center justify-between gap-3 px-5 py-3 text-[12px] font-semibold tracking-wide text-navy-900 uppercase transition-colors hover:bg-paper"
+            className="flex items-center justify-between gap-3 px-5 py-3 text-[12.5px] font-semibold text-navy-900 transition-colors hover:bg-paper"
           >
             {dict.routes.common.services}
-            <ArrowRight size={13} className="rtl:rotate-180" aria-hidden="true" />
           </Link>
         </li>
       </ul>
@@ -176,11 +175,14 @@ export default function Header() {
       id="mobile-menu"
       className={cn(
         "fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 flex flex-col bg-white transition-transform duration-300 ease-out xl:hidden",
-        open ? "translate-x-0" : "invisible translate-x-full",
+        // V14: the sheet slides off the inline-end edge in both directions, so
+        // an RTL visitor gets the same "comes from behind the reading edge"
+        // movement instead of a mirror-image slide that reads as wrong.
+        open ? "translate-x-0" : "invisible translate-x-full rtl:-translate-x-full",
       )}
       inert={!open}
     >
-      <nav aria-label={dict.nav.mobileAria} className="flex flex-col overflow-y-auto px-6 pt-2">
+      <nav aria-label={dict.nav.mobileAria} className="sheet-scroll flex flex-col overflow-y-auto px-6 pt-2">
         {dict.nav.links.map((link) => (
           <div key={link.href}>
             <Link
@@ -221,7 +223,6 @@ export default function Header() {
           className="flex items-center justify-center gap-2 bg-navy-900 px-5 py-4.5 text-[15px] font-medium tracking-wide text-white transition-colors hover:bg-navy-800"
         >
           {dict.nav.cta}
-          <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
         </Link>
       </div>
     </div>
@@ -282,14 +283,9 @@ export default function Header() {
             <LanguageSwitcher />
             <Link
               to={PATHS.devis}
-              className="group inline-flex items-center gap-2 whitespace-nowrap bg-navy-900 px-4 py-2.5 text-[12.5px] font-medium tracking-wide text-white shadow-[0_12px_24px_-14px_rgba(14,31,48,0.7)] transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px 2xl:px-5 2xl:text-[13px]"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-navy-900 px-4 py-2.5 text-[12.5px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px 2xl:px-5 2xl:text-[13px]"
             >
               {dict.nav.cta}
-              <ArrowRight
-                size={14}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
-                aria-hidden="true"
-              />
             </Link>
           </div>
 

@@ -14,6 +14,12 @@ import Logo from "./Logo";
  * the active language; the address comes from the dictionary (place names are
  * translated, the registry values are not) and the logo switches to the
  * inverse lockup on the navy ground.
+ *
+ * V14: the two column headings carry the tick rule, so the device language
+ * runs from the hero to the last line of the page instead of stopping at the
+ * content sections. The `ArrowUp` on "back to top" stays — that one arrow
+ * encodes a direction rather than decorating a label. The tracked-out capitals
+ * are gone (sentence case, semibold, 12.5px).
  */
 export default function Footer() {
   const dict = useDict();
@@ -33,7 +39,10 @@ export default function Footer() {
           </div>
 
           <nav aria-label={t.sitemap} className="lg:col-span-3 lg:col-start-6">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/85">{t.sitemap}</p>
+            <p className="flex items-center gap-3 text-[12.5px] font-semibold text-white/85">
+              <span className="tick-rule text-signal-500" aria-hidden="true" />
+              {t.sitemap}
+            </p>
             <ul className="mt-5 space-y-3">
               {dict.nav.links.map((link) => (
                 <li key={link.href}>
@@ -51,7 +60,10 @@ export default function Footer() {
           </nav>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/85">{t.contactTitle}</p>
+            <p className="flex items-center gap-3 text-[12.5px] font-semibold text-white/85">
+              <span className="tick-rule text-signal-500" aria-hidden="true" />
+              {t.contactTitle}
+            </p>
             <address className="mt-5 space-y-2.5 text-[13.5px] leading-relaxed not-italic text-white/90">
               <p>{dict.place.seatLine}</p>
               <p>

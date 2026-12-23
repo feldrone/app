@@ -28,11 +28,11 @@ export default function Contact() {
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="mb-5 flex flex-wrap items-center gap-3 text-[11px] font-medium tracking-[0.24em] text-mute uppercase sm:text-[12px]">
-                <span className="h-px w-8 bg-signal-600" aria-hidden="true" />
+              <p className="mb-5 flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium text-navy-700">
+                <span className="tick-rule text-signal-600" aria-hidden="true" />
                 {t.eyebrow}
               </p>
-              <h2 id="contact-heading" className="font-display text-[1.9rem] leading-[1.12] font-medium tracking-tight text-navy-900 sm:text-[2.4rem]">
+              <h2 id="contact-heading" className="font-display text-[clamp(1.8rem,3.1vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.022em] text-navy-900">
                 {t.title}
               </h2>
               <p className="mt-6 text-[15px] leading-relaxed text-ink-soft">{t.lede}</p>
@@ -68,7 +68,7 @@ export default function Contact() {
               </li>
             </ul>
 
-            <Reveal delay={160}>
+            <Reveal>
               <div className="no-print mt-12 aspect-[4/3] w-full overflow-hidden border border-line grayscale transition-[filter] duration-500 hover:grayscale-0">
                 <iframe
                   title={t.mapTitle}

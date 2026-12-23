@@ -197,23 +197,52 @@ const shape = (loc) => {
     demo: d.demonstration.items.length,
     equipmentGroups: d.equipment.groups.reduce((n, g) => n + g.items.length, 0),
     team: d.leadership.members.length,
+    /* V13 — the competitive-upgrade blocks must stay in parity too: the
+       transparency band, the assisted-selection assistant (needs, contexts and
+       the one note per context) and the wilaya quick-fill suggestions. Their
+       IDs are language-independent, so they are compared as values below. */
+    credPublish: d.credentials.publish.length,
+    credRefuse: d.credentials.refuse.length,
+    credAfter: d.credentials.after.length,
+    finderNeeds: d.finder.needs.length,
+    finderContexts: d.finder.contexts.length,
+    finderNotes: Object.keys(d.finder.contextNote).length,
+    wilayaSuggestions: d.contact.form.wilayaQuick.suggestions.length,
     teamNames: d.leadership.members.map((m) => m.name).join("|"),
     alts: Object.keys(d.media.services).length,
   };
 };
 const base = shape("fr");
+const base2 = {
+  wilayaValues: dicts.fr.contact.form.wilayaQuick.suggestions.map((s) => s.value).join("|"),
+};
 if (base.nav !== 9) fail(`nav links: ${base.nav} (expected 9)`);
 if (base.services !== 7 || base.primary !== 3) fail(`services: ${base.services} with ${base.primary} primary (expected 7 / 3)`);
 if (base.steps !== 8) fail(`method steps: ${base.steps} (expected 8)`);
-if (base.faq !== 6) fail(`faq items: ${base.faq} (expected 6)`);
+if (base.faq !== 10) fail(`faq items: ${base.faq} (expected 10)`);
 if (base.options !== 8) fail(`quote form options: ${base.options} (expected 8)`);
 if (base.sectors !== 4) fail(`hero sectors: ${base.sectors} (expected 4)`);
 if (base.demo !== 4) fail(`demonstration items: ${base.demo} (expected 4)`);
 if (base.equipmentGroups !== 9) fail(`equipment rows: ${base.equipmentGroups} (expected 9)`);
 if (base.team !== 3) fail(`team members: ${base.team} (expected 3)`);
+/* V13 counts — one FAQ block of 10 (6 original + 4 recomposed from validated
+   content), and the three new blocks with their fixed cardinality. */
+if (base.credPublish !== 5) fail(`credentials.publish: ${base.credPublish} (expected 5)`);
+if (base.credRefuse !== 5) fail(`credentials.refuse: ${base.credRefuse} (expected 5)`);
+if (base.credAfter !== 3) fail(`credentials.after: ${base.credAfter} (expected 3)`);
+if (base.finderNeeds !== 7) fail(`finder needs: ${base.finderNeeds} (expected 7)`);
+if (base.finderContexts !== 4) fail(`finder contexts: ${base.finderContexts} (expected 4)`);
+if (base.finderNotes !== base.finderContexts)
+  fail(`finder contextNote: ${base.finderNotes} notes for ${base.finderContexts} contexts (one per context)`);
+if (base.wilayaSuggestions !== 8) fail(`wilaya suggestions: ${base.wilayaSuggestions} (expected 8)`);
 for (const loc of ["en", "ar"]) {
   const s = shape(loc);
-  for (const key of ["nav", "services", "primary", "steps", "faq", "options", "sectors", "demo", "equipmentGroups", "team", "alts"]) {
+  for (const key of [
+    "nav", "services", "primary", "steps", "faq", "options", "sectors", "demo",
+    "equipmentGroups", "team", "alts",
+    "credPublish", "credRefuse", "credAfter", "finderNeeds", "finderContexts",
+    "finderNotes", "wilayaSuggestions",
+  ]) {
     if (s[key] !== base[key]) fail(`${loc}: ${key} = ${s[key]} but fr has ${base[key]}`);
   }
   for (const key of ["apiValues", "slugs", "optionValues", "teamNames"]) {
@@ -221,7 +250,25 @@ for (const loc of ["en", "ar"]) {
   }
   if (Object.values(s).some((v) => v === 0)) fail(`${loc}: a structural field is empty`);
 }
+/* V13 — the assistant's need IDs must match the language-independent mapping in
+   src/data/finder.ts, and the wilaya quick-fill must send the SAME canonical
+   Latin values in every language (same principle as `apiValue`: data bound for
+   the request register never changes with the interface language). */
+const finderSrc = read("src/data/finder.ts");
+const mappedNeeds = [...finderSrc.matchAll(/^\s{2}(\w+): \{ legacy:/gm)].map((m) => m[1]);
+for (const [loc, d] of Object.entries(dicts)) {
+  const ids = d.finder.needs.map((n) => n.id);
+  if (ids.join("|") !== mappedNeeds.join("|"))
+    fail(`${loc}: finder need ids [${ids}] do not match src/data/finder.ts [${mappedNeeds}]`);
+  const ctxIds = d.finder.contexts.map((c) => c.id);
+  const noteKeys = Object.keys(d.finder.contextNote);
+  if (noteKeys.join("|") !== ctxIds.join("|"))
+    fail(`${loc}: finder.contextNote keys [${noteKeys}] must be exactly the context ids [${ctxIds}]`);
+  const values = d.contact.form.wilayaQuick.suggestions.map((s) => s.value).join("|");
+  if (values !== base2.wilayaValues) fail(`${loc}: wilaya suggestion values differ from fr — the register must receive canonical values`);
+}
 notes.push(`structure: ${base.nav} nav · ${base.services} services (${base.primary} primary) · ${base.steps} steps · ${base.faq} FAQ · ${base.options} form options`);
+notes.push(`V13: ${base.credPublish}/${base.credRefuse}/${base.credAfter} transparency rows · ${base.finderNeeds} finder needs · ${base.finderContexts} contexts · ${base.wilayaSuggestions} wilaya suggestions`);
 
 /* 7 — no hard-coded French in components */
 const componentFiles = fs.readdirSync(path.join(root, "src/components")).filter((f) => f.endsWith(".tsx"));
