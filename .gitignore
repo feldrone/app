@@ -14,5 +14,20 @@ tsconfig.tsbuildinfo
 # local dev API store (never committed)
 .dev-data
 
+# rendered-output verification harness (jsdom, installed with --no-save):
+# QA tooling for the competitive upgrade, not project code — see docs/upgrade/QA.md
+.upgrade-verify/
+
 # transportable git bundles (session hand-off artifacts, never committed)
 *.bundle
+
+# identity / brand-review working trees and archives.
+# Scratch renders and heavy binaries (a 12 MB matrix PDF, contact-sheet PNGs,
+# 3.8 MB of raster deliverables) that are regenerable from scripts/identity-stamp.mjs
+# and feldrone-rebrand/kit_v2.py, and are not part of the app build. The *published*
+# review surface that vite.config.ts serves and the production build ships lives in
+# public/brand-review/ and stays tracked.
+.stamp-verify/
+feldrone-rebrand/
+brand-review-original-preview/
+*.zip
