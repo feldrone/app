@@ -30,9 +30,101 @@ const PORT = 8791;
 const PORT_MOCK = 8792; // mock Upstash (always 500)
 const PORT_FAIL = 8793; // API instance pointed at the mock Upstash
 const PORT3 = 8794; // dedicated instance for XFF / auth-budget regressions
+const PORT_REDIS = 8795; // mock Upstash that enforces single-command semantics
+const PORT_REDIS_API = 8796; // API instance pointed at that mock
+const PORT_POISON = 8797; // mock Upstash whose day counter is already exhausted
+const PORT_POISON_API = 8798; // API instance pointed at the poisoned mock
 const BASE = `http://127.0.0.1:${PORT}`;
 const BASE3 = `http://127.0.0.1:${PORT3}`;
 const BASE_FAIL = `http://127.0.0.1:${PORT_FAIL}`;
+const BASE_REDIS_API = `http://127.0.0.1:${PORT_REDIS_API}`;
+const BASE_POISON_API = `http://127.0.0.1:${PORT_POISON_API}`;
+
+/**
+ * B4: a mock of the Upstash REST proxy that behaves like the real one where it
+ * matters — ONE command per POST to `/`, with Redis arity checking, and an
+ * array of commands per POST to `/pipeline`. `INCR key EXPIRE 61` is therefore
+ * rejected exactly as Upstash rejects it, which is what made the old limiter
+ * fall back to per-instance memory on every deployment.
+ *
+ * `poisonDay` pre-exhausts the daily bucket so a test can tell "the Redis
+ * counter was consulted" apart from "the memory fallback allowed it".
+ */
+function createRedisMock({ poisonDay = false } = {}) {
+  const counters = new Map();
+  const hashes = new Map();
+  const stats = { pipeline: 0, single: 0, rejected: 0 };
+
+  const exec = (cmd) => {
+    if (!Array.isArray(cmd) || cmd.length === 0) return { error: "ERR empty command" };
+    const [name, ...args] = cmd.map(String);
+    switch (name.toUpperCase()) {
+      case "INCR": {
+        if (args.length !== 1) return { error: "ERR wrong number of arguments for 'incr' command" };
+        const next = (counters.get(args[0]) ?? 0) + 1;
+        counters.set(args[0], next);
+        return { result: poisonDay && args[0].includes(":rl:d:") ? 99 : next };
+      }
+      case "EXPIRE":
+        if (args.length !== 2) return { error: "ERR wrong number of arguments for 'expire' command" };
+        if (!/^\d+$/.test(args[1])) return { error: "ERR value is not an integer or out of range" };
+        return { result: counters.has(args[0]) || hashes.has(args[0]) ? 1 : 0 };
+      case "HSET": {
+        // HSET key field value [field value …] — after the key, pairs.
+        if (args.length < 3 || (args.length - 1) % 2 !== 0)
+          return { error: "ERR wrong number of arguments for 'hset' command" };
+        const hash = hashes.get(args[0]) ?? new Map();
+        for (let i = 1; i < args.length; i += 2) hash.set(args[i], args[i + 1]);
+        hashes.set(args[0], hash);
+        return { result: (args.length - 1) / 2 };
+      }
+      case "HGET":
+        if (args.length !== 2) return { error: "ERR wrong number of arguments for 'hget' command" };
+        return { result: hashes.get(args[0])?.get(args[1]) ?? null };
+      case "HGETALL": {
+        if (args.length !== 1) return { error: "ERR wrong number of arguments for 'hgetall' command" };
+        const out = [];
+        for (const [field, value] of hashes.get(args[0]) ?? []) out.push(field, value);
+        return { result: out };
+      }
+      default:
+        return { error: `ERR unknown command '${name}'` };
+    }
+  };
+
+  const send = (res, status, body) => {
+    res.writeHead(status, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(body));
+  };
+
+  const server = http.createServer((req, res) => {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      let body;
+      try {
+        body = JSON.parse(raw || "null");
+      } catch {
+        return send(res, 400, { error: "invalid JSON" });
+      }
+      const path = (req.url ?? "/").split("?")[0];
+      if (path === "/pipeline") {
+        stats.pipeline++;
+        if (!Array.isArray(body)) return send(res, 400, { error: "pipeline body must be an array of commands" });
+        return send(res, 200, { result: body.map(exec) });
+      }
+      stats.single++;
+      if (!Array.isArray(body)) return send(res, 400, { error: "command must be an array" });
+      const out = exec(body);
+      if (out.error) {
+        stats.rejected++;
+        return send(res, 400, out); // exactly what Upstash answers for INCR k EXPIRE 61
+      }
+      return send(res, 200, out);
+    });
+  });
+  return { server, stats };
+}
 
 // R3: admin tokens in tests must satisfy the production bar (≥32 chars,
 // not a known default) — a weak token would leave the admin surface closed.
@@ -57,6 +149,7 @@ const server = spawn("node", ["scripts/dev-api.mjs"], { env, stdio: ["ignore", "
 const server3 = spawn("node", ["scripts/dev-api.mjs"], { env: env3, stdio: ["ignore", "pipe", "pipe"] });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
+let redisMock, poisonMock, redisApi, poisonApi, failingServer, mock;
 const check = (name, cond, extra = "") => {
   console.log(`${cond ? "✓" : "✗"} ${name}${cond ? "" : " — " + extra}`);
   if (!cond) failed++;
@@ -141,12 +234,12 @@ try {
   // 10. R8: non-2xx persistence (Upstash failure) → 503, never a false 201/200.
   // A mock Upstash REST proxy answers 500 to everything; a second API
   // instance is pointed at it.
-  const mock = http.createServer((req, res) => {
+  mock = http.createServer((req, res) => {
     res.writeHead(500, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ error: "simulated upstash failure" }));
   });
   await new Promise((resolve) => mock.listen(PORT_MOCK, "127.0.0.1", resolve));
-  const failingServer = spawn("node", ["scripts/dev-api.mjs"], { env: envFail, stdio: ["ignore", "pipe", "pipe"] });
+  failingServer = spawn("node", ["scripts/dev-api.mjs"], { env: envFail, stdio: ["ignore", "pipe", "pipe"] });
   await wait(700);
   const failedIntake = await fetch(BASE_FAIL + "/api/quote", {
     method: "POST",
@@ -305,6 +398,93 @@ try {
   const b1bad = await unitIntake({ ...VALID, email: "sofiane@" });
   check("B1: a truncated address is still refused with a field error (400)", b1bad.status === 400 && Boolean(b1bad.body?.fields?.email), JSON.stringify(b1bad.body));
 
+  // B4: rate limiting must really reach Redis. A mock Upstash enforces
+  // single-command semantics, and an API instance is pointed at it.
+  redisMock = createRedisMock();
+  await new Promise((resolve) => redisMock.server.listen(PORT_REDIS, "127.0.0.1", resolve));
+  redisApi = spawn("node", ["scripts/dev-api.mjs"], {
+    env: {
+      ...baseEnv,
+      PORT: String(PORT_REDIS_API),
+      DEV_DATA_FILE: "", // force the Redis store, not the dev file store
+      UPSTASH_REDIS_REST_URL: `http://127.0.0.1:${PORT_REDIS}`,
+      UPSTASH_REDIS_REST_TOKEN: "mock-token",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  poisonMock = createRedisMock({ poisonDay: true });
+  await new Promise((resolve) => poisonMock.server.listen(PORT_POISON, "127.0.0.1", resolve));
+  poisonApi = spawn("node", ["scripts/dev-api.mjs"], {
+    env: {
+      ...baseEnv,
+      PORT: String(PORT_POISON_API),
+      DEV_DATA_FILE: "",
+      UPSTASH_REDIS_REST_URL: `http://127.0.0.1:${PORT_POISON}`,
+      UPSTASH_REDIS_REST_TOKEN: "mock-token",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  await wait(700);
+
+  const viaRedis = (ip) =>
+    fetch(BASE_REDIS_API + "/api/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Forwarded-For": ip },
+      body: JSON.stringify({ ...VALID, email: "sofiane@gmail.com" }),
+    });
+  const w1 = await viaRedis("203.0.113.7");
+  const w2 = await viaRedis("203.0.113.7");
+  const w3 = await viaRedis("203.0.113.7");
+  const w4 = await viaRedis("203.0.113.7");
+  check(
+    "B4: the shared Redis window allows 3 then limits the 4th (201,201,201,429)",
+    w1.status === 201 && w2.status === 201 && w3.status === 201 && w4.status === 429,
+    `${w1.status},${w2.status},${w3.status},${w4.status}`,
+  );
+  const otherIp = await viaRedis("203.0.113.8");
+  check("B4: a different visitor has their own window (201)", otherIp.status === 201, "got " + otherIp.status);
+  check(
+    "B4: the limiter used /pipeline and no command was rejected",
+    redisMock.stats.pipeline >= 5 && redisMock.stats.rejected === 0,
+    JSON.stringify(redisMock.stats),
+  );
+  // Now prove the mock really does enforce single-command semantics, by
+  // sending it the shape the old code sent. This is asserted AFTER the
+  // rejected-counter check above so the probe cannot mask a real failure.
+  const legacy = await fetch(`http://127.0.0.1:${PORT_REDIS}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(["INCR", "feldrone:rl:m:198.51.100.9", "EXPIRE", 61]),
+  });
+  const legacyBody = await legacy.json().catch(() => null);
+  check(
+    "B4: the mock rejects the legacy INCR+EXPIRE shape as Upstash does (400, wrong number of arguments)",
+    legacy.status === 400 && /wrong number of arguments/.test(String(legacyBody?.error ?? "")),
+    `${legacy.status} ${JSON.stringify(legacyBody)}`,
+  );
+  // Decisive: with the daily bucket already exhausted in Redis, the FIRST
+  // request must be limited. A silent fallback to per-instance memory would
+  // have allowed it, which is exactly the failure mode being repaired.
+  const poisoned = await fetch(BASE_POISON_API + "/api/quote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Forwarded-For": "198.51.100.10" },
+    body: JSON.stringify({ ...VALID, email: "sofiane@gmail.com" }),
+  });
+  check(
+    "B4: the Redis counter is really consulted — exhausted day bucket limits the FIRST request (429, not a memory fallback 201)",
+    poisoned.status === 429,
+    "got " + poisoned.status,
+  );
+  // The record still persists through the same mock (HSET), so intake is not
+  // merely rate-limiting correctly while losing data.
+  const viaRedisList = await fetch(BASE_REDIS_API + "/api/quote-requests", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
+  const viaRedisListJson = await viaRedisList.json().catch(() => null);
+  check(
+    "B4: intake against Redis persists the record (200, count ≥ 4)",
+    viaRedisList.status === 200 && (viaRedisListJson?.count ?? 0) >= 4,
+    `${viaRedisList.status} count=${viaRedisListJson?.count}`,
+  );
+
   // 16. R8 success path: 201 is only returned after persistence.
   const listedFinal = await (await fetch(BASE + "/api/quote-requests", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } })).json();
   check("R8: 201 only after persistence (record readable back)", listedFinal.requests?.some((r) => r.id === goodJson.id) === true, `count=${listedFinal.count}`);
@@ -313,6 +493,12 @@ try {
 } finally {
   server.kill("SIGTERM");
   server3.kill("SIGTERM");
+  failingServer?.kill("SIGTERM");
+  redisApi?.kill("SIGTERM");
+  poisonApi?.kill("SIGTERM");
+  redisMock?.server.close();
+  poisonMock?.server.close();
+  mock?.close();
 }
 
 console.log(failed === 0 ? "\nALL API TESTS PASSED" : `\n${failed} TEST(S) FAILED`);
