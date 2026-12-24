@@ -160,6 +160,19 @@ export type WilayaQuick = {
 
 /** Alternative text for every photograph used by the site. */
 export type MediaAlts = {
+  /**
+   * C7 — every photograph on the site is licensed stock imagery, so each one is
+   * captionned with this label: a visitor must never mistake an illustration for
+   * a FEL DRONE mission, our own fleet or a client site. Rendered by
+   * `<IllustrationTag />` inside the plate, in every language.
+   */
+  caption: string;
+  /**
+   * Alt text for each photograph. It states what the picture shows and nothing
+   * else: no sensor, no output and no deliverable that the frame does not
+   * contain. Subjects are verified against each photograph's Pexels page — see
+   * docs/IMAGES.md for the inventory and the rule.
+   */
   hero: string;
   control: string;
   safety: string;

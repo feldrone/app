@@ -4,6 +4,7 @@ import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
 import { heroImage } from "../lib/images";
+import { IllustrationTag } from "./IllustrationTag";
 
 /**
  * Hero — the survey plate.
@@ -143,6 +144,8 @@ export default function Hero() {
                   fetchPriority="high"
                   decoding="async"
                 />
+                {/* C7 — licensed stock, not a FEL DRONE mission: say so. */}
+                <IllustrationTag label={dict.media.caption} />
               </div>
               {/* The plate's foot: a real datum, not a caption bar. The Plus
                   Code is a Latin identifier and stays LTR inside Arabic. */}

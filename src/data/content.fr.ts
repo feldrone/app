@@ -925,6 +925,7 @@ export const fr: Dictionary = {
   },
 
   media: {
+    caption: "Photo d'illustration",
     hero: img(heroImage),
     control: img(controlImage),
     safety: img(safetyImage),

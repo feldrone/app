@@ -7,6 +7,7 @@ import { requestQuote } from "../utils/quote";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { cn } from "../utils/cn";
+import { IllustrationTag } from "./IllustrationTag";
 
 /**
  * Services — seven poles, three of them priorities.
@@ -109,6 +110,9 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
             decoding="async"
             className="h-full w-full scale-[1.001] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
+          {/* C7 — the card photograph illustrates the discipline, never a
+              mission we flew or equipment we own. */}
+          <IllustrationTag label={dict.media.caption} />
         </div>
 
         <div className="order-3 min-w-0">

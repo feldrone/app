@@ -8,6 +8,7 @@ import { usePageMeta } from "../router/seo";
 import { breadcrumbNode, serviceListNode } from "../router/jsonld";
 import { requestQuoteRoute } from "../utils/quote";
 import { cn } from "../utils/cn";
+import { IllustrationTag } from "../components/IllustrationTag";
 
 /**
  * `/services` — the service overview.
@@ -95,6 +96,7 @@ export default function ServicesIndexPage() {
                         decoding="async"
                         className="h-full w-full object-cover"
                       />
+                      <IllustrationTag label={dict.media.caption} />
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-8 lg:p-10">

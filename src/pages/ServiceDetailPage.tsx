@@ -8,6 +8,7 @@ import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 import { breadcrumbNode, serviceNode } from "../router/jsonld";
 import { requestQuoteRoute } from "../utils/quote";
+import { IllustrationTag } from "../components/IllustrationTag";
 
 /**
  * One route, six service pages: `/services/:slug`.
@@ -36,7 +37,11 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
   }
 
   const primary = sources.find((s) => s.priority === "primary") ?? sources[0];
-  const image = sources.find((s) => s.image)?.image ?? sources[0].image;
+  const imageSource = sources.find((s) => s.image) ?? sources[0];
+  const image = imageSource.image;
+  /** Alt text is localised in the dictionary; `image.alt` is the French
+   *  canonical kept as a fallback (C7). */
+  const imageAlt = dict.media.services[imageSource.slug] ?? image.alt;
   const points = sources.flatMap((s) => s.points);
   const steps = sources.flatMap((s) => s.steps);
   const related = SERVICE_PAGES.filter((p) => p.slug !== slug).slice(0, 3);
@@ -146,11 +151,12 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
                       sizes={image.sizes}
                       width={image.width}
                       height={image.height}
-                      alt={image.alt}
+                      alt={imageAlt}
                       className="h-full w-full object-cover"
                       loading="lazy"
                       decoding="async"
                     />
+                    <IllustrationTag label={dict.media.caption} />
                   </div>
                   <figcaption className="border-t border-line bg-white px-5 py-4 text-[12px] leading-snug text-mute">
                     {dict.place.seatLine}

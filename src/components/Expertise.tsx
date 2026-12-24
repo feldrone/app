@@ -2,6 +2,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { useDict } from "../i18n";
 import { controlImage } from "../lib/images";
+import { IllustrationTag } from "./IllustrationTag";
 
 /**
  * Capability statement — two disciplines, one standard of execution.
@@ -46,6 +47,9 @@ export default function Expertise() {
                       loading="lazy"
                       decoding="async"
                     />
+                    {/* C7 — the picture illustrates the control station; it is not one of
+                        our operators. */}
+                    <IllustrationTag label={dict.media.caption} />
                   </div>
                 </div>
                 <figcaption className="mt-4 max-w-xs text-[13px] leading-relaxed text-mute">

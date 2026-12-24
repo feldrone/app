@@ -2,6 +2,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { useDict } from "../i18n";
 import { publishedDemonstrationItems } from "../data/sections";
+import { IllustrationTag } from "./IllustrationTag";
 
 /**
  * Demonstration — example deliverables.
@@ -58,13 +59,14 @@ export default function Demonstration() {
                 {/* The plate now always carries a real sample: the frame is the
                     same measured one the hero photograph sits in, and the alt
                     text says what the image actually shows. */}
-                <div className="survey-plate aspect-[16/10] w-full overflow-hidden">
+                <div className="survey-plate relative aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={item.media.src}
                     alt={item.media.alt}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
+                  <IllustrationTag label={dict.media.caption} />
                 </div>
 
                 <div className="mt-5 flex items-center gap-3">

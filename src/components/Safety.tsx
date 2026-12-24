@@ -2,6 +2,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { useDict } from "../i18n";
 import { safetyImage } from "../lib/images";
+import { IllustrationTag } from "./IllustrationTag";
 
 /**
  * Operational standards — the single intentional dark band on the page, used
@@ -73,6 +74,8 @@ export default function Safety() {
                       loading="lazy"
                       decoding="async"
                     />
+                    {/* C7 — the same rule inside the dark band, on the inverse tone. */}
+                    <IllustrationTag label={dict.media.caption} tone="inverse" />
                   </div>
                 </div>
                 <figcaption className="mt-3 text-[12.5px] leading-snug text-white/70">
