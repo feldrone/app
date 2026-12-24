@@ -44,7 +44,17 @@ export default function ContactPage() {
     ct.whatsappMessage("", ""),
   )}`;
 
-  const channels = [
+  /* C2 — `note` is optional: a channel carries a second line only when there is
+     something verified to put in it. The phone row's second line was a pending
+     marker, so the row now shows the number and nothing else. */
+  const channels: {
+    icon: typeof Phone;
+    label: string;
+    note?: string;
+    href?: string;
+    dir?: "ltr";
+    external?: boolean;
+  }[] = [
     {
       icon: MapPin,
       label: dict.place.seatLine,
@@ -55,7 +65,6 @@ export default function ContactPage() {
     {
       icon: Phone,
       label: company.phone,
-      note: ct.phoneNote,
       href: `tel:${company.phoneHref}`,
       dir: "ltr" as const,
     },
@@ -120,11 +129,13 @@ export default function ContactPage() {
                           {channel.label}
                         </span>
                       </span>
-                      <span className="mt-1 block text-[12.5px] text-mute">{channel.note}</span>
+                      {channel.note ? (
+                        <span className="mt-1 block text-[12.5px] text-mute">{channel.note}</span>
+                      ) : null}
                     </>
                   );
                   return (
-                    <li key={channel.note} className="border-b border-line">
+                    <li key={channel.href ?? channel.label} className="border-b border-line">
                       <div className="flex items-start gap-4 py-6">
                         <Icon size={18} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
                         {channel.href ? (

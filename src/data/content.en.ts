@@ -3,8 +3,9 @@
  *
  * B2B English for an Algerian drone operator: factual, restrained, no
  * marketing inflation. Mirrors `content.fr.ts` field for field — same facts,
- * same caveats ("To be completed" where a specification is not verified), no
- * claim added or removed in translation.
+ * same caveats, no claim added or removed in translation. A specification that
+ * is not verified is not published at all rather than carrying a marker (C2 —
+ * see `data/sections.ts`).
  *
  * Service identifiers sent to POST /api/quote stay canonical (French) in
  * `apiValue`: only the visible labels change with the language.
@@ -22,7 +23,7 @@ const services: Dictionary["services"]["list"] = [
       "Aerial drone surveys for georeferenced orthophotos, digital models and plans — on quotation, study according to the requirement.",
     points: [
       "Georeferenced orthophotos — demonstration example",
-      "Digital terrain models (DTM) — to be completed, sensor dependent",
+      "Digital terrain models (DTM)",
       "Topographic plans — pricing according to the mission",
     ],
     steps: [
@@ -67,7 +68,7 @@ const services: Dictionary["services"]["list"] = [
     intro:
       "Diagnostics, repair and calibration of drones and sensors — traceability at every step, study according to the requirement.",
     points: [
-      "In-depth technical diagnostics — to be completed, model dependent",
+      "In-depth technical diagnostics",
       "Repair and return to service — on quotation",
       "Calibration and adjustment — pricing according to the mission",
     ],
@@ -91,7 +92,7 @@ const services: Dictionary["services"]["list"] = [
       "Drone-based thermal inspection for temperature surveys — on quotation, according to the requirement and site accessibility.",
     points: [
       "Aerial thermal surveys — demonstration example",
-      "Detection of thermal anomalies — interpretation to be completed",
+      "Detection of thermal anomalies",
       "Visual report — pricing according to the mission",
     ],
     steps: [
@@ -114,7 +115,7 @@ const services: Dictionary["services"]["list"] = [
       "Agricultural drone imaging (NDVI, plot monitoring) — services on study, with no yield promise.",
     points: [
       "NDVI imagery — demonstration example",
-      "Plot monitoring — to be completed",
+      "Plot monitoring",
       "Vigour maps — pricing according to the mission",
     ],
     steps: [
@@ -136,13 +137,13 @@ const services: Dictionary["services"]["list"] = [
     intro:
       "Professional drones and accessories — selected for the use case, tested before hand-over, on quotation.",
     points: [
-      "Professional aircraft — to be completed, availability dependent",
+      "Professional aircraft",
       "Sensors and accessories — on quotation",
       "Spare parts — pricing according to the mission",
     ],
     steps: [
       "Requirement and use-case definition",
-      "Equipment selection and configuration — to be completed",
+      "Equipment selection and configuration",
       "Testing and checks before hand-over",
       "Delivery and hand-over briefing",
     ],
@@ -159,7 +160,7 @@ const services: Dictionary["services"]["list"] = [
     intro:
       "Occasional provision of maintained aircraft under strict operational supervision — on quotation.",
     points: [
-      "Maintained and calibrated fleet — to be completed",
+      "Maintained and calibrated fleet",
       "Operational supervision",
       "One-off missions — pricing according to the mission",
     ],
@@ -302,7 +303,7 @@ export const en: Dictionary = {
       {
         n: "07",
         title: "Processing & control",
-        desc: "Data processing, quality checks — to be completed, sensor dependent.",
+        desc: "Data processing and quality checks.",
       },
       {
         n: "08",
@@ -317,8 +318,7 @@ export const en: Dictionary = {
     title: "What does a deliverable look like?",
     badge: "Demo",
     disclaimer:
-      "Demonstration example — not from a client mission. To be completed according to sensor and mission. On quotation.",
-    mediaPending: "Media to be supplied",
+      "Demonstration example — not from a client mission.",
     projectsTitle: "Projects",
     projectsBadge: "Transparency",
     projectsText:
@@ -327,52 +327,55 @@ export const en: Dictionary = {
       {
         slug: "orthophoto",
         title: "Orthophoto",
-        desc: "Demonstration example — not from a client mission. Georeferenced orthomosaic — to be completed.",
+        desc: "Demonstration example — not from a client mission. Georeferenced orthomosaic.",
+        media: null,
       },
       {
         slug: "mnt",
         title: "DTM",
-        desc: "Demonstration example — not from a client mission. Digital terrain model — to be completed.",
+        desc: "Demonstration example — not from a client mission. Digital terrain model.",
+        media: null,
       },
       {
         slug: "ndvi",
         title: "NDVI",
-        desc: "Demonstration example — not from a client mission. Vegetation vigour map — to be completed.",
+        desc: "Demonstration example — not from a client mission. Vegetation vigour map.",
+        media: null,
       },
       {
         slug: "rapport",
         title: "Report",
         desc: "Demonstration example — not from a client mission. Observation report — pricing according to the mission.",
+        media: null,
       },
     ],
   },
 
   equipment: {
     eyebrow: "Equipment",
-    mediaPending: "Media to be supplied",
     groups: [
       {
         category: "Aircraft",
         items: [
-          { label: "Professional multirotors", value: "To be completed — models according to availability" },
-          { label: "Flight time", value: "To be completed" },
-          { label: "Payload", value: "To be completed" },
+          { label: "Professional multirotors", value: null },
+          { label: "Flight time", value: null },
+          { label: "Payload", value: null },
         ],
       },
       {
         category: "Sensors",
         items: [
-          { label: "RGB / Photogrammetry", value: "To be completed — sensor according to mission" },
-          { label: "Thermal", value: "To be completed" },
-          { label: "Multispectral / NDVI", value: "To be completed" },
+          { label: "RGB / Photogrammetry", value: null },
+          { label: "Thermal", value: null },
+          { label: "Multispectral / NDVI", value: null },
         ],
       },
       {
         category: "Processing",
         items: [
-          { label: "Orthophoto", value: "On quotation — demonstration example" },
-          { label: "DTM / Modelling", value: "To be completed" },
-          { label: "Deliverables", value: "Pricing according to the mission" },
+          { label: "Orthophoto", value: null },
+          { label: "DTM / Modelling", value: null },
+          { label: "Deliverables", value: null },
         ],
       },
     ],
@@ -465,7 +468,7 @@ export const en: Dictionary = {
       // fields). No new capability, lead time or permit is claimed.
       {
         q: "Which deliverables do I receive after a surveying mission?",
-        a: "The deliverables agreed in the quotation: georeferenced orthophotos, a digital terrain model and plans according to the need. The exact content depends on the sensor used and remains to be completed case by case. Delivery includes archiving of the mission data.",
+        a: "The deliverables agreed in the quotation: georeferenced orthophotos, a digital terrain model and plans according to the need. The exact content depends on the sensor used. Delivery includes archiving of the mission data.",
       },
       {
         q: "What information makes a quotation more accurate?",
@@ -508,7 +511,6 @@ export const en: Dictionary = {
       "The declared activities of the company, as registered",
       "Real contact details: phone line, email, WhatsApp and the Plus Code of the office",
       "The eight-step method and the detailed workflow of every service",
-      "Equipment: verified capabilities only, everything else marked as to be completed",
     ],
     refuseTitle: "Not published, for lack of a verifiable basis",
     refuse: [
@@ -516,6 +518,7 @@ export const en: Dictionary = {
       "Customer or partner logos — no usage agreement",
       "Statistics, volumes, years in activity or success rates",
       "Displayed prices — pricing depends on the mission studied",
+      "Fleet and sensor specifications — no model, flight time or accuracy published without verified data",
       "Certifications or approvals that have not been issued to the company",
     ],
     afterTitle: "After the mission",
@@ -590,7 +593,6 @@ export const en: Dictionary = {
     title: "Let's talk about your project.",
     lede: "Quotes on study, pricing according to the mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
-    phoneNote: "direct line — business hours — to be completed",
     whatsappNote: "Pre-filled message according to service and wilaya",
     whatsappMessage: (service, wilaya) =>
       `Hello FEL DRONE — ${service ? `request for ${service}` : "information request"}${wilaya ? ` — wilaya ${wilaya}` : ""}`,

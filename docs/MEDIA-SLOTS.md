@@ -12,7 +12,10 @@
 
 ## Rule
 - Every aviation visual must show real professional UAVs, operators or workshops — never manned aircraft, cockpits, airports, military hardware.
-- Unknown or unverified media is marked **"Média à fournir"** — never faked.
+- Unknown or unverified media is **not published** (C2): the specimen, and the
+  whole section when no specimen has media, stays off the page, and the
+  navigation entries pointing at it are filtered out by `src/data/sections.ts`.
+  Nothing is faked and nothing is marked pending.
 - Demonstration placeholders must carry **"Exemple de démonstration — non issu d'une mission client"**
 
 ## Slots
@@ -48,19 +51,20 @@
 
 ### Demonstration (V10)
 - **Slots:** Orthophoto, MNT, NDVI, Rapport
-- **Each:** `Média à fournir` placeholder, bordered dashed, with disclaimer
+- **Each:** rendered only when a real sample exists — `items[].media = { src, alt }`;
+  with `media: null` (today, all four) the section is not rendered
 - **Disclaimer required:** "Exemple de démonstration — non issu d'une mission client"
-- **Status:** All marked À compléter — no client mission claimed
+- **Status:** no sample supplied yet — section withheld; no client mission claimed
 
 ### Equipment
 - **Slots:** Atelier photos, fiches techniques vérifiées, certificats
-- **Status:** Média à fournir — À compléter
+- **Status:** no verified specification yet — every row is `null`, section withheld
 - **Rule:** Never invent drone models, sensors, flight times, accuracy, payloads, certifications
 
 ### Projects
 - **Current:** "Premières réalisations à venir"
 - **Rule:** No client names, no results, no testimonials without verifiable base
-- **Media:** À compléter — will be fed only with real, authorized missions
+- **Media:** none yet — will be fed only with real, authorised missions
 
 ### Brand
 - **Mark:** V10 FLIGHT ARC — FD + flight arc — generated via `scripts/brand-gen.mjs`

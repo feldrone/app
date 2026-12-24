@@ -9,7 +9,11 @@
  * EDITORIAL RULES (V10, still in force):
  * - No invented prices, drone models, sensors, flight times, accuracy,
  *   payloads, certifications, partnerships, clients, testimonials, stats.
- * - Unknown specs = "À compléter"
+ * - A specification that has not been verified is not published at all: its
+ *   value is `null`, the row disappears, a group left without rows disappears,
+ *   and a section left without groups disappears together with the navigation
+ *   entries pointing at it (C2 — the decision lives in `data/sections.ts`).
+ *   The former marker vocabulary is gone from every string.
  * - Registry identifiers come from `data/company.ts` — never duplicated here.
  * - Amine note exactly "Étudiant en informatique."
  * - Roles use uppercase ACTIONNAIRE per spec
@@ -28,7 +32,7 @@ const services: Dictionary["services"]["list"] = [
       "Relevés aériens par drone pour orthophotos géoréférencées, modèles numériques et plans — sur devis, étude selon le besoin.",
     points: [
       "Orthophotos géoréférencées — exemple de démonstration",
-      "Modèles numériques de terrain (MNT) — À compléter selon capteur",
+      "Modèles numériques de terrain (MNT)",
       "Plans topographiques — tarification selon la mission",
     ],
     steps: [
@@ -73,7 +77,7 @@ const services: Dictionary["services"]["list"] = [
     intro:
       "Diagnostic, réparation et étalonnage des drones et capteurs — traçabilité à chaque étape, étude selon le besoin.",
     points: [
-      "Diagnostic technique approfondi — À compléter selon modèle",
+      "Diagnostic technique approfondi",
       "Réparation et remise en service — sur devis",
       "Étalonnage et calibration — tarification selon la mission",
     ],
@@ -97,7 +101,7 @@ const services: Dictionary["services"]["list"] = [
       "Inspection thermographique par drone pour relevés thermiques — sur devis, selon le besoin et l'accessibilité du site.",
     points: [
       "Relevés thermiques aériens — exemple de démonstration",
-      "Détection d'anomalies thermiques — interprétation à compléter",
+      "Détection d'anomalies thermiques",
       "Rapport visuel — tarification selon la mission",
     ],
     steps: [
@@ -120,7 +124,7 @@ const services: Dictionary["services"]["list"] = [
       "Imagerie agricole par drone (NDVI, suivi de parcelles) — prestations sur étude, sans promesse de rendement.",
     points: [
       "Imagerie NDVI — exemple de démonstration",
-      "Suivi de parcelles — À compléter",
+      "Suivi de parcelles",
       "Cartes de vigueur — tarification selon la mission",
     ],
     steps: [
@@ -142,13 +146,13 @@ const services: Dictionary["services"]["list"] = [
     intro:
       "Drones professionnels et accessoires — sélection selon l'usage, testés avant remise, sur devis.",
     points: [
-      "Aéronefs professionnels — À compléter selon disponibilité",
+      "Aéronefs professionnels",
       "Capteurs et accessoires — sur devis",
       "Pièces de rechange — tarification selon la mission",
     ],
     steps: [
       "Expression du besoin et du cas d'usage",
-      "Sélection du matériel et configuration — À compléter",
+      "Sélection du matériel et configuration",
       "Tests et vérifications avant remise",
       "Livraison et prise en main",
     ],
@@ -165,7 +169,7 @@ const services: Dictionary["services"]["list"] = [
     intro:
       "Mise à disposition ponctuelle d'aéronefs entretenus, sous supervision opérationnelle stricte — sur devis.",
     points: [
-      "Flotte entretenue et calibrée — À compléter",
+      "Flotte entretenue et calibrée",
       "Supervision opérationnelle",
       "Missions ponctuelles — tarification selon la mission",
     ],
@@ -313,7 +317,7 @@ export const fr: Dictionary = {
       {
         n: "07",
         title: "Traitement & contrôle",
-        desc: "Traitement des données, vérifications qualité — À compléter selon capteur.",
+        desc: "Traitement des données et vérifications qualité.",
       },
       {
         n: "08",
@@ -328,8 +332,7 @@ export const fr: Dictionary = {
     title: "À quoi ressemble un livrable ?",
     badge: "Démo",
     disclaimer:
-      "Exemple de démonstration — non issu d'une mission client. À compléter selon capteur et mission. Sur devis.",
-    mediaPending: "Média à fournir",
+      "Exemple de démonstration — non issu d'une mission client.",
     projectsTitle: "Projets",
     projectsBadge: "Transparence",
     projectsText:
@@ -338,52 +341,55 @@ export const fr: Dictionary = {
       {
         slug: "orthophoto",
         title: "Orthophoto",
-        desc: "Exemple de démonstration — non issu d'une mission client. Orthomosaïque géoréférencée — À compléter.",
+        desc: "Exemple de démonstration — non issu d'une mission client. Orthomosaïque géoréférencée.",
+        media: null,
       },
       {
         slug: "mnt",
         title: "MNT",
-        desc: "Exemple de démonstration — non issu d'une mission client. Modèle numérique de terrain — À compléter.",
+        desc: "Exemple de démonstration — non issu d'une mission client. Modèle numérique de terrain.",
+        media: null,
       },
       {
         slug: "ndvi",
         title: "NDVI",
-        desc: "Exemple de démonstration — non issu d'une mission client. Carte de vigueur végétale — À compléter.",
+        desc: "Exemple de démonstration — non issu d'une mission client. Carte de vigueur végétale.",
+        media: null,
       },
       {
         slug: "rapport",
         title: "Rapport",
         desc: "Exemple de démonstration — non issu d'une mission client. Rapport d'observation — tarification selon la mission.",
+        media: null,
       },
     ],
   },
 
   equipment: {
     eyebrow: "Équipement",
-    mediaPending: "Média à fournir",
     groups: [
       {
         category: "Aéronefs",
         items: [
-          { label: "Multirotores professionnels", value: "À compléter — modèles selon disponibilité" },
-          { label: "Autonomie", value: "À compléter" },
-          { label: "Charge utile", value: "À compléter" },
+          { label: "Multirotores professionnels", value: null },
+          { label: "Autonomie", value: null },
+          { label: "Charge utile", value: null },
         ],
       },
       {
         category: "Capteurs",
         items: [
-          { label: "RGB / Photogrammétrie", value: "À compléter — capteur selon mission" },
-          { label: "Thermique", value: "À compléter" },
-          { label: "Multispectral / NDVI", value: "À compléter" },
+          { label: "RGB / Photogrammétrie", value: null },
+          { label: "Thermique", value: null },
+          { label: "Multispectral / NDVI", value: null },
         ],
       },
       {
         category: "Traitement",
         items: [
-          { label: "Orthophoto", value: "Sur devis — exemple de démonstration" },
-          { label: "MNT / Modélisation", value: "À compléter" },
-          { label: "Livrables", value: "Tarification selon la mission" },
+          { label: "Orthophoto", value: null },
+          { label: "MNT / Modélisation", value: null },
+          { label: "Livrables", value: null },
         ],
       },
     ],
@@ -476,7 +482,7 @@ export const fr: Dictionary = {
       // the form fields). No new capability, no delay, no permit is claimed.
       {
         q: "Quels livrables reçoit-on après une mission de topographie ?",
-        a: "Les livrables convenus au devis : orthophotos géoréférencées, modèle numérique de terrain et plans selon le besoin. Le contenu exact dépend du capteur employé et reste à renseigner au cas par cas. La livraison s'accompagne de l'archivage des données de la mission.",
+        a: "Les livrables convenus au devis : orthophotos géoréférencées, modèle numérique de terrain et plans selon le besoin. Le contenu exact dépend du capteur employé. La livraison s'accompagne de l'archivage des données de la mission.",
       },
       {
         q: "Quelles informations permettent un devis plus juste ?",
@@ -520,7 +526,6 @@ export const fr: Dictionary = {
       "Activités déclarées de la société, telles qu'enregistrées",
       "Coordonnées réelles : ligne téléphonique, e-mail, WhatsApp et Plus Code du siège",
       "Méthode en huit étapes et déroulé détaillé de chaque prestation",
-      "Équipement : seules les capacités vérifiées, le reste signalé comme à renseigner",
     ],
     refuseTitle: "Non publié, faute de base vérifiable",
     refuse: [
@@ -528,6 +533,7 @@ export const fr: Dictionary = {
       "Logos de clients ou de partenaires — aucun accord d'utilisation",
       "Statistiques, volumes, ancienneté ou taux de réussite",
       "Prix affichés — la tarification dépend de la mission étudiée",
+      "Caractéristiques de la flotte et des capteurs — aucun modèle, autonomie ou précision publié sans donnée vérifiée",
       "Certifications ou agréments qui n'ont pas été délivrés à la société",
     ],
     afterTitle: "Après la mission",
@@ -602,7 +608,6 @@ export const fr: Dictionary = {
     title: "Parlons de votre projet.",
     lede: "Devis sur étude, tarification selon la mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
-    phoneNote: "ligne directe — horaires ouvrés — À compléter",
     whatsappNote: "Message pré-rempli selon le service et la wilaya",
     whatsappMessage: (service, wilaya) =>
       `Bonjour FEL DRONE — ${service ? `demande ${service}` : "demande d'informations"} — ${wilaya ? `wilaya ${wilaya}` : ""}`,
@@ -735,8 +740,8 @@ export const fr: Dictionary = {
   /**
    * V12 — page copy for the real routes. Wording stays inside what V11 already
    * established: no client, no figure, no certification, no coverage claim.
-   * Unknown specifics keep the V10 convention ("À compléter", "sur devis",
-   * "selon la mission").
+   * Pricing stays honest ("sur devis", "selon la mission"); an unknown
+   * specific is simply not published (C2).
    */
   routes: {
     common: {

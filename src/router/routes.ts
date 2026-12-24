@@ -7,9 +7,15 @@
  * all read the same source.
  *
  * V12 keeps the V11 anchors working *in addition*: the home page still exposes
- * `#expertise`, `#services`, `#methode`, `#demonstration`, `#equipement`,
- * `#securite`, `#direction`, `#faq`, `#contact`, `#mentions-legales`, so older
- * links keep resolving while the navigation rail now points at real routes.
+ * `#expertise`, `#services`, `#methode`, `#securite`, `#direction`, `#faq`,
+ * `#contact`, `#mentions-legales`, so older links keep resolving while the
+ * navigation rail now points at real routes.
+ *
+ * C2: `#demonstration` and `#equipement` exist only while their sections have
+ * real content — sample media, verified specifications (`data/sections.ts`).
+ * An older link to either still loads the home page rather than failing; it
+ * simply has no section to scroll to until that content is supplied, and the
+ * navigation stops offering it in the meantime.
  */
 
 export type RouteName =

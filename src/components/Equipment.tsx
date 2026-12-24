@@ -1,12 +1,13 @@
 import Reveal from "./Reveal";
 import { useDict } from "../i18n";
+import { publishedEquipmentGroups } from "../data/sections";
 
 /**
  * Equipment / Capabilities — the specification sheet, and nothing else.
  *
  * C1: this section used to open on a band of three statements about how the
  * site was built ("verified capabilities, no invented catalogue", "only
- * verified capabilities are listed, the rest is marked to be completed", "no
+ * verified capabilities are listed, everything else carries a marker", "no
  * model, sensor, flight time or certification is invented") and to close on a
  * fourth about media still to be supplied. Those are notes to a reviewer, not
  * copy for a visitor, so they are gone. The section keeps the accessible name
@@ -21,6 +22,14 @@ import { useDict } from "../i18n";
 export default function Equipment() {
   const dict = useDict();
   const t = dict.equipment;
+  const groups = publishedEquipmentGroups(dict);
+
+  /* C2 — not one specification has been verified yet, so there is nothing to
+     publish: no rows, no sheet, no heading, and `visibleNavLinks()` drops the
+     navigation entry that used to point here. Fill a value in the three
+     dictionaries and the section, its nav entry and its footer entry all come
+     back on their own — the component and the data keep their shape. */
+  if (groups.length === 0) return null;
 
   return (
     <section id="equipement" aria-labelledby="equipement-heading" className="bg-white py-28 lg:py-36">
@@ -34,7 +43,7 @@ export default function Equipment() {
         {/* The specification sheet */}
         <Reveal>
           <div className="grid grid-cols-1 gap-x-10 gap-y-12 py-12 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-12">
-            {t.groups.map((group) => (
+            {groups.map((group) => (
               <div key={group.category}>
                 <h3 className="flex items-center gap-3 font-display text-[15px] font-semibold tracking-[-0.01em] text-navy-900">
                   <span className="tick-rule text-signal-600" aria-hidden="true" />

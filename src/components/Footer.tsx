@@ -3,6 +3,7 @@ import { company } from "../data/company";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
+import { visibleNavLinks } from "../data/sections";
 import Logo from "./Logo";
 
 /**
@@ -44,7 +45,7 @@ export default function Footer() {
               {t.sitemap}
             </p>
             <ul className="mt-5 space-y-3">
-              {dict.nav.links.map((link) => (
+              {visibleNavLinks(dict).map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className="text-[13.5px] transition-colors hover:text-white">
                     {link.label}

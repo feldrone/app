@@ -67,8 +67,26 @@ export type FaqItem = { q: string; a: string };
 export type NavLink = { href: string; label: string };
 export type Sector = { label: string; value: string };
 export type MethodStep = { n: string; title: string; desc: string };
-export type DemonstrationItem = { slug: string; title: string; desc: string };
-export type EquipmentGroup = { category: string; items: { label: string; value: string }[] };
+/**
+ * C2 — `media` is the gate: a specimen is rendered only when a real sample
+ * deliverable exists for it, and `alt` is required alongside `src` so a photo
+ * can never be published without text saying what it actually shows. While no
+ * sample has been supplied the field is null and the whole section stays off
+ * the page (see src/data/sections.ts).
+ */
+export type DemonstrationItem = {
+  slug: string;
+  title: string;
+  desc: string;
+  media: { src: string; alt: string } | null;
+};
+/**
+ * C2 — `value` is null when no verified specification exists. A null row is not
+ * rendered, a group left without rows is not rendered, and a section left
+ * without groups is not rendered: absence of data removes the row, it is never
+ * published as a placeholder.
+ */
+export type EquipmentGroup = { category: string; items: { label: string; value: string | null }[] };
 export type ServiceOption = { value: string; label: string };
 
 /* -------------------------------------------------------------------------- */
@@ -309,7 +327,6 @@ export type Dictionary = {
     title: string;
     badge: string;
     disclaimer: string;
-    mediaPending: string;
     projectsTitle: string;
     projectsBadge: string;
     projectsText: string;
@@ -318,7 +335,6 @@ export type Dictionary = {
 
   equipment: {
     eyebrow: string;
-    mediaPending: string;
     groups: EquipmentGroup[];
   };
 
@@ -377,7 +393,6 @@ export type Dictionary = {
     title: string;
     lede: string;
     plusCode: (code: string) => string;
-    phoneNote: string;
     whatsappNote: string;
     whatsappMessage: (service: string, wilaya: string) => string;
     mapTitle: string;

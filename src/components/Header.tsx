@@ -7,6 +7,7 @@ import { Link, useRouter } from "../router";
 import { PATHS, SERVICE_PAGES, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import { cn } from "../utils/cn";
+import { visibleNavLinks } from "../data/sections";
 
 /**
  * Corporate header: fixed rail with a stable height (--header-h), quiet
@@ -32,6 +33,10 @@ import { cn } from "../utils/cn";
  */
 export default function Header() {
   const dict = useDict();
+  /* C2 — a link to a section that has no content is not a link: the rail, the
+     sheet, the footer and the scroll-spy all read this filtered list, so an
+     entry can never outlive its section (and comes back with it). */
+  const navLinks = visibleNavLinks(dict);
   const { path, isActive } = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -54,7 +59,7 @@ export default function Header() {
       setActiveAnchor("");
       return;
     }
-    const hashes = dict.nav.links
+    const hashes = navLinks
       .map((link) => (link.href.includes("#") ? link.href.slice(link.href.indexOf("#")) : null))
       .filter((hash): hash is string => Boolean(hash));
     const targets = hashes
@@ -217,7 +222,7 @@ export default function Header() {
       inert={!open}
     >
       <nav aria-label={dict.nav.mobileAria} className="sheet-scroll flex flex-col overflow-y-auto px-6 pt-2">
-        {dict.nav.links.map((link) => (
+        {navLinks.map((link) => (
           <div key={link.href}>
             <Link
               to={link.href}
@@ -291,7 +296,7 @@ export default function Header() {
           </Link>
 
           <nav aria-label={dict.nav.aria} className="hidden items-center gap-4 xl:flex 2xl:gap-8">
-            {dict.nav.links.map((link) => {
+            {navLinks.map((link) => {
               if (link.href === PATHS.services) return <div key={link.href}>{servicesMenu}</div>;
               // B3: `routeLink` used to also accept any href starting with "/",
               // which is every section anchor written as `/#section` — so all

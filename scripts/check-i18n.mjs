@@ -106,6 +106,12 @@ for (const file of scanned) {
 const PLACEHOLDERS = [
   /translation here/i, /to translate/i, /à traduire/i, /a traduire/i, /todo/i, /tbd/i,
   /coming soon/i, /lorem ipsum/i, /placeholder text/i, /xxx+/i, /\bwip\b/i, /à compléter la traduction/i,
+  /* C2 — a visitor must never be shown a pending marker. The rule that used to
+     require these strings to be *translated* now forbids them outright: data
+     that has not been verified is not published, so there is nothing to mark.
+     All three languages, plus the "media to be supplied" variants. */
+  /à compléter/i, /à renseigner/i, /to be completed/i, /media to be supplied/i,
+  /média à fournir/i, /قيد الاستكمال/, /وسائط تُوفَّر/,
 ];
 function walk(node, pathStr, loc, visit) {
   if (typeof node === "string") return visit(node, pathStr, loc);
@@ -227,14 +233,49 @@ if (base.equipmentGroups !== 9) fail(`equipment rows: ${base.equipmentGroups} (e
 if (base.team !== 3) fail(`team members: ${base.team} (expected 3)`);
 /* V13 counts — one FAQ block of 10 (6 original + 4 recomposed from validated
    content), and the three new blocks with their fixed cardinality. */
-if (base.credPublish !== 5) fail(`credentials.publish: ${base.credPublish} (expected 5)`);
-if (base.credRefuse !== 5) fail(`credentials.refuse: ${base.credRefuse} (expected 5)`);
+/* C2 — intentional change: the counts are updated, the checks are not removed.
+   The equipment row left `publish` (the section is not rendered while no
+   specification is verified, so claiming it as published would be false) and
+   joined `refuse`, which is exactly the list of what is not published for lack
+   of a verifiable basis. 5/5 → 4/6. */
+if (base.credPublish !== 4) fail(`credentials.publish: ${base.credPublish} (expected 4 since C2)`);
+if (base.credRefuse !== 6) fail(`credentials.refuse: ${base.credRefuse} (expected 6 since C2)`);
 if (base.credAfter !== 3) fail(`credentials.after: ${base.credAfter} (expected 3)`);
 if (base.finderNeeds !== 7) fail(`finder needs: ${base.finderNeeds} (expected 7)`);
 if (base.finderContexts !== 4) fail(`finder contexts: ${base.finderContexts} (expected 4)`);
 if (base.finderNotes !== base.finderContexts)
   fail(`finder contextNote: ${base.finderNotes} notes for ${base.finderContexts} contexts (one per context)`);
 if (base.wilayaSuggestions !== 8) fail(`wilaya suggestions: ${base.wilayaSuggestions} (expected 8)`);
+
+/* C2 — "no data ⇒ no row and no section" is derived from the data by
+   src/data/sections.ts, so the data must keep the shape that derivation reads.
+   Three invariants, in all three languages:
+     · the gated nav entries stay in the dictionaries (filtering happens at
+       render time — deleting them here would break the section's return);
+     · a specification is either null (row not rendered) or a real string, so an
+       empty string can never sneak a blank row onto the page;
+     · demonstration media is either null or carries src *and* alt, so a photo
+       can never be published without text saying what it actually shows. */
+const GATED_ANCHORS = ["/#equipement", "/#demonstration"];
+for (const [loc, d] of Object.entries(dicts)) {
+  for (const anchor of GATED_ANCHORS)
+    if (!d.nav.links.some((l) => l.href === anchor))
+      fail(`${loc}: nav.links lost ${anchor} — C2 filters at render time, the entry must stay in the data`);
+  const rows = d.equipment.groups.flatMap((g) => g.items);
+  for (const group of d.equipment.groups)
+    for (const item of group.items)
+      if (item.value !== null && !String(item.value).trim())
+        fail(`${loc}: equipment "${group.category} / ${item.label}" is an empty string — use null so the row is not rendered`);
+  for (const item of d.demonstration.items)
+    if (item.media !== null && !(item.media.src?.trim() && item.media.alt?.trim()))
+      fail(`${loc}: demonstration "${item.slug}" has media without both src and alt text`);
+  const published = rows.filter((i) => i.value !== null).length;
+  const specimens = d.demonstration.items.filter((i) => i.media !== null).length;
+  notes.push(
+    `${loc}: C2 gates — equipment ${published}/${rows.length} rows publishable (${published > 0 ? "section renders" : "section withheld"})` +
+      ` · demonstration ${specimens}/${d.demonstration.items.length} specimens with media (${specimens > 0 ? "section renders" : "section withheld"})`,
+  );
+}
 for (const loc of ["en", "ar"]) {
   const s = shape(loc);
   for (const key of [

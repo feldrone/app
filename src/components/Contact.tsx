@@ -50,7 +50,10 @@ export default function Contact() {
                 <Phone size={18} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
                 <a href={`tel:${company.phoneHref}`} className="group text-[14px] text-ink transition-colors hover:text-navy-900">
                   <span dir="ltr" className="inline-block">{company.phone}</span>
-                  <span className="block text-[12px] text-mute group-hover:text-ink-soft">{t.phoneNote}</span>
+                  {/* C2 — this second line described the phone row with a
+                      pending marker. The number is real, the opening hours have
+                      not been supplied, so the line is gone rather than
+                      published as a placeholder. */}
                 </a>
               </li>
               <li className="flex items-start gap-4">

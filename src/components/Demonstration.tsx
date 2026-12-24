@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { useDict } from "../i18n";
+import { publishedDemonstrationItems } from "../data/sections";
 
 /**
  * Demonstration — example deliverables.
@@ -27,6 +28,14 @@ import { useDict } from "../i18n";
 export default function Demonstration() {
   const dict = useDict();
   const t = dict.demonstration;
+  const items = publishedDemonstrationItems(dict);
+
+  /* C2 — no sample deliverable has been supplied, so there is nothing to
+     demonstrate: an empty frame is not a specimen. The section stays out of
+     the page and `visibleNavLinks()` drops the entry pointing at it. Supplying
+     real media (with the alt text the type demands next to it) brings the
+     section back without a change here. */
+  if (items.length === 0) return null;
 
   return (
     <section
@@ -44,14 +53,18 @@ export default function Demonstration() {
 
         <Reveal>
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:gap-x-10">
-            {t.items.map((item) => (
+            {items.map((item) => (
               <article key={item.slug} className="group">
-                {/* The unexposed plate: the frame is ready, the media is not. */}
-                <div className="survey-plate aspect-[16/10] w-full">
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-paper transition-colors duration-500 group-hover:bg-white">
-                    <span className="tick-rule text-signal-600" aria-hidden="true" />
-                    <span className="text-[12px] text-mute">{t.mediaPending}</span>
-                  </div>
+                {/* The plate now always carries a real sample: the frame is the
+                    same measured one the hero photograph sits in, and the alt
+                    text says what the image actually shows. */}
+                <div className="survey-plate aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={item.media.src}
+                    alt={item.media.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
 
                 <div className="mt-5 flex items-center gap-3">
