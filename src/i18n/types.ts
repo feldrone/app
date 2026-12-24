@@ -284,7 +284,14 @@ export type Dictionary = {
 
   hero: {
     aria: string;
-    eyebrow: string;
+    /**
+     * C5 — the hero's one proof line. It replaces the former `eyebrow`, which
+     * repeated the services band lede. It may only restate a fact that already
+     * exists in the dictionaries (today: a retired aviation professional
+     * supervises the flights — `leadership.members[].note`); no name, no title,
+     * no certificate number may be added here without the owner supplying it.
+     */
+    proof: string;
     titleTop: string;
     titleBottom: string;
     body: (company: { legalName: string }) => string;

@@ -139,7 +139,11 @@ for (const [loc, d] of Object.entries(dicts)) {
        string may end on a separator, hold a doubled space, or put a space
        before a comma or a full stop. French spacing before ":" ";" "!" "?" is
        correct typography and is deliberately not flagged. */
-    if (/[\s—–\-,،;؛:]$/.test(value.trim()))
+    /* C5 — the headline is one sentence the owner supplied verbatim, split at
+       its comma across the mark's 45° shear: `titleTop` + " " + `titleBottom`
+       is that sentence. The first half therefore ends on a comma by design, and
+       the harness proves the two halves stay separate words. */
+    if (p !== "hero.titleTop" && /[\s—–\-,،;؛:]$/.test(value.trim()))
       fail(`${l}: string ends on a dangling separator at ${p} — "…${value.slice(-50)}"`);
     if (/ {2}/.test(value)) fail(`${l}: doubled space at ${p} — "${value.slice(0, 60)}"`);
     if (/\s[.,]/.test(value)) fail(`${l}: space before a comma or full stop at ${p} — "${value.slice(0, 60)}"`);

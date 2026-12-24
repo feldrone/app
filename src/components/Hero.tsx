@@ -31,6 +31,11 @@ import { heroImage } from "../lib/images";
  *  - the uppercase micro-labels on the sector rail and the `PHONE — label`
  *    em-dash meta string.
  *
+ * C5: the hero text inventory is now exactly one headline, one short sentence,
+ * two buttons and one proof line. The eyebrow is gone — it repeated the
+ * services band lede — and the body no longer enumerates all seven poles, which
+ * the services band does in full.
+ *
  * Untouched, deliberately: `id="accueil"` (a legacy anchor must keep
  * resolving), `aria-label`, every string from the active dictionary, the
  * language-independent registry values, `rc` (never rendered outside the legal
@@ -53,10 +58,14 @@ export default function Hero() {
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-x-12 gap-y-14 px-6 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-7">
+          {/* C5 — one proof line above the headline, in the slot the former
+              eyebrow occupied. It restates a single existing fact (a retired
+              aviation professional supervises the flights) instead of listing
+              the services again, which is what the services band is for. */}
           <div data-i="1" className="mb-7 flex items-start gap-3.5">
             <span className="tick-rule mt-[7px] text-signal-600" aria-hidden="true" />
             <p className="max-w-md text-[13.5px] leading-relaxed text-ink-soft sm:text-[14.5px]">
-              {hero.eyebrow}
+              {hero.proof}
             </p>
           </div>
 

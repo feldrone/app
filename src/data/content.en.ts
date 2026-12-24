@@ -215,12 +215,11 @@ export const en: Dictionary = {
 
   hero: {
     aria: "Introduction to FEL DRONE",
-    eyebrow:
-      "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics — eight steps, zero improvisation.",
-    titleTop: "Aerial survey data",
-    titleBottom: "operated like aircraft.",
+    proof: "Flights are supervised by a retired aviation executive.",
+    titleTop: "Your site measured from the air,",
+    titleBottom: "your plans in hand.",
     body: (c) =>
-      `${c.legalName} in El Tarf: drone surveying & photogrammetry, site monitoring, maintenance & diagnostics, thermal imaging, agriculture, sales and rental. Eight-step method, priced on quotation.`,
+      `${c.legalName} in El Tarf: aerial drone surveys, from the flight plan to the deliverable.`,
     ctaPrimary: "Request a quote",
     ctaSecondary: "Explore our services",
     phoneLabel: "direct line",

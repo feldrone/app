@@ -229,12 +229,11 @@ export const fr: Dictionary = {
 
   hero: {
     aria: "Présentation de FEL DRONE",
-    eyebrow:
-      "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone — huit étapes, zéro improvisation.",
-    titleTop: "Des relevés aériens",
-    titleBottom: "exploités comme des aéronefs.",
+    proof: "Les vols sont supervisés par un cadre de l'aviation à la retraite.",
+    titleTop: "Votre terrain mesuré depuis le ciel,",
+    titleBottom: "vos plans en main.",
     body: (c) =>
-      `${c.legalName} à El Tarf : topographie & photogrammétrie par drone, suivi de chantier, maintenance & diagnostic, thermographie, agriculture, vente et location. Méthode en huit étapes, tarification sur devis.`,
+      `${c.legalName} à El Tarf : relevés aériens par drone, du plan de vol au livrable.`,
     ctaPrimary: "Demander un devis",
     ctaSecondary: "Découvrir nos services",
     phoneLabel: "ligne directe",
