@@ -39,7 +39,7 @@ export default function SectionHeading({
     <Reveal className={cn("max-w-2xl", className)}>
       <p
         className={cn(
-          "mb-6 flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium",
+          "mb-4 flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium md:mb-6",
           tone === "navy" ? "text-signal-500" : "text-navy-700",
         )}
       >
@@ -58,7 +58,7 @@ export default function SectionHeading({
       {lede && (
         <p
           className={cn(
-            "mt-6 max-w-xl text-[16.5px] leading-[1.62]",
+            "mt-4 max-w-xl text-[16.5px] leading-[1.62] md:mt-6",
             tone === "navy" ? "text-white/70" : "text-ink-soft",
           )}
         >

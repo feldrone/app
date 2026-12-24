@@ -61,10 +61,16 @@ export default function Credentials() {
       : legal.activitiesList[0];
 
   /** Verifiable facts only — labels already exist in the dictionary, values
-   *  come from the registry record and from `place`. No RC number here. */
+   *  come from the registry record and from `place`. No RC number here.
+   *
+   *  C4 dropped the registered-seat row: the same string was on this page three
+   *  times — here, in the contact band and in the footer of every route — and
+   *  the brief allows no repeated paragraph. The seat is still published in the
+   *  contact band, in the footer, on /a-propos and in the legal notice, and the
+   *  link below reaches the full record. `place.seatLine` is untouched, so
+   *  putting the row back is one line. */
   const facts: { term: string; value: React.ReactNode }[] = [
     { term: legal.legalForm, value: legal.legalFormValue },
-    { term: legal.seat, value: dict.place.seatLine },
     { term: "Plus Code", value: <span dir="ltr">{company.plusCode}</span> },
     { term: legal.activities, value: activities },
     {
@@ -91,7 +97,7 @@ export default function Credentials() {
     <section
       id="transparence"
       aria-labelledby="credentials-heading"
-      className="bg-paper py-28 lg:py-36"
+      className="bg-paper py-14 md:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <SectionHeading
@@ -99,10 +105,10 @@ export default function Credentials() {
           eyebrow={t.eyebrow}
           title={t.title}
           lede={t.lede}
-          className="mb-14 lg:mb-20"
+          className="mb-10 md:mb-14 lg:mb-20"
         />
 
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 md:gap-14 lg:grid-cols-12 lg:gap-10">
           {/* Verifiable facts — the registry-backed column */}
           <div className="lg:col-span-5">
             <Reveal>
@@ -112,7 +118,7 @@ export default function Credentials() {
               </h3>
               <dl className="mt-6 border-t border-line">
                 {facts.map((fact) => (
-                  <div key={fact.term} className="border-b border-line py-5">
+                  <div key={fact.term} className="border-b border-line py-3.5 md:py-5">
                     <dt className="text-[12px] font-medium text-mute">{fact.term}</dt>
                     <dd className="mt-1.5 text-[14px] leading-relaxed text-ink">{fact.value}</dd>
                   </div>
@@ -130,12 +136,12 @@ export default function Credentials() {
           {/* What we publish / what we refuse to claim */}
           <div className="lg:col-span-6 lg:col-start-7">
             <Reveal>
-              <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:gap-10">
                 <div>
                   <h3 className="font-display text-[14px] font-semibold tracking-[-0.01em] text-navy-900">
                     {t.publishTitle}
                   </h3>
-                  <ul className="mt-5 space-y-3.5" role="list">
+                  <ul className="mt-4 space-y-2.5 md:mt-5 md:space-y-3.5" role="list">
                     {t.publish.map((line) => (
                       <li
                         key={line}
@@ -153,7 +159,7 @@ export default function Credentials() {
                     <EyeOff size={15} className="text-mute" aria-hidden="true" />
                     {t.refuseTitle}
                   </h3>
-                  <ul className="mt-5 space-y-3.5" role="list">
+                  <ul className="mt-4 space-y-2.5 md:mt-5 md:space-y-3.5" role="list">
                     {t.refuse.map((line) => (
                       <li
                         key={line}
@@ -169,7 +175,7 @@ export default function Credentials() {
 
               {/* After the mission — retention, stated only as far as the method
                 already states it (step 08: delivery + archiving). */}
-              <div className="mt-12 border border-line bg-white p-7">
+              <div className="mt-8 border border-line bg-white p-6 md:mt-12 md:p-7">
                 <h3 className="flex items-center gap-2.5 font-display text-[1.05rem] font-medium tracking-tight text-navy-900">
                   <LifeBuoy size={17} className="text-signal-600" aria-hidden="true" />
                   {t.afterTitle}

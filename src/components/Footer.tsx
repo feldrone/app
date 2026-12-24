@@ -29,7 +29,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white/90">
       <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Link to={PATHS.home} aria-label={dict.nav.logoHome}>
               <Logo dark />
@@ -44,7 +44,7 @@ export default function Footer() {
               <span className="tick-rule text-signal-500" aria-hidden="true" />
               {t.sitemap}
             </p>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
               {visibleNavLinks(dict).map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className="text-[13.5px] transition-colors hover:text-white">
@@ -65,7 +65,7 @@ export default function Footer() {
               <span className="tick-rule text-signal-500" aria-hidden="true" />
               {t.contactTitle}
             </p>
-            <address className="mt-5 space-y-2.5 text-[13.5px] leading-relaxed not-italic text-white/90">
+            <address className="mt-4 space-y-2 text-[13.5px] leading-relaxed not-italic text-white/90 sm:mt-5 sm:space-y-2.5">
               <p>{dict.place.seatLine}</p>
               <p>
                 <a href={`mailto:${company.email}`}>
@@ -81,7 +81,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-[12.5px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-4 border-t border-white/10 pt-6 sm:mt-14 sm:pt-7 text-[12.5px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.legalName}. {t.rights}
           </p>

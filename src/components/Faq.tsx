@@ -27,9 +27,9 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="bg-white py-32 lg:py-44">
+    <section id="faq" aria-labelledby="faq-heading" className="bg-white py-16 md:py-32 lg:py-44">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 md:gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <SectionHeading
               id="faq-heading"
@@ -41,7 +41,7 @@ export default function Faq() {
               <button
                 type="button"
                 onClick={() => requestQuote("Autre")}
-                className="mt-10 inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-[13px] font-medium tracking-wide text-navy-900 transition-[border-color,background-color,transform] duration-200 hover:border-navy-900 hover:bg-paper active:translate-y-px"
+                className="mt-7 inline-flex items-center gap-2 border border-line-strong px-5 py-3 md:mt-10 text-[13px] font-medium tracking-wide text-navy-900 transition-[border-color,background-color,transform] duration-200 hover:border-navy-900 hover:bg-paper active:translate-y-px"
               >
                 {t.askCta}
               </button>
@@ -64,7 +64,7 @@ export default function Faq() {
                           aria-expanded={isOpen}
                           aria-controls={panelId}
                           onClick={() => setOpen(isOpen ? null : i)}
-                          className="group flex w-full items-baseline justify-between gap-8 py-6 text-start"
+                          className="group flex w-full items-baseline justify-between gap-6 py-4 text-start md:gap-8 md:py-6"
                         >
                           <span
                             className={cn(

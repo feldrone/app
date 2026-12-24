@@ -27,10 +27,10 @@ export default function Safety() {
     <section
       id="securite"
       aria-labelledby="safety-heading"
-      className="relative overflow-hidden bg-navy-900 py-32 text-white lg:py-44"
+      className="relative overflow-hidden bg-navy-900 py-16 text-white md:py-32 lg:py-44"
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 md:gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <SectionHeading
               id="safety-heading"
@@ -41,9 +41,9 @@ export default function Safety() {
             />
 
             <Reveal>
-            <dl className="mt-12 border-b border-white/15">
+            <dl className="mt-8 border-b border-white/15 md:mt-12">
               {t.standards.map((item) => (
-                  <div key={item.n} className="grid grid-cols-[4.25rem_1fr] gap-x-6 border-t border-white/15 py-6">
+                  <div key={item.n} className="grid grid-cols-[4.25rem_1fr] gap-x-6 border-t border-white/15 py-4 md:py-6">
                     <dt className="font-display text-[15px] font-medium tracking-wide text-signal-500">
                       <span dir="ltr">{item.n}</span>
                     </dt>
@@ -61,7 +61,7 @@ export default function Safety() {
             <Reveal className="h-full">
               <figure className="relative h-full">
                 <div className="survey-plate survey-plate--inverse h-full">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden lg:h-full lg:min-h-[420px]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden md:aspect-[4/5] lg:h-full lg:min-h-[420px]">
                     <img
                       src={safetyImage.src}
                       srcSet={safetyImage.srcSet}

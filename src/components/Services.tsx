@@ -42,7 +42,7 @@ export default function Services() {
   const t = dict.services;
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-paper py-28 lg:py-36">
+    <section id="services" aria-labelledby="services-heading" className="bg-paper py-14 md:py-28 lg:py-36">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         {/* Header band, then a full-width index.
             The index was first set beside the heading in an 8-of-12 column, and
@@ -88,7 +88,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
 
   return (
     <article className={cn("group index-row", lead && "index-row--lead")}>
-      <div className="grid grid-cols-1 gap-5 py-7 lg:grid-cols-[3rem_10.5rem_minmax(0,1fr)_auto] lg:items-start lg:gap-7 lg:py-8">
+      <div className="grid grid-cols-1 gap-4 py-5 md:gap-5 md:py-7 lg:grid-cols-[3rem_10.5rem_minmax(0,1fr)_auto] lg:items-start lg:gap-7 lg:py-8">
         {/* Catalogue reference — the dictionary's own number, used as a pointer.
             Order is explicit at every width: on a phone the photograph leads and
             the reference then labels the text block; from lg the four columns run
@@ -97,7 +97,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
           <span dir="ltr">{service.index}</span>
         </p>
 
-        <div className="relative order-1 aspect-[16/9] w-full overflow-hidden bg-navy-900 lg:order-2 lg:aspect-[4/3] lg:w-full">
+        <div className="relative order-1 hidden aspect-[16/9] w-full overflow-hidden bg-navy-900 md:block lg:order-2 lg:aspect-[4/3] lg:w-full">
           <img
             src={service.image.src}
             srcSet={service.image.srcSet}
@@ -116,11 +116,11 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
           <h3 className="mt-1.5 font-display text-[1.28rem] leading-tight font-semibold tracking-[-0.015em] text-navy-900">
             {service.title}
           </h3>
-          <p className="mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-ink-soft">
+          <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-ink-soft md:mt-2.5">
             {service.intro}
           </p>
 
-          <ul className="mt-4 space-y-1.5" aria-label={t.coverageLabel(service.title)}>
+          <ul className="mt-3 space-y-1 md:mt-4 md:space-y-1.5" aria-label={t.coverageLabel(service.title)}>
             {service.points.map((point) => (
               <li
                 key={point}
@@ -137,7 +137,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="mt-5 inline-flex min-h-9 w-fit items-center gap-2 border-b border-transparent py-1 text-[12px] font-semibold text-navy-700 transition-colors hover:border-navy-700 hover:text-navy-900"
+            className="mt-3.5 hidden min-h-9 w-fit items-center gap-2 border-b border-transparent py-1 text-[12px] font-semibold text-navy-700 transition-colors hover:border-navy-700 hover:text-navy-900 md:inline-flex md:mt-5"
           >
             {t.stepsToggle}
             <ChevronDown
@@ -169,7 +169,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
           </div>
         </div>
 
-        <div className="order-4 flex flex-col items-start gap-3 lg:items-end lg:pt-1">
+        <div className="order-4 flex flex-row flex-wrap items-center gap-x-5 gap-y-3 md:flex-col md:items-start lg:items-end lg:pt-1">
           {lead && (
             <p className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-signal-600">
               <span className="datum" aria-hidden="true" />

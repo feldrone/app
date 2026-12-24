@@ -7,9 +7,14 @@
  * all read the same source.
  *
  * V12 keeps the V11 anchors working *in addition*: the home page still exposes
- * `#expertise`, `#services`, `#methode`, `#securite`, `#direction`, `#faq`,
- * `#contact`, `#mentions-legales`, so older links keep resolving while the
- * navigation rail now points at real routes.
+ * `#expertise`, `#services`, `#methode`, `#securite`, `#faq`, `#contact` and
+ * `#mentions-legales`, so older links keep resolving while the navigation rail
+ * points at real routes.
+ *
+ * C4: `#direction` moved to `/a-propos`, which is where the leadership band
+ * lives now — the landing page no longer carries it. An older `/#direction`
+ * link still loads the home page rather than failing; it has no section to
+ * scroll to, and `/a-propos#direction` is the anchor that resolves.
  *
  * C2: `#demonstration` and `#equipement` exist only while their sections have
  * real content — sample media, verified specifications (`data/sections.ts`).

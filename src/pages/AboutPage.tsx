@@ -124,7 +124,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-leadership-heading" className="bg-paper py-20 lg:py-28">
+      {/* C4 — `id="direction"` moved here with the content. The landing page no
+          longer carries a leadership band, and this section already held the
+          complete one, so the legacy anchor resolves where the section lives
+          now: /a-propos#direction. */}
+      <section id="direction" aria-labelledby="about-leadership-heading" className="bg-paper py-20 lg:py-28">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">

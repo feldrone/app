@@ -33,7 +33,7 @@ export default function LegalNotice() {
     <section
       id="mentions-legales"
       aria-labelledby="legal-heading"
-      className="scroll-mt-24 border-t border-line bg-paper py-14 lg:py-16"
+      className="scroll-mt-24 border-t border-line bg-paper py-10 md:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-5xl px-6 lg:px-12">
         <h2

@@ -32,7 +32,7 @@ export default function Equipment() {
   if (groups.length === 0) return null;
 
   return (
-    <section id="equipement" aria-labelledby="equipement-heading" className="bg-white py-28 lg:py-36">
+    <section id="equipement" aria-labelledby="equipement-heading" className="bg-white py-14 md:py-28 lg:py-36">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         {/* C1: the heading band was three statements about the site's own
             honesty policy. The label stays, for aria-labelledby, out of sight. */}

@@ -41,7 +41,7 @@ export default function Demonstration() {
     <section
       id="demonstration"
       aria-labelledby="demonstration-heading"
-      className="bg-paper py-28 lg:py-36"
+      className="bg-paper py-14 md:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <SectionHeading

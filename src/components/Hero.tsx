@@ -54,9 +54,9 @@ export default function Hero() {
     <section
       id="accueil"
       aria-label={hero.aria}
-      className="hero-stage relative overflow-hidden bg-paper pb-20 pt-[calc(var(--header-h)+4rem)] lg:pb-28 lg:pt-[calc(var(--header-h)+6.5rem)]"
+      className="hero-stage relative overflow-hidden bg-paper pb-14 pt-[calc(var(--header-h)+2.5rem)] md:pb-20 md:pt-[calc(var(--header-h)+4rem)] lg:pb-28 lg:pt-[calc(var(--header-h)+6.5rem)]"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-x-12 gap-y-14 px-6 lg:grid-cols-12 lg:px-12">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-x-12 gap-y-10 px-6 md:gap-y-14 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-7">
           {/* C5 — one proof line above the headline, in the slot the former
               eyebrow occupied. It restates a single existing fact (a retired
@@ -87,7 +87,7 @@ export default function Hero() {
             {hero.body(company)}
           </p>
 
-          <div data-i="4" className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div data-i="4" className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center md:mt-10">
             <Link
               to={PATHS.devis}
               className="inline-flex w-full min-h-[3.25rem] items-center justify-center bg-navy-900 px-8 py-4 text-[14.5px] font-medium text-white transition-colors duration-200 hover:bg-navy-800 active:translate-y-px sm:w-auto"
@@ -166,9 +166,9 @@ export default function Hero() {
 
       <div
         data-i="6"
-        className="mx-auto mt-16 max-w-[1400px] border-t border-line px-6 lg:mt-20 lg:px-12"
+        className="mx-auto mt-10 max-w-[1400px] border-t border-line px-6 md:mt-16 lg:mt-20 lg:px-12"
       >
-        <dl className="grid grid-cols-1 gap-x-10 gap-y-8 py-9 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-x-10 gap-y-5 py-7 sm:grid-cols-2 md:gap-y-8 md:py-9 lg:grid-cols-4">
           {dict.sectors.map((sector) => (
             <div key={sector.label}>
               <dt className="flex items-center gap-3 text-[13.5px] font-semibold text-navy-900">

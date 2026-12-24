@@ -26,15 +26,15 @@ export default function Expertise() {
   const principles = t.principles;
 
   return (
-    <section id="expertise" aria-labelledby="expertise-heading" className="bg-white py-32 lg:py-44">
+    <section id="expertise" aria-labelledby="expertise-heading" className="bg-white py-16 md:py-32 lg:py-44">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 md:gap-14 lg:grid-cols-12 lg:gap-10">
           {/* Image — offset, editorial framing */}
           <div className="lg:col-span-5 lg:col-start-1">
             <Reveal>
               <figure className="lg:me-10">
                 <div className="survey-plate">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-navy-900">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-900 md:aspect-[4/5]">
                     <img
                       src={controlImage.src}
                       srcSet={controlImage.srcSet}
@@ -65,11 +65,11 @@ export default function Expertise() {
             />
 
             <Reveal>
-              <dl className="mt-12 border-t border-line">
+              <dl className="mt-8 border-t border-line md:mt-12">
                 {principles.map((p) => (
                   <div
                     key={p.title}
-                    className="grid grid-cols-1 gap-x-8 gap-y-2 border-b border-line py-7 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]"
+                    className="grid grid-cols-1 gap-x-8 gap-y-2 border-b border-line py-5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] md:py-7"
                   >
                     <dt className="font-display text-[16.5px] leading-snug font-semibold tracking-[-0.01em] text-navy-900">
                       {p.title}

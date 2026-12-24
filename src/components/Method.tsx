@@ -24,10 +24,10 @@ export default function Method() {
     <section
       id="methode"
       aria-labelledby="methode-heading"
-      className="bg-white py-28 lg:py-36"
+      className="bg-white py-14 md:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 md:gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <SectionHeading
               id="methode-heading"
@@ -41,7 +41,7 @@ export default function Method() {
             <Reveal>
               <ol className="border-s border-line ps-8 lg:ps-10" aria-label={t.aria}>
                 {t.steps.map((step) => (
-                  <li key={step.n} className="relative pb-9 last:pb-0">
+                  <li key={step.n} className="relative pb-5 last:pb-0 md:pb-9">
                     {/* Waypoint: the reference square sits on the path itself. */}
                     <span
                       className="absolute top-0 start-0 -ms-12 flex h-8 w-8 items-center justify-center border border-line-strong bg-white font-display text-[13px] font-semibold text-navy-900 tabular-nums lg:-ms-14"
@@ -49,10 +49,10 @@ export default function Method() {
                     >
                       <span dir="ltr">{step.n}</span>
                     </span>
-                    <h3 className="pt-1.5 text-[16px] leading-snug font-semibold tracking-[-0.01em] text-navy-900">
+                    <h3 className="pt-0.5 text-[16px] leading-snug font-semibold tracking-[-0.01em] text-navy-900 md:pt-1.5">
                       {step.title}
                     </h3>
-                    <p className="mt-2 max-w-xl text-[14.5px] leading-[1.62] text-ink-soft">{step.desc}</p>
+                    <p className="mt-1.5 max-w-xl text-[14.5px] leading-[1.62] text-ink-soft md:mt-2">{step.desc}</p>
                   </li>
                 ))}
               </ol>

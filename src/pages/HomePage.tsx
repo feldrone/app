@@ -5,7 +5,6 @@ import Method from "../components/Method";
 import Demonstration from "../components/Demonstration";
 import Equipment from "../components/Equipment";
 import Safety from "../components/Safety";
-import Leadership from "../components/Leadership";
 import Credentials from "../components/Credentials";
 import Faq from "../components/Faq";
 import Contact from "../components/Contact";
@@ -14,14 +13,19 @@ import { usePageMeta } from "../router/seo";
 import { faqPageNode } from "../router/jsonld";
 
 /**
- * The landing route — the V11 narrative spine, unchanged:
+ * The landing route — the narrative spine:
  * COMPANY (Hero) → CAPABILITY (Expertise) → SERVICES (7 poles, 3 primary)
- * → METHOD (eight steps, zero improvisation) → DEMONSTRATION → EQUIPMENT
- * → TRUST (Safety) → LEADERSHIP → FAQ → ACTION (Contact).
+ * → METHOD (eight steps) → DEMONSTRATION → EQUIPMENT → TRUST (Safety)
+ * → TRANSPARENCY → FAQ → ACTION (Contact).
  *
- * V12 keeps every section and every anchor id exactly where they were, so
+ * V12 kept every section and every anchor id exactly where it was, so
  * `#services`, `#contact`, `#mentions-legales` and the rest still resolve; the
- * section CTAs now also lead to real routes (`/services`, `/devis`, `/contact`).
+ * section CTAs also lead to real routes (`/services`, `/devis`, `/contact`).
+ *
+ * C4 removed two bands from this page and moved one: DEMONSTRATION and
+ * EQUIPMENT are withheld while they have no verified data (C2), and LEADERSHIP
+ * lives only on `/a-propos`, which already carried the full version. The spine
+ * above is what is actually rendered today.
  */
 export default function HomePage() {
   const dict = useDict();
@@ -44,7 +48,12 @@ export default function HomePage() {
       <Demonstration />
       <Equipment />
       <Safety />
-      <Leadership />
+      {/* C4 — the leadership band is no longer on the landing page. The owner's
+          brief: "full leadership only on /a-propos". /a-propos already carried
+          the complete version — every member, role, note and the footnote — so
+          this removed a duplicate rather than content, and took the tallest
+          single band off the phone's home page. The `#direction` anchor moved
+          with it (see router/routes.ts). */}
       {/* V13 — transparency band: verified facts, and the claims we refuse to
           make without evidence. Placed between Direction and FAQ so the
           paper/white alternation of the page is preserved and the credibility
