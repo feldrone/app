@@ -82,6 +82,26 @@ Factual rules for this site:
   UAVs, operators or workshops — never manned aircraft, cockpits, airports
   or military hardware (see `docs/IMAGES.md`).
 
+## Launch blockers — owner inputs still empty
+
+Phase 2 of the upgrade (C6) is driven by six owner inputs. **All six are empty**,
+and the rule in this repository is that an empty input is never filled in by
+guesswork. Each row says what the site does today and what changes the moment a
+value arrives.
+
+| Input | Status | What the site does now | What supplying it changes |
+| --- | --- | --- | --- |
+| `AGREMENT_CNSAPB` | **empty — launch blocker** | No accreditation claim anywhere. The transparency band states that certifications and approvals *not issued* to the company are not published. | The accreditation appears in the hero and in “Mentions légales”, worded exactly as granted. |
+| `PILOT_CERTIFICATE` | **empty — launch blocker** | The certified-pilot claim is removed: `safety.standards` carries two standards (systematic flight plan, aeronautical supervision) instead of three. | The row returns with the certificate’s exact reference and the band renumbers to three. |
+| `THERMAL_SENSOR` | **empty — question put to the owner** | Thermography stays published, because an empty input is not a “no”. No sensor, payload or thermal-output specification is claimed. | “Yes” → the sensor is named on the service page. “No” → the service is hidden the way the equipment and demonstration bands are (C2). |
+| `MULTISPECTRAL_SENSOR` | **empty — question put to the owner** | Agriculture stays published, no sensor claimed, and no NDVI claim — the photograph’s alt text was corrected for the same reason (`docs/IMAGES.md`). | Same two branches as above. |
+| `DOMAIN_EMAIL` | empty | The published address stays `contact.feldrone@gmail.com`. | The dictionaries, the mailto links and the API’s `NOTIFY_TO` move to the domain address. |
+| `TECH_LEAD_BIO` | empty | The technical lead’s existing note is kept exactly as written. | The supplied biography replaces it in all three languages. |
+
+None of these rows is a code defect: each is a value only the company can supply.
+Until they arrive the site says less, never more — and the equipment and
+demonstration bands stay withheld for the same reason (`docs/MEDIA-SLOTS.md`).
+
 ## Notes
 
 - Photography is hotlinked from the Pexels CDN with server-side crops

@@ -389,19 +389,23 @@ export const ar: Dictionary = {
     eyebrow: "السلامة ومعايير التشغيل",
     title: "سلامة الطيران ليست خيارًا. إنها الأساس.",
     lede: "تُطبّق إدارة العمليات لدينا في كل مهمة صرامة مماثلة لصرامة العمليات الجوية: تخطيط، تحقّق، إشراف. لا طيران بالارتجال.",
+    /* C6 — `PILOT_CERTIFICATE` is empty, so the certified-pilot claim is
+       gone. This band's first standard read "every mission is operated by a
+       remote pilot holding a professional certification", and nothing the
+       owner supplied verifies it. The row is removed rather than reworded: a
+       substitute claim would be exactly what C2 forbids. The two standards
+       that remain are the ones the site already shows its work on — the
+       eight-step method publishes the flight plan (step 04) and the pre-flight
+       check (step 05). When the certificate is supplied, put the row back with
+       its exact reference and renumber — see README, "Launch blockers". */
     standards: [
       {
         n: "S.1",
-        label: "كفاءة معتمدة",
-        detail: "كل مهمة ينفّذها طيّار مسيّر حاصل على شهادة مهنية.",
-      },
-      {
-        n: "S.2",
         label: "مخطط طيران منهجي",
         detail: "لا يُشرع في أي طيران دون مخطط رسمي والتحقق المسبق من ظروف التشغيل.",
       },
       {
-        n: "S.3",
+        n: "S.2",
         label: "إشراف جوي",
         detail: "يُشغَّل الأسطول تحت إشراف جوي: بروتوكولات وقوائم تحقّق وتتبّع في كل طلعة.",
       },

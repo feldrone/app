@@ -398,19 +398,23 @@ export const fr: Dictionary = {
     eyebrow: "Sécurité & normes d'exploitation",
     title: "La sécurité aérienne n'est pas une option. C'est le socle.",
     lede: "Notre direction des opérations applique à chaque mission une rigueur égale à celle des opérations aériennes : planification, vérification, supervision. Aucun vol n'est improvisé.",
+    /* C6 — `PILOT_CERTIFICATE` is empty, so the certified-pilot claim is
+       gone. This band's first standard read "every mission is operated by a
+       remote pilot holding a professional certification", and nothing the
+       owner supplied verifies it. The row is removed rather than reworded: a
+       substitute claim would be exactly what C2 forbids. The two standards
+       that remain are the ones the site already shows its work on — the
+       eight-step method publishes the flight plan (step 04) and the pre-flight
+       check (step 05). When the certificate is supplied, put the row back with
+       its exact reference and renumber — see README, "Launch blockers". */
     standards: [
       {
         n: "S.1",
-        label: "Compétence certifiée",
-        detail: "Chaque mission est opérée par un télépilote titulaire d'une certification professionnelle.",
-      },
-      {
-        n: "S.2",
         label: "Plan de vol systématique",
         detail: "Aucun vol n'est engagé sans plan formalisé et validation préalable des conditions d'opération.",
       },
       {
-        n: "S.3",
+        n: "S.2",
         label: "Supervision aéronautique",
         detail: "La flotte est exploitée sous supervision aéronautique : protocoles, check-lists et traçabilité à chaque sortie.",
       },
