@@ -169,11 +169,20 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   const isActive = useCallback(
     (to: string) => {
-      const target = normalizePath(to.split("#")[0] || "/", BASE);
-      if (target === "/") return location.path === "/";
-      return location.path === target || location.path.startsWith(`${target}/`);
+      const [pathPart, hashPart] = to.split("#");
+      const target = normalizePath(pathPart || "/", BASE);
+      const onRoute =
+        target === "/" ? location.path === "/" : location.path === target || location.path.startsWith(`${target}/`);
+      if (!onRoute) return false;
+      // B3: a link to `/#section` is not "the active route". Stripping the hash
+      // made every section link match the landing page at once, which is how
+      // the header came to mark all six as current. A hash now has to match the
+      // router's own hash — and scroll position, which no router can know, is
+      // the caller's business (the header's scroll-spy owns it).
+      if (hashPart) return location.hash === hashPart;
+      return true;
     },
-    [location.path],
+    [location.path, location.hash],
   );
 
   const value = useMemo<RouterValue>(

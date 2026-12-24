@@ -54,17 +54,28 @@ export default function Header() {
       setActiveAnchor("");
       return;
     }
-    const targets = dict.nav.links
+    const hashes = dict.nav.links
       .map((link) => (link.href.includes("#") ? link.href.slice(link.href.indexOf("#")) : null))
-      .filter((hash): hash is string => Boolean(hash))
+      .filter((hash): hash is string => Boolean(hash));
+    const targets = hashes
       .map((hash) => document.querySelector(hash))
       .filter((el): el is Element => Boolean(el));
     if (targets.length === 0) return;
+    // B3: track the whole visible set and mark the topmost one in nav order.
+    // Two faults fixed here: entries used to be applied in callback order, so
+    // the last entry of a batch won regardless of where it sits on the page;
+    // and nothing ever cleared the state, so scrolling back to the top left
+    // the last section marked. "None marked at the top" needs both.
+    const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveAnchor(`#${entry.target.id}`);
-        });
+        for (const entry of entries) {
+          const id = `#${entry.target.id}`;
+          if (entry.isIntersecting) visible.add(id);
+          else visible.delete(id);
+        }
+        const next = hashes.find((hash) => visible.has(hash)) ?? "";
+        setActiveAnchor((prev) => (prev === next ? prev : next));
       },
       { rootMargin: "-40% 0px -50% 0px" },
     );
@@ -109,6 +120,28 @@ export default function Header() {
     setOpen(false);
   }, [path, dict.locale.tag]);
 
+  /**
+   * B3: one rule for the rail and the sheet. A link carrying a hash points at a
+   * section of the landing page, so its active state comes from the scroll-spy
+   * above — never from route matching, which strips the hash and therefore used
+   * to report all six sections as active at once. A link without a hash is a
+   * real route and is matched by the router.
+   *
+   * `aria-current` uses the token that fits what is current: "page" for a route,
+   * "location" for the section the visitor is reading.
+   */
+  const isRouteLink = (href: string) => !href.includes("#");
+  // The spy stores bare DOM ids ("#expertise"); the nav writes "/#expertise".
+  // Comparing them whole never matched, which is why every section link had to
+  // fall back to route matching and all six lit up together.
+  const hashOf = (href: string) => href.slice(href.indexOf("#"));
+  const navActive = (href: string) =>
+    isRouteLink(href) ? href !== PATHS.home && isActive(href) : path === PATHS.home && activeAnchor === hashOf(href);
+  const navCurrent = (href: string): "page" | "location" | undefined => {
+    if (!navActive(href)) return undefined;
+    return isRouteLink(href) ? "page" : "location";
+  };
+
   const serviceItems = SERVICE_PAGES.map((page) => ({
     to: servicePath(page.slug),
     label: dict.routes.service[page.slug].label,
@@ -121,6 +154,7 @@ export default function Header() {
         aria-expanded={servicesOpen}
         aria-haspopup="true"
         aria-controls="services-menu"
+        aria-current={isActive(PATHS.services) ? "page" : undefined}
         onClick={() => setServicesOpen((v) => !v)}
         className={cn(
           "relative inline-flex items-center gap-1.5 py-1 text-[13px] font-medium tracking-wide transition-colors hover:text-navy-900",
@@ -188,8 +222,14 @@ export default function Header() {
             <Link
               to={link.href}
               onClick={() => setOpen(false)}
-              aria-current={isActive(link.href) ? "page" : undefined}
-              className="block border-b border-line py-4.5 text-[17px] font-medium text-ink"
+              aria-current={navCurrent(link.href)}
+              className={cn(
+                "block border-b border-line py-4.5 text-[17px] font-medium transition-colors",
+                // B3: the sheet marks exactly the one item the rail marks. A
+                // quiet paper ground and the deeper ink — no layout shift, so
+                // opening the sheet mid-scroll cannot jump the list.
+                navActive(link.href) ? "bg-paper text-navy-900" : "text-ink",
+              )}
             >
               {link.label}
             </Link>
@@ -253,14 +293,15 @@ export default function Header() {
           <nav aria-label={dict.nav.aria} className="hidden items-center gap-4 xl:flex 2xl:gap-8">
             {dict.nav.links.map((link) => {
               if (link.href === PATHS.services) return <div key={link.href}>{servicesMenu}</div>;
-              const routeLink = !link.href.includes("#") || link.href.startsWith("/");
-              const anchorActive = path === PATHS.home && !routeLink && activeAnchor === link.href;
-              const current = routeLink && link.href !== PATHS.home ? isActive(link.href) : anchorActive;
+              // B3: `routeLink` used to also accept any href starting with "/",
+              // which is every section anchor written as `/#section` — so all
+              // six went through isActive() and all six read as active.
+              const current = navActive(link.href);
               return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  aria-current={current ? "page" : undefined}
+                  aria-current={navCurrent(link.href)}
                   className={cn(
                     "relative py-1 text-[13px] font-medium tracking-wide text-ink-soft transition-colors hover:text-navy-900",
                     current && "text-navy-900",
