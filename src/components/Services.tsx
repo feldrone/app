@@ -8,6 +8,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { cn } from "../utils/cn";
 import { IllustrationTag } from "./IllustrationTag";
+import { publishedServices } from "../data/sections";
 
 /**
  * Services — seven poles, three of them priorities.
@@ -69,7 +70,7 @@ export default function Services() {
 
         <Reveal>
           <div className="mt-2">
-            {t.list.map((service) => (
+            {publishedServices(dict).map((service) => (
               <ServiceRow key={service.slug} service={service} />
             ))}
           </div>

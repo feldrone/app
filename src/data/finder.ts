@@ -18,6 +18,7 @@
  *    the existing editorial line stays "devis sur étude".
  */
 import type { ServicePageSlug } from "../router/routes";
+import { isServicePublished } from "./sections";
 
 export type FinderNeedId =
   | "relever"
@@ -50,6 +51,22 @@ export const FINDER_MAP: Record<FinderNeedId, FinderTarget> = {
 };
 
 export const FINDER_NEED_IDS = Object.keys(FINDER_MAP) as FinderNeedId[];
+
+/**
+ * C6 — the needs a visitor may be offered. "Contrôler une installation" resolves
+ * to thermography and "Observer des parcelles agricoles" to agriculture; with
+ * both services withdrawn, offering those needs would promise an answer that does
+ * not exist. The entries stay in the dictionaries (all three still carry them),
+ * so a restored sensor brings the questions back with it.
+ */
+export const publishedNeeds = <T extends { id: string }>(needs: T[]): T[] =>
+  needs.filter((need) => {
+    const target = FINDER_MAP[need.id as FinderNeedId];
+    return !target || isServicePublished(target.route);
+  });
+
+/** The "also consider" alternatives, minus any withdrawn service. */
+export const publishedAlso = (also: ServicePageSlug[]): ServicePageSlug[] => also.filter((slug) => isServicePublished(slug));
 
 export const FINDER_CONTEXT_IDS: FinderContextId[] = [
   "company",

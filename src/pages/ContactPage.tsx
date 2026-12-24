@@ -1,13 +1,14 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import QuoteForm from "../components/QuoteForm";
+import Faq from "../components/Faq";
 import Reveal from "../components/Reveal";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
-import { breadcrumbNode } from "../router/jsonld";
+import { breadcrumbNode, faqPageNode } from "../router/jsonld";
 
 /**
  * `/contact` — the contact route.
@@ -20,6 +21,12 @@ import { breadcrumbNode } from "../router/jsonld";
  *
  * The quote form is the same component as `/devis`: one implementation, one
  * API contract.
+ *
+ * C4 — the FAQ accordion moved here from the landing page (owner's choice of
+ * 2026-09-17): this route already answers those questions with a form, a phone
+ * number, an e-mail and a map, so the ten questions belong beside them rather
+ * than above the fold on `/`. `#faq` moved with the content and FAQPage moved
+ * with it.
  */
 export default function ContactPage() {
   const dict = useDict();
@@ -37,6 +44,9 @@ export default function ContactPage() {
         { name: dict.routes.common.home, path: "/" },
         { name: t.title },
       ]),
+      /* C4 — FAQPage follows the accordion: the node is emitted by the route
+         that renders the ten questions, never by one that does not. */
+      faqPageNode(dict.faq.items),
     ],
   });
 
@@ -181,6 +191,11 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* C4 — the FAQ closed the landing page; it closes this one, after the
+          channels and the form, so a visitor who still has a question finds it
+          here. `#faq` moved with the content (nav: `/contact#faq`). */}
+      <Faq />
     </>
   );
 }

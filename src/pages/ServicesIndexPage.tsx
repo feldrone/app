@@ -2,7 +2,7 @@ import PageHeader from "../components/PageHeader";
 import ServiceFinder from "../components/ServiceFinder";
 import Reveal from "../components/Reveal";
 import { Link, useRouter } from "../router";
-import { SERVICE_PAGES, PATHS } from "../router/routes";
+import { publishedServicePages, PATHS } from "../router/routes";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 import { breadcrumbNode, serviceListNode } from "../router/jsonld";
@@ -22,7 +22,9 @@ export default function ServicesIndexPage() {
   const { navigate } = useRouter();
   const t = dict.routes.services;
   const c = dict.routes.common;
-  const entries = SERVICE_PAGES.map((page, index) => {
+  /* C6 — only the services the company can actually perform are catalogued;
+     the numbering follows the published position, as it already did. */
+  const entries = publishedServicePages().map((page, index) => {
     const copy = dict.routes.service[page.slug];
     const sources = page.sources
       .map((slug) => dict.services.list.find((s) => s.slug === slug))

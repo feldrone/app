@@ -68,8 +68,14 @@ function photo({ id, alt, ratio, sizes }: PhotoConfig): Img {
 /* ------------------------------------------------------------------ */
 
 export const heroImage: Img = photo({
-  id: 28467369,
-  alt: "Opérateur de drone en tenue camouflage, debout dans un parc éolien",
+  /* C6 — was 28467369, "a drone operator in camouflage standing in a wind
+     farm". Camouflage is precisely the military read this file's policy exists
+     to prevent, and the owner chose to replace the frame rather than keep it
+     (2026-09-17). 33751637 is a civilian field technician preparing an aircraft
+     for launch beside a utility truck, verified on its Pexels page, and it is
+     natively 4:5 — this slot's ratio — so the pinned crop loses nothing. */
+  id: 33751637,
+  alt: "Technicien préparant un drone pour le décollage à côté d'un camion utilitaire, en extérieur",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 100vw, 44vw",
 });
@@ -153,5 +159,5 @@ export const serviceImages: Record<string, Img> = {
   }),
 };
 
-/** 1200×630 crop for social preview cards. */
-export const ogImageUrl = pexels(28467369, 1200, 630);
+/** 1200×630 crop for social preview cards — the hero frame (C6: 33751637). */
+export const ogImageUrl = pexels(33751637, 1200, 630);

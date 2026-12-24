@@ -1,15 +1,18 @@
 import { Building2, ScrollText } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
+import Safety from "../components/Safety";
+import Expertise from "../components/Expertise";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { company } from "../data/company";
+import { publishedServices } from "../data/sections";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 import { breadcrumbNode } from "../router/jsonld";
 
 /**
- * `/a-propos` — company and leadership.
+ * `/a-propos` — company, leadership, flight safety and expertise.
  *
  * Content is strictly the verified V11/V10 material: the three shareholders and
  * their functions, Amine's note kept exactly as approved (« Étudiant en
@@ -45,7 +48,9 @@ export default function AboutPage() {
   // left the last row half empty — and because the hairlines are drawn with
   // `gap-px` over a `bg-line` wrapper, that hole showed as a grey block. The
   // final cell spans the row instead, which closes the grid for any count.
-  const primaryServices = dict.services.list.filter((s) => s.priority === "primary");
+  /* C6 — read the published list, so a withdrawn service can never be named
+     here even if one of the primary poles were ever gated. */
+  const primaryServices = publishedServices(dict).filter((s) => s.priority === "primary");
   const lastCellSpans = primaryServices.length % 2 === 1;
 
   const facts: { term: string; value: React.ReactNode }[] = [
@@ -191,6 +196,17 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* C4 — two bands moved here from the landing page (owner's choice of
+          2026-09-17): nothing was cut, the phone's home page simply stopped
+          carrying them. Safety comes first because its lede is about the
+          operations leadership named in the band above, and because the page
+          then closes on a light band instead of stacking a dark band against
+          the dark footer. `#securite` and `#expertise` moved with the content,
+          and the nav entries now point at `/a-propos#securite` and
+          `/a-propos#expertise`. */}
+      <Safety />
+      <Expertise />
     </>
   );
 }

@@ -184,21 +184,21 @@ export const en: Dictionary = {
     title:
       "FEL DRONE — Drone surveying, site inspection and drone maintenance | El Tarf, Algeria",
     description:
-      "SARL FEL DRONE, El Tarf: drone surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, thermography, agriculture, sales and rental. Quoted per mission.",
+      "SARL FEL DRONE, El Tarf: drone surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, sales and rental. Quoted per mission.",
   },
 
   nav: {
     aria: "Main navigation",
     mobileAria: "Mobile navigation",
     links: [
-      { href: "/#expertise", label: "Expertise" },
+      { href: "/a-propos#expertise", label: "Expertise" },
       { href: "/services", label: "Services" },
       { href: "/#methode", label: "Method" },
       { href: "/#demonstration", label: "Demonstration" },
       { href: "/#equipement", label: "Capabilities" },
-      { href: "/#securite", label: "Flight safety" },
+      { href: "/a-propos#securite", label: "Flight safety" },
       { href: "/a-propos", label: "About" },
-      { href: "/#faq", label: "FAQ" },
+      { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
     ],
     cta: "Request a quote",
@@ -256,7 +256,10 @@ export const en: Dictionary = {
   services: {
     eyebrow: "Our services",
     title: "Seven service lines, three priorities — the rest on quotation.",
-    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Thermal imaging, agriculture, sales and rental in support.",
+    /* C6 — thermography and agriculture are withdrawn (no thermal or
+       multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
+       lede names only the five services that can be ordered. */
+    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Sales and rental in support.",
     priorityBadge: "Priority",
     stepsToggle: "How does it work?",
     coverageLabel: (service) => `What ${service} covers`,
@@ -365,8 +368,11 @@ export const en: Dictionary = {
         category: "Sensors",
         items: [
           { label: "RGB / Photogrammetry", value: null },
-          { label: "Thermal", value: null },
-          { label: "Multispectral / NDVI", value: null },
+          /* C6 — the owner answered no to `THERMAL_SENSOR` and
+             `MULTISPECTRAL_SENSOR` (2026-09-17), so thermography and agriculture
+             are not pending data, they are absent: the rows are deleted
+             rather than left with a null value. This band is withheld
+             anyway (C2) — deleting keeps it honest when it returns. */
         ],
       },
       {
@@ -492,7 +498,8 @@ export const en: Dictionary = {
     { label: "Surveying", value: "Orthophoto, DTM, photogrammetry" },
     { label: "Construction", value: "Site monitoring, inspection" },
     { label: "Maintenance", value: "Diagnostics & calibration" },
-    { label: "Agriculture", value: "NDVI & plot monitoring — demonstration example" },
+    /* C6 — the NDVI line is withdrawn with agriculture: the company flies no
+       multispectral sensor (`MULTISPECTRAL_SENSOR` = no). */
   ],
 
   /**
@@ -710,6 +717,10 @@ export const en: Dictionary = {
       "Wholesale and retail trade in drones and accessories",
       "Rental of remotely piloted aircraft",
       "Maintenance, diagnostics and calibration",
+      /* C6 — the two services withdrawn from the offer (thermography,
+         agriculture) stay in the declared activities: this list reproduces what
+         the company declared to the trade register, not what it offers today.
+         Dropping it here would invent a legal fact. */
       "Drone service operations — surveying & photogrammetry, site monitoring & inspection, thermal imaging, agriculture",
     ],
   },
@@ -759,7 +770,7 @@ export const en: Dictionary = {
       meta: {
         title: "Drone services — surveying, inspection, maintenance",
         description:
-          "FEL DRONE drone services: surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, thermography, agriculture, sales and rental. Quoted per mission.",
+          "FEL DRONE drone services: surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, sales and rental. Quoted per mission.",
       },
       eyebrow: "Services",
       title: "Drone services",
@@ -913,7 +924,7 @@ export const en: Dictionary = {
 
   media: {
     caption: "Illustrative photo",
-    hero: "Drone operator in camouflage clothing, standing in a wind farm",
+    hero: "Field technician preparing a drone for take-off beside a utility truck, outdoors",
     control: "Close-up of hands holding a drone controller with a smartphone attached, outdoors",
     safety: "Top view of a drone and its controller laid out on a table outdoors, ready for flight",
     services: {

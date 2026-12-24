@@ -2,7 +2,7 @@ import { Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
 import { Link, useRouter } from "../router";
-import { PATHS, SERVICE_PAGES, type ServicePageSlug } from "../router/routes";
+import { PATHS, publishedServicePages, SERVICE_PAGES, type ServicePageSlug } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
@@ -44,7 +44,9 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
   const imageAlt = dict.media.services[imageSource.slug] ?? image.alt;
   const points = sources.flatMap((s) => s.points);
   const steps = sources.flatMap((s) => s.steps);
-  const related = SERVICE_PAGES.filter((p) => p.slug !== slug).slice(0, 3);
+  /* C6 — related links are drawn from the published pages only, so a withdrawn
+     service can never be offered from a page that is still live. */
+  const related = publishedServicePages().filter((p) => p.slug !== slug).slice(0, 3);
 
   // V13 — this route now describes itself: a `Service` node that references the
   // single Organization entity declared in template.html (no duplicate, no
@@ -194,7 +196,7 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
                   </a>
                 </div>
                 <Link
-                  to="/#faq"
+                  to="/contact#faq"
                   className="mt-6 inline-flex items-center gap-2 border-t border-line pt-5 text-[12.5px] font-medium text-navy-900 transition-colors hover:text-navy-700"
                 >
                   {c.faqCta}

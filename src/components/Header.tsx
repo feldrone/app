@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { Link, useRouter } from "../router";
-import { PATHS, SERVICE_PAGES, servicePath } from "../router/routes";
+import { PATHS, publishedServicePages, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import { cn } from "../utils/cn";
 import { visibleNavLinks } from "../data/sections";
@@ -31,6 +31,19 @@ import { visibleNavLinks } from "../data/sections";
  * the full rail only fits from xl (1280 px), so below that the burger + sheet
  * takes over while the language selector stays visible in the header from lg.
  */
+/**
+ * A nav href's own route. `"/#methode"` → `"/"`, `"/a-propos#expertise"` →
+ * `"/a-propos"`. C4 moved three anchored bands off the landing page, so a hash
+ * no longer implies home — the spy and the active state both need the path.
+ */
+const pathOf = (href: string) => {
+  const path = href.includes("#") ? href.slice(0, href.indexOf("#")) : href;
+  return path === "" ? PATHS.home : path;
+};
+
+/** The spy stores bare DOM ids (`"#expertise"`); the nav writes a path in front. */
+const hashOf = (href: string) => href.slice(href.indexOf("#"));
+
 export default function Header() {
   const dict = useDict();
   /* C2 — a link to a section that has no content is not a link: the rail, the
@@ -51,17 +64,21 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll-spy — only meaningful on the landing page, where the sections live.
+  // Scroll-spy — meaningful on whichever route carries the anchored bands.
   // The observer watches the anchor entries of the nav and re-registers when
   // the visitor moves between routes.
   useEffect(() => {
-    if (path !== PATHS.home) {
+    /* C4 — expertise and safety moved to `/a-propos` and the FAQ to
+       `/contact`, so a nav hash is only observable on the route that carries
+       it. Filtering by each link's own path keeps B3's rule intact (exactly
+       one marked entry) on every page instead of only on `/`. */
+    const hashes = navLinks
+      .filter((link) => link.href.includes("#") && pathOf(link.href) === path)
+      .map((link) => hashOf(link.href));
+    if (hashes.length === 0) {
       setActiveAnchor("");
       return;
     }
-    const hashes = navLinks
-      .map((link) => (link.href.includes("#") ? link.href.slice(link.href.indexOf("#")) : null))
-      .filter((hash): hash is string => Boolean(hash));
     const targets = hashes
       .map((hash) => document.querySelector(hash))
       .filter((el): el is Element => Boolean(el));
@@ -136,18 +153,29 @@ export default function Header() {
    * "location" for the section the visitor is reading.
    */
   const isRouteLink = (href: string) => !href.includes("#");
-  // The spy stores bare DOM ids ("#expertise"); the nav writes "/#expertise".
-  // Comparing them whole never matched, which is why every section link had to
-  // fall back to route matching and all six lit up together.
-  const hashOf = (href: string) => href.slice(href.indexOf("#"));
-  const navActive = (href: string) =>
-    isRouteLink(href) ? href !== PATHS.home && isActive(href) : path === PATHS.home && activeAnchor === hashOf(href);
+  // Comparing a nav href whole against the spy's bare DOM id never matched,
+  // which is why every section link used to fall back to route matching and
+  // all six lit up together. C4 adds the route half of the comparison: the
+  // anchored bands now live on three different pages.
+  const navActive = (href: string) => {
+    if (!isRouteLink(href)) return path === pathOf(href) && activeAnchor === hashOf(href);
+    if (href === PATHS.home || !isActive(href)) return false;
+    /* C4 — `/a-propos` now appears in the rail three times (twice as an anchor,
+       once as the route) and `/contact` twice. B3's rule is that exactly one
+       entry is marked, so the route entry yields to the section the visitor is
+       actually reading instead of lighting up beside it. */
+    const readingSection = navLinks.some(
+      (link) => link.href.includes("#") && pathOf(link.href) === href && hashOf(link.href) === activeAnchor,
+    );
+    return !readingSection;
+  };
   const navCurrent = (href: string): "page" | "location" | undefined => {
     if (!navActive(href)) return undefined;
     return isRouteLink(href) ? "page" : "location";
   };
 
-  const serviceItems = SERVICE_PAGES.map((page) => ({
+  /* C6 — the dropdown offers only the services that can be performed. */
+  const serviceItems = publishedServicePages().map((page) => ({
     to: servicePath(page.slug),
     label: dict.routes.service[page.slug].label,
   }));

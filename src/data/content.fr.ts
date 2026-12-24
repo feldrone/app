@@ -195,7 +195,7 @@ export const fr: Dictionary = {
     title:
       "FEL DRONE — Topographie & photogrammétrie, suivi de chantier, maintenance drone | El Tarf, Algérie",
     description:
-      "SARL FEL DRONE à El Tarf : topographie & photogrammétrie par drone, suivi & inspection de chantier, maintenance & diagnostic, thermographie, agriculture, vente et location. Devis sur étude, tarification selon la mission.",
+      "SARL FEL DRONE à El Tarf : topographie & photogrammétrie par drone, suivi & inspection de chantier, maintenance & diagnostic, vente et location. Devis sur étude, tarification selon la mission.",
   },
 
   nav: {
@@ -205,14 +205,14 @@ export const fr: Dictionary = {
     // sections keep their anchors, addressed as `/#section` so they work from
     // every route (the router scrolls the target into view after the paint).
     links: [
-      { href: "/#expertise", label: "Expertise" },
+      { href: "/a-propos#expertise", label: "Expertise" },
       { href: "/services", label: "Services" },
       { href: "/#methode", label: "Méthode" },
       { href: "/#demonstration", label: "Démonstration" },
       { href: "/#equipement", label: "Équipement" },
-      { href: "/#securite", label: "Sécurité" },
+      { href: "/a-propos#securite", label: "Sécurité" },
       { href: "/a-propos", label: "À propos" },
-      { href: "/#faq", label: "FAQ" },
+      { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
     ],
     cta: "Demander un devis",
@@ -270,7 +270,10 @@ export const fr: Dictionary = {
   services: {
     eyebrow: "Nos services",
     title: "Sept pôles, trois priorités — le reste sur devis.",
-    lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Thermographie, agriculture, vente, location en appui.",
+    /* C6 — thermography and agriculture are withdrawn (no thermal or
+       multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
+       lede names only the five services that can be ordered. */
+    lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Vente et location en appui.",
     priorityBadge: "Priorité",
     stepsToggle: "Comment ça fonctionne ?",
     coverageLabel: (service) => `Ce que couvre ${service}`,
@@ -379,8 +382,11 @@ export const fr: Dictionary = {
         category: "Capteurs",
         items: [
           { label: "RGB / Photogrammétrie", value: null },
-          { label: "Thermique", value: null },
-          { label: "Multispectral / NDVI", value: null },
+          /* C6 — the owner answered no to `THERMAL_SENSOR` and
+             `MULTISPECTRAL_SENSOR` (2026-09-17), so la thermographie and l'agriculture
+             are not pending data, they are absent: the rows are deleted
+             rather than left with a null value. This band is withheld
+             anyway (C2) — deleting keeps it honest when it returns. */
         ],
       },
       {
@@ -506,7 +512,8 @@ export const fr: Dictionary = {
     { label: "Topographie", value: "Orthophoto, MNT, photogrammétrie" },
     { label: "BTP & suivi", value: "Suivi de chantier, inspection" },
     { label: "Maintenance", value: "Diagnostic & étalonnage" },
-    { label: "Agriculture", value: "NDVI & suivi de parcelles — exemple de démonstration" },
+    /* C6 — the NDVI line is withdrawn with agriculture: the company flies no
+       multispectral sensor (`MULTISPECTRAL_SENSOR` = no). */
   ],
 
   /**
@@ -726,6 +733,10 @@ export const fr: Dictionary = {
       "Commerce de gros et de détail en drones et accessoires",
       "Location d'aéronefs télépilotés",
       "Maintenance, diagnostic et calibration",
+      /* C6 — les deux services retirés de l'offre (thermographie, agriculture)
+         restent dans les activités déclarées : cette liste reproduit ce que la
+         société a déclaré au registre de commerce, pas ce qu'elle propose
+         aujourd'hui. La retirer ici serait inventer un fait juridique. */
       "Prestations de services par drone — topographie & photogrammétrie, suivi & inspection de chantier, thermographie, agriculture",
     ],
   },
@@ -776,7 +787,7 @@ export const fr: Dictionary = {
       meta: {
         title: "Services par drone — topographie, inspection, maintenance",
         description:
-          "Prestations par drone de FEL DRONE : topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic, thermographie, agriculture, vente et location. Devis sur étude.",
+          "Prestations par drone de FEL DRONE : topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic, vente et location. Devis sur étude.",
       },
       eyebrow: "Prestations",
       title: "Nos prestations par drone",

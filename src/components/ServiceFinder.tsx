@@ -7,6 +7,8 @@ import { PATHS, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import {
   FINDER_MAP,
+  publishedAlso,
+  publishedNeeds,
   isFinderContextId,
   isFinderNeedId,
   type FinderContextId,
@@ -99,7 +101,7 @@ export default function ServiceFinder() {
                 {t.questionNeed}
               </h3>
               <ul className="mt-6 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-                {t.needs.map((option) => {
+                {publishedNeeds(t.needs).map((option) => {
                   if (!isFinderNeedId(option.id)) return null;
                   const selected = need === option.id;
                   return (
@@ -214,7 +216,7 @@ export default function ServiceFinder() {
                     {t.alsoTitle}
                   </p>
                   <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3" role="list">
-                    {target.also.map((slug) => (
+                    {publishedAlso(target.also).map((slug) => (
                       <li key={slug}>
                         <Link
                           to={servicePath(slug)}

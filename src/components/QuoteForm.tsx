@@ -4,6 +4,7 @@ import { company } from "../data/company";
 import { useDict, type Dictionary } from "../i18n";
 import { PREFILL_EVENT, PENDING_SERVICE_KEY } from "../utils/quote";
 import { cn } from "../utils/cn";
+import { publishedServiceApiValues } from "../data/sections";
 
 /**
  * Quote request form — V10 behaviour, V11 languages, V12 reusable.
@@ -85,6 +86,14 @@ function validate(values: FormValues, e: Dictionary["contact"]["form"]["errors"]
 export default function QuoteForm() {
   const dict = useDict();
   const t = dict.contact;
+  /* C6 — the form offers only services the company can perform. `Autre`
+     always stays: a visitor whose need is not listed must still be able to
+     ask, and a value left in localStorage from a withdrawn service falls
+     back to it rather than being submitted for work we cannot do. */
+  const orderable = publishedServiceApiValues(dict);
+  const publishedFormOptions = t.form.options.filter(
+    (option) => option.value === "Autre" || orderable.includes(option.value),
+  );
   const uid = useId();
   const [values, setValues] = useState<FormValues>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -122,7 +131,7 @@ export default function QuoteForm() {
     setStatus("idle");
     setValues((v) => ({
       ...v,
-      service: t.form.options.some((o) => o.value === service) ? service : "Autre",
+      service: publishedFormOptions.some((o) => o.value === service) ? service : "Autre",
     }));
     setErrors((er) => ({ ...er, service: undefined }));
   };
@@ -160,7 +169,7 @@ export default function QuoteForm() {
   // pre-filled from the visitor's own selection, using the localized label
   // (never the canonical French API value) so an Arabic screen stays Arabic.
   const whatsappHref = () => {
-    const label = t.form.options.find((option) => option.value === values.service)?.label ?? "";
+    const label = publishedFormOptions.find((option) => option.value === values.service)?.label ?? "";
     return `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
       t.whatsappMessage(label, values.wilaya.trim()),
     )}`;
@@ -347,7 +356,9 @@ export default function QuoteForm() {
                   <option value="" disabled>
                     {t.form.servicePlaceholder}
                   </option>
-                  {t.form.options.map((option) => (
+                  {/* C6 — a withdrawn service is not orderable. The API keeps
+                      accepting the value (see `publishedServiceApiValues`). */}
+                  {publishedFormOptions.map((option) => (
                     <option key={option.value} value={option.value} className="text-ink">
                       {option.label}
                     </option>

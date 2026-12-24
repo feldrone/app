@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { I18nProvider, useI18n } from "./i18n";
 import { RouterProvider, useRouter } from "./router";
+import { PATHS } from "./router/routes";
 import Header from "./components/Header";
 import LegalNotice from "./components/LegalNotice";
 import Footer from "./components/Footer";
@@ -25,7 +27,15 @@ import NotFoundPage from "./pages/NotFoundPage";
  * (`src/router/routes.ts`) — no framework, no route configuration library.
  */
 function RouteView() {
-  const { match } = useRouter();
+  const { match, path, navigate } = useRouter();
+
+  /* C6 — `/services/thermographie` and `/services/agriculture` were withdrawn
+     when the owner answered "no" on both sensors. `matchRoute` answers with the
+     catalogue instead of a 404; this replaces the address so the withdrawn URL
+     cannot be shared, bookmarked or indexed. */
+  useEffect(() => {
+    if (match.name === "services" && path !== PATHS.services) navigate(PATHS.services, { replace: true });
+  }, [match.name, path, navigate]);
 
   switch (match.name) {
     case "home":

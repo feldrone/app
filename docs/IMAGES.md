@@ -39,18 +39,30 @@ Every subject below was read off the photograph's own Pexels page (its
 
 | Slot | Photo ID | What the photograph shows | Pexels page |
 | --- | --- | --- | --- |
-| Hero + `og:image` | 28467369 | A drone operator in camouflage standing in a wind farm ⚠ see below | [page](https://www.pexels.com/photo/drone-operator-in-wind-farm-landscapes-28467369/) |
+| Hero + `og:image` | 33751637 | A field technician preparing a drone for launch beside a utility truck | [page](https://www.pexels.com/photo/33751637/) |
 | L'expertise (`control`) | 8981852 | Close-up of hands holding a drone controller with a smartphone attached, outdoors | [page](https://www.pexels.com/photo/close-up-shot-of-a-person-operating-a-drone-controller-8981852/) |
 | Sécurité & normes (`safety`) | 34585109 | Top view of a drone and its controller laid out on a table outdoors, ready for flight | [page](https://www.pexels.com/photo/drone-and-controller-on-outdoor-table-setup-34585109/) |
 | Topographie | 1087180 | Close-up of a drone in flight outdoors | [page](https://www.pexels.com/photo/flying-white-drone-tilt-shift-lens-photography-1087180/) |
 | Inspection | 6165166 | Drone in flight near an urban construction site | [page](https://www.pexels.com/photo/low-angle-shot-of-a-drone-camera-flying-6165166/) |
 | Maintenance | 32208773 | Man repairing a drone at a workbench with pliers, in a workshop | [page](https://www.pexels.com/photo/man-repairs-drone-using-pliers-in-workshop-32208773/) |
-| Thermographie | 3823555 | Quadcopter carrying an infrared video camera, in flight above a wooded area | [page](https://www.pexels.com/photo/drone-flying-near-green-trees-in-forest-3823555/) |
-| Agriculture (+ legacy `prestations`) | 34182367 | Spraying drone in flight over a plot, mountains in the background | [page](https://www.pexels.com/photo/advanced-agricultural-drone-spraying-crops-34182367/) |
+| Thermographie — **withdrawn (C6)**, slot unreferenced | 3823555 | Quadcopter carrying an infrared video camera, in flight above a wooded area | [page](https://www.pexels.com/photo/drone-flying-near-green-trees-in-forest-3823555/) |
+| Agriculture (+ legacy `prestations`) — **withdrawn (C6)**, slot unreferenced | 34182367 | Spraying drone in flight over a plot, mountains in the background | [page](https://www.pexels.com/photo/advanced-agricultural-drone-spraying-crops-34182367/) |
 | Vente | 9182739 | Close-up of a drone and its controller on a textured surface, at sunset | [page](https://www.pexels.com/photo/close-up-photo-of-a-dji-mavic-drone-9182739/) |
 | Location | 37288723 | Drone ready for take-off in a field at sunrise | [page](https://www.pexels.com/photo/drone-in-scenic-agricultural-landscape-at-sunrise-37288723/) |
 
 The `og:image` social card is a 1200×630 crop of the hero photograph.
+
+Two photographs are bought and verified but currently unreferenced: 3823555 and
+34182367 belonged to thermography and agriculture, which the owner withdrew on
+2026-09-17 (no thermal camera, no multispectral sensor — `OWNER_SENSOR_INPUTS` in
+`src/data/sections.ts`). They stay in `src/lib/images.ts` so that flipping either
+answer back to `true` restores the service with its photograph, and they are
+served nowhere today.
+
+Since C4 the plates render on the routes that carry their bands: `control`
+(expertise) and `safety` on `/a-propos`, the service cards on `/` and `/services`,
+and the hero on `/` and in `og:image`. The FAQ moved to `/contact` and carries no
+photograph.
 
 ## Removed by the C7 audit
 
@@ -66,20 +78,26 @@ close-up of a drone in flight), the agriculture card claimed NDVI imagery (the
 frame is a spraying drone), and the safety band said the equipment was "on the
 ground" (it is a top view of a table set-up).
 
-## ⚠ Open for the owner: the hero photograph
+## Resolved for C6: the hero photograph was replaced
 
-Pexels describes 28467369 as "a drone operator **in camouflage** standing in a
-wind farm". Camouflage clothing is exactly the military read the content policy
-above exists to prevent, and the alt text now says so plainly in all three
-languages. Two ways forward, owner's choice:
+28467369 was "a drone operator **in camouflage** standing in a wind farm".
+Camouflage clothing is exactly the military read the content policy above exists
+to prevent, so C7 could only make the alt text state it plainly. Put to the owner
+on 2026-09-17, the answer was **replace it**, and the hero is now **33751637** —
+"technician preps drone for flight next to utility truck in New South Wales,
+Australia" (Elite Power Group, Pexels License, 4672×5840). It is civilian field
+work with a real aircraft, and it is natively 4:5, the ratio the hero slot pins,
+so the crop loses nothing. `og:image` is the same frame at 1200×630.
 
-- **Keep it** — the wind farm is a strong, honest backdrop, and the caption
-  already marks it as an illustration.
-- **Replace it** — verified civilian alternatives on Pexels: 33751637
-  ("technician preps drone for flight next to utility truck"), 2446713 ("adult
-  male handling a drone controller, preparing a drone for takeoff on an outdoor
-  surface"), 5858521 ("photographer using a professional drone with camera in a
-  city"). One line in `src/lib/images.ts` plus the three alt strings.
+The other verified candidate, 2446713 ("adult male handling a drone controller,
+preparing a drone for takeoff"), was not taken: it is 3:2, so a 4:5 crop would
+discard a third of the frame, and it repeats the control station the expertise
+band already shows. 5858521 was never verified against its own Pexels page and is
+not used.
+
+| Photo ID | Was used for | Why it went |
+| --- | --- | --- |
+| 28467369 | Hero + `og:image` | Operator in camouflage — reads military against the content policy. Replaced by the owner's decision, C6. |
 
 ## Photographic direction for any future addition
 

@@ -72,12 +72,13 @@ export function applyJsonLd(nodes: JsonLdNode[]): void {
 /* Builders — one per node type used by the routes                             */
 /* -------------------------------------------------------------------------- */
 
-/** The ten questions and answers the landing page already renders. */
+/** The ten questions and answers `/contact` renders (C4: the accordion moved
+ *  off the landing page, and its `@id` moved with it). */
 export function faqPageNode(items: FaqItem[]): JsonLdNode {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE}/#faq`,
+    "@id": `${SITE}/contact#faq`,
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,

@@ -241,9 +241,16 @@ if (base.services !== 7 || base.primary !== 3) fail(`services: ${base.services} 
 if (base.steps !== 8) fail(`method steps: ${base.steps} (expected 8)`);
 if (base.faq !== 10) fail(`faq items: ${base.faq} (expected 10)`);
 if (base.options !== 8) fail(`quote form options: ${base.options} (expected 8)`);
-if (base.sectors !== 4) fail(`hero sectors: ${base.sectors} (expected 4)`);
+/* C6 — sectors 4→3 and equipment rows 9→7 are the two sensor services being
+   withdrawn (the owner answered no to `THERMAL_SENSOR` and
+   `MULTISPECTRAL_SENSOR`). Unlike the cards, the assistant's needs and the
+   quote options, these rows are deleted from the dictionaries rather than
+   filtered at render: the hero rail and the withheld equipment band are prose
+   and spec, and leaving an NDVI line or a "Thermal" row behind would keep
+   naming a payload the company does not fly. */
+if (base.sectors !== 3) fail(`hero sectors: ${base.sectors} (expected 3)`);
 if (base.demo !== 4) fail(`demonstration items: ${base.demo} (expected 4)`);
-if (base.equipmentGroups !== 9) fail(`equipment rows: ${base.equipmentGroups} (expected 9)`);
+if (base.equipmentGroups !== 7) fail(`equipment rows: ${base.equipmentGroups} (expected 7)`);
 if (base.team !== 3) fail(`team members: ${base.team} (expected 3)`);
 /* V13 counts — one FAQ block of 10 (6 original + 4 recomposed from validated
    content), and the three new blocks with their fixed cardinality. */
