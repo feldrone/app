@@ -105,7 +105,7 @@ export default function ServicesIndexPage() {
                       {entry.index}
                     </span>
                     {entry.primary && (
-                      <span className="border border-signal-600/40 px-2.5 py-1 text-[11.5px] font-semibold text-signal-600">
+                      <span className="border border-signal-600/40 px-2.5 py-1 text-[11.5px] font-semibold text-signal-700">
                         {dict.services.priorityBadge}
                       </span>
                     )}

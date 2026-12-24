@@ -154,7 +154,7 @@ export default function AboutPage() {
                       <div className="flex-1">
                         <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                           <h3 className="text-[17px] font-semibold tracking-tight text-navy-900">{member.name}</h3>
-                          <span className="text-balance text-[13.5px] font-semibold text-signal-600 md:whitespace-nowrap">{member.role}</span>
+                          <span className="text-balance text-[13.5px] font-semibold text-signal-700 md:whitespace-nowrap">{member.role}</span>
                         </div>
                         {member.note && <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-ink-soft">{member.note}</p>}
                       </div>

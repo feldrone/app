@@ -107,7 +107,7 @@ export default function DevisPage() {
                   <p className="text-[12.5px] font-medium text-mute">{t.processTitle}</p>
                   {t.process.map((step, i) => (
                     <li key={step.title} className="mt-6 flex gap-5">
-                      <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-600 tabular-nums">
+                      <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-700 tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>

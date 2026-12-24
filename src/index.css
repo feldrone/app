@@ -36,6 +36,14 @@
   --color-navy-900: #0e1f30;
   --color-navy-800: #15304a;
   --color-navy-700: #1d4364;
+  /* C8 — the darker step of the same warm accent, for small gold TEXT on a
+     light ground only. At 11–13.5px, signal-600 (#b4823c) measures 3.25:1
+     against paper, under the 4.5:1 WCAG AA asks of text that size; signal-700
+     measures 5.03:1 and passes. It is a text colour and nothing else: tick
+     rules, datum dots, hairlines and icons keep signal-600, and on the navy
+     bands small gold text keeps signal-500 (6.10:1 there, where signal-700
+     would fall to 3.18:1). Same hue family, no new accent. */
+  --color-signal-700: #8a6229;
   --color-signal-600: #b4823c;
   --color-signal-500: #c6934a;
   --color-signal-100: #f4ead9;

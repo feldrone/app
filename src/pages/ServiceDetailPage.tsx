@@ -128,7 +128,7 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
                 <ol className="mt-6 space-y-5" role="list">
                   {steps.map((step, i) => (
                     <li key={step} className="flex gap-5">
-                      <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-600 tabular-nums">
+                      <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-700 tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="text-[14.5px] leading-relaxed text-ink-soft">{step}</span>

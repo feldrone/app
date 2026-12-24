@@ -172,7 +172,7 @@ export default function ServiceFinder() {
             {/* Result */}
             {target && recommended && context !== null && (
               <div role="status" className="mt-10 border-t border-line pt-8">
-                <p className="text-[12.5px] font-semibold text-signal-600">
+                <p className="text-[12.5px] font-semibold text-signal-700">
                   {t.resultTitle}
                 </p>
                 <h3 className="mt-4 font-display text-[1.6rem] leading-tight font-medium tracking-tight text-navy-900 sm:text-[1.9rem]">

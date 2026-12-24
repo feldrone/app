@@ -332,7 +332,7 @@ export default function QuoteForm() {
             <TextField label={t.form.email} {...field("email")} error={touched.email ? errors.email : undefined} type="email" inputMode="email" autoComplete="email" placeholder={t.form.emailPlaceholder} />
             <div>
               <label htmlFor={idOf("service")} className="mb-2 block text-[13px] font-medium text-navy-900">
-                {t.form.service} <span className="text-signal-600" aria-hidden="true">*</span>
+                {t.form.service} <span className="text-signal-700" aria-hidden="true">*</span>
               </label>
               <div className="relative">
                 <select
@@ -360,7 +360,7 @@ export default function QuoteForm() {
 
             <div className="sm:col-span-2">
               <label htmlFor={idOf("message")} className="mb-2 block text-[13px] font-medium text-navy-900">
-                {t.form.message} <span className="text-signal-600" aria-hidden="true">*</span>
+                {t.form.message} <span className="text-signal-700" aria-hidden="true">*</span>
               </label>
               <textarea
                 {...field("message")}
@@ -407,7 +407,7 @@ export default function QuoteForm() {
                 )}
               </button>
               <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-mute">
-                {t.form.required} <span className="text-signal-600">*</span> — {t.form.footnote}
+                {t.form.required} <span className="text-signal-700">*</span> — {t.form.footnote}
               </p>
 
               {status === "error" && !Object.values(errors).some(Boolean) && (
@@ -484,7 +484,7 @@ function TextField({
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-[13px] font-medium text-navy-900">
-        {label} {required && <span className="text-signal-600" aria-hidden="true">*</span>}
+        {label} {required && <span className="text-signal-700" aria-hidden="true">*</span>}
       </label>
       <input
         id={id}

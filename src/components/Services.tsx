@@ -163,7 +163,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
                   key={step}
                   className="flex gap-3 py-[4px] text-[12.5px] leading-snug text-ink-soft first:pt-0 last:pb-0"
                 >
-                  <span className="w-4 shrink-0 font-display text-[11px] font-semibold text-signal-600 tabular-nums">
+                  <span className="w-4 shrink-0 font-display text-[11px] font-semibold text-signal-700 tabular-nums">
                     {idx + 1}
                   </span>
                   <span>{step}</span>
@@ -175,7 +175,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
 
         <div className="order-4 flex flex-row flex-wrap items-center gap-x-5 gap-y-3 md:flex-col md:items-start lg:items-end lg:pt-1">
           {lead && (
-            <p className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-signal-600">
+            <p className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-signal-700">
               <span className="datum" aria-hidden="true" />
               {t.priorityBadge}
             </p>

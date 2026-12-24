@@ -71,7 +71,7 @@ export default function Demonstration() {
 
                 <div className="mt-5 flex items-center gap-3">
                   <span className="datum" aria-hidden="true" />
-                  <span className="text-[11.5px] font-semibold text-signal-600">{t.badge}</span>
+                  <span className="text-[11.5px] font-semibold text-signal-700">{t.badge}</span>
                 </div>
                 <h3 className="mt-2.5 font-display text-[18px] leading-snug font-semibold tracking-[-0.015em] text-navy-900">
                   {item.title}
@@ -97,7 +97,7 @@ export default function Demonstration() {
               <h3 className="font-display text-[17px] font-semibold tracking-[-0.015em] text-navy-900">
                 {t.projectsTitle}
               </h3>
-              <span className="inline-flex items-center gap-2.5 text-[12px] font-semibold text-signal-600">
+              <span className="inline-flex items-center gap-2.5 text-[12px] font-semibold text-signal-700">
                 <span className="tick-rule" aria-hidden="true" />
                 {t.projectsBadge}
               </span>
