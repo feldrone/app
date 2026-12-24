@@ -14,11 +14,17 @@
  *   8. 201 is returned only after persistence (R8)
  * Plus: no fail-open rate limiting (R6).
  *
+ * Repair regressions (B-series):
+ *   B1. the e-mail pattern is a real \s class — addresses containing "s"
+ *       (sofiane@gmail.com, karim@sonatrach.dz) are accepted end to end.
+ *   B2. production without a configured store answers 503 and never claims
+ *       the request reached the team.
+ *
  * Run with `npm run test:api`.
  */
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { adminRequests, readJsonBody } from "../lib/quote-core.mjs";
+import { adminRequests, intakeQuote, readJsonBody, validateQuote } from "../lib/quote-core.mjs";
 
 const PORT = 8791;
 const PORT_MOCK = 8792; // mock Upstash (always 500)
@@ -257,6 +263,47 @@ try {
   check("R1: invalid forged XFF collapses to the socket bucket (201, 201, 201, 429)", a.status === 201 && b.status === 201 && c.status === 201 && d.status === 429, `a=${a.status} b=${b.status} c=${c.status} d=${d.status}`);
   const e = await post3("/api/quote", VALID, { "X-Forwarded-For": "127.0.0.1, 10.9.8.7" });
   check("R1: last syntactically valid forwarded IP is selected (201, not first-hop 429)", e.status === 201, "got " + e.status);
+
+  /* ── repair regressions (B-series) ─────────────────────────────────────── */
+
+  // B1: the e-mail character class used to be written `[^\\s@]` inside the
+  // regex literal, which excludes "\" and "s" — so every address containing
+  // an "s" was rejected. The suite missed it because its own fixture
+  // (karim@exemple.dz) happens to contain no "s". These cases pin the class.
+  const emailOk = (email) => validateQuote({ ...VALID, email }).ok;
+  check("B1: sofiane@gmail.com accepted", emailOk("sofiane@gmail.com"));
+  check("B1: karim@sonatrach.dz accepted", emailOk("karim@sonatrach.dz"));
+  check("B1: yassine.fellah@gmail.com accepted", emailOk("yassine.fellah@gmail.com"));
+  check("B1: contact@feldrone.dz still accepted", emailOk("contact@feldrone.dz"));
+  check("B1: e-mail stays optional (empty and null)", emailOk("") && emailOk(null));
+  check(
+    "B1: malformed addresses still rejected",
+    !emailOk("not-an-email") && !emailOk("a@b") && !emailOk("x@y.z") && !emailOk("sofiane @gmail.com") && !emailOk("@gmail.com"),
+  );
+
+  // Deterministic in-process intake: the real handler, with the store and the
+  // limiter injected so neither the rate-limit budget nor a shared store can
+  // make these assertions order-dependent.
+  const fakeStore = {
+    kind: "memory",
+    saved: [],
+    async save(record) { this.saved.push(record); },
+    async list() { return this.saved; },
+    async setStatus() { return null; },
+  };
+  const openLimiter = { async check() { return true; } };
+  const unitIntake = (payload, envVars = {}, store = fakeStore) =>
+    intakeQuote(
+      { headers: { "content-type": "application/json" }, body: payload, socket: { remoteAddress: "10.77.77.77" } },
+      envVars,
+      { store, limiter: openLimiter },
+    );
+
+  const b1 = await unitIntake({ ...VALID, email: "sofiane@gmail.com" });
+  check("B1: end-to-end intake accepts sofiane@gmail.com (201 + id)", b1.status === 201 && Boolean(b1.body?.id), `got ${b1.status} ${JSON.stringify(b1.body)}`);
+  check("B1: the address is stored unmodified", fakeStore.saved.some((r) => r.email === "sofiane@gmail.com"), JSON.stringify(fakeStore.saved.map((r) => r.email)));
+  const b1bad = await unitIntake({ ...VALID, email: "sofiane@" });
+  check("B1: a truncated address is still refused with a field error (400)", b1bad.status === 400 && Boolean(b1bad.body?.fields?.email), JSON.stringify(b1bad.body));
 
   // 16. R8 success path: 201 is only returned after persistence.
   const listedFinal = await (await fetch(BASE + "/api/quote-requests", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } })).json();
