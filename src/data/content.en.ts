@@ -225,7 +225,6 @@ export const en: Dictionary = {
     phoneLabel: "direct line",
     whatsapp: "WhatsApp",
     whatsappMessage: "Hello FEL DRONE — information request",
-    verifiedNote: "Existing verified number — no intrusive bubble. On quotation.",
     figcaption: "Eight-step method, zero improvisation — pre-flight check on the ground.",
   },
 
@@ -258,7 +257,6 @@ export const en: Dictionary = {
     eyebrow: "Our services",
     title: "Seven service lines, three priorities — the rest on quotation.",
     lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Thermal imaging, agriculture, sales and rental in support — every mission framed by a quotation, pricing according to the mission, study according to the requirement.",
-    note: 'No price shown, and no model, sensor, flight time, accuracy or certification invented. Entries marked "To be completed" flag information that is not verified. On quotation, pricing according to the mission, study according to the requirement.',
     priorityBadge: "Priority",
     stepsToggle: "How does it work?",
     coverageLabel: (service) => `What ${service} covers`,
@@ -269,7 +267,6 @@ export const en: Dictionary = {
     eyebrow: "Our method",
     title: "Eight steps, zero improvisation",
     lede: "From the requirement to delivery — every mission follows the same framework, framed by a quotation, with no grey areas. On quotation, pricing according to the mission, study according to the requirement.",
-    note: "No promise of results, no invented statistics. The method describes the process, not a guarantee.",
     aria: "Eight-step methodology",
     steps: [
       {
@@ -310,7 +307,7 @@ export const en: Dictionary = {
       {
         n: "08",
         title: "Delivery & archiving",
-        desc: "Delivery of the agreed deliverables, archiving — demonstration example not from a client mission.",
+        desc: "Delivery of the agreed deliverables, and archiving.",
       },
     ],
   },
@@ -318,7 +315,6 @@ export const en: Dictionary = {
   demonstration: {
     eyebrow: "Demonstration",
     title: "What does a deliverable look like?",
-    lede: "Four demonstration examples — not from a client mission. Each visual is a documented placeholder, not a client project.",
     badge: "Demo",
     disclaimer:
       "Demonstration example — not from a client mission. To be completed according to sensor and mission. On quotation.",
@@ -327,7 +323,6 @@ export const en: Dictionary = {
     projectsBadge: "Transparency",
     projectsText:
       "First projects to come. We present no client name, no project, no result, no testimonial and no statistic without a verifiable basis. This section will only be fed with real, authorised missions.",
-    projectsNote: "To be completed — no fictional project presented as real.",
     items: [
       {
         slug: "orthophoto",
@@ -354,12 +349,7 @@ export const en: Dictionary = {
 
   equipment: {
     eyebrow: "Equipment",
-    title: "Verified capabilities, no invented catalogue",
-    lede: "Only verified capabilities are listed. Everything else is marked to be completed — we do not speculate on models, sensors, flight time or accuracy.",
-    note: "No drone model, no sensor, no flight time, no accuracy figure and no certification is invented. On quotation, study according to the requirement.",
     mediaPending: "Media to be supplied",
-    mediaNote:
-      "Workshop photographs, verified data sheets, certificates — to be completed. No toy-drone imagery, no 3D renders, no manned aviation.",
     groups: [
       {
         category: "Aircraft",
@@ -598,7 +588,7 @@ export const en: Dictionary = {
   contact: {
     eyebrow: "Contact & quotations",
     title: "Let's talk about your project.",
-    lede: "Quotes on study, pricing according to the mission. Form with name, phone, company, wilaya of the requirement, requested service and useful details — the request enters the FEL DRONE system.",
+    lede: "Quotes on study, pricing according to the mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
     phoneNote: "direct line — business hours — to be completed",
     whatsappNote: "Pre-filled message according to service and wilaya",

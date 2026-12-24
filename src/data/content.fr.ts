@@ -236,7 +236,6 @@ export const fr: Dictionary = {
     phoneLabel: "ligne directe",
     whatsapp: "WhatsApp",
     whatsappMessage: "Bonjour FEL DRONE — demande d'informations",
-    verifiedNote: "Numéro vérifié existant — pas de bulle intrusive. Sur devis.",
     figcaption: "Méthode en huit étapes, zéro improvisation — contrôle pré-vol au sol.",
   },
 
@@ -269,7 +268,6 @@ export const fr: Dictionary = {
     eyebrow: "Nos services",
     title: "Sept pôles, trois priorités — le reste sur devis.",
     lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Thermographie, agriculture, vente, location en appui — chaque mission cadrée par devis, tarification selon la mission, étude selon le besoin.",
-    note: 'Aucun prix affiché, aucun modèle, capteur, autonomie, précision ou certification inventé. Les mentions "À compléter" signalent les informations non vérifiées. Sur devis, tarification selon la mission, étude selon le besoin.',
     priorityBadge: "Priorité",
     stepsToggle: "Comment ça fonctionne ?",
     coverageLabel: (service) => `Ce que couvre ${service}`,
@@ -280,7 +278,6 @@ export const fr: Dictionary = {
     eyebrow: "Notre méthode",
     title: "Huit étapes, zéro improvisation",
     lede: "De l'expression du besoin à la livraison — chaque mission suit le même cadre, cadré par devis, sans zone grise. Sur devis, tarification selon la mission, étude selon le besoin.",
-    note: "Aucune promesse de résultat, aucune statistique inventée. La méthode décrit le déroulement, pas une garantie.",
     aria: "Méthodologie en huit étapes",
     steps: [
       {
@@ -321,7 +318,7 @@ export const fr: Dictionary = {
       {
         n: "08",
         title: "Livraison & archivage",
-        desc: "Livraison des livrables convenus, archivage — exemple de démonstration non issu d'une mission client.",
+        desc: "Livraison des livrables convenus et archivage.",
       },
     ],
   },
@@ -329,7 +326,6 @@ export const fr: Dictionary = {
   demonstration: {
     eyebrow: "Démonstration",
     title: "À quoi ressemble un livrable ?",
-    lede: "Quatre exemples de démonstration — non issus d'une mission client. Chaque visuel est un placeholder documenté, pas un projet client.",
     badge: "Démo",
     disclaimer:
       "Exemple de démonstration — non issu d'une mission client. À compléter selon capteur et mission. Sur devis.",
@@ -338,7 +334,6 @@ export const fr: Dictionary = {
     projectsBadge: "Transparence",
     projectsText:
       "Premières réalisations à venir. Nous ne présentons aucun nom de client, aucun projet, aucun résultat, aucun témoignage ou statistique sans base vérifiable. Cette section sera alimentée uniquement avec des missions réelles et autorisées.",
-    projectsNote: "À compléter — aucun projet fictif présenté comme réel.",
     items: [
       {
         slug: "orthophoto",
@@ -365,12 +360,7 @@ export const fr: Dictionary = {
 
   equipment: {
     eyebrow: "Équipement",
-    title: "Capacités vérifiées, pas de catalogue inventé",
-    lede: "Seules les capacités vérifiées sont listées. Le reste est marqué À compléter — nous ne spéculons pas sur modèles, capteurs, autonomie ou précision.",
-    note: "Aucun modèle de drone, aucun capteur, aucune autonomie, aucune précision ou certification n'est inventé. Sur devis, étude selon le besoin.",
     mediaPending: "Média à fournir",
-    mediaNote:
-      "Photos d'atelier, fiches techniques vérifiées, certificats — À compléter. Aucune image de drone jouet, aucun rendu 3D, aucune aviation habitée.",
     groups: [
       {
         category: "Aéronefs",
@@ -610,7 +600,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact & devis",
     title: "Parlons de votre projet.",
-    lede: "Devis sur étude, tarification selon la mission. Formulaire avec nom, téléphone, société, wilaya du besoin, service demandé, précisions utiles — la demande part dans le système FEL DRONE.",
+    lede: "Devis sur étude, tarification selon la mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
     phoneNote: "ligne directe — horaires ouvrés — À compléter",
     whatsappNote: "Message pré-rempli selon le service et la wilaya",

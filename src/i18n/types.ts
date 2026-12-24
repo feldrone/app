@@ -196,7 +196,7 @@ export type RoutesCopy = {
     eyebrow: string;
     title: string;
     lede: string;
-    note: string;
+      note: string;
   };
   /** Keyed by route slug — see SERVICE_PAGES in src/router/routes.ts. */
   service: Record<string, ServicePageCopy>;
@@ -275,7 +275,6 @@ export type Dictionary = {
     phoneLabel: string;
     whatsapp: string;
     whatsappMessage: string;
-    verifiedNote: string;
     figcaption: string;
   };
 
@@ -291,7 +290,6 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lede: string;
-    note: string;
     priorityBadge: string;
     stepsToggle: string;
     coverageLabel: (service: string) => string;
@@ -302,7 +300,6 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lede: string;
-    note: string;
     aria: string;
     steps: MethodStep[];
   };
@@ -310,24 +307,18 @@ export type Dictionary = {
   demonstration: {
     eyebrow: string;
     title: string;
-    lede: string;
     badge: string;
     disclaimer: string;
     mediaPending: string;
     projectsTitle: string;
     projectsBadge: string;
     projectsText: string;
-    projectsNote: string;
     items: DemonstrationItem[];
   };
 
   equipment: {
     eyebrow: string;
-    title: string;
-    lede: string;
-    note: string;
     mediaPending: string;
-    mediaNote: string;
     groups: EquipmentGroup[];
   };
 

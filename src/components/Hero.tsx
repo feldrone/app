@@ -115,7 +115,6 @@ export default function Hero() {
                 {hero.whatsapp}
               </a>
             </div>
-            <p className="mt-2.5 text-[11.5px] leading-relaxed text-mute">{hero.verifiedNote}</p>
           </div>
         </div>
 

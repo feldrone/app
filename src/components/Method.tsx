@@ -35,9 +35,6 @@ export default function Method() {
               title={t.title}
               lede={t.lede}
             />
-            <Reveal>
-              <p className="mt-8 max-w-md text-[13.5px] leading-relaxed text-mute">{t.note}</p>
-            </Reveal>
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">

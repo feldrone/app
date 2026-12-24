@@ -49,8 +49,12 @@ export default function Services() {
             the arithmetic does not work: at 1024 px that leaves a four-column
             row about 130 px for its title, intro and coverage. The heading band
             spans the container instead, so the row's text column keeps ~480 px
-            at the breakpoint and ~860 px at 1440 — and the honesty note moves up
-            beside the heading rather than trailing the list as an orphan. */}
+            at the breakpoint and ~860 px at 1440.
+
+            C1: the fourth column carried a note about how the site was built
+            ("no price shown, no model or sensor invented, entries marked À
+            compléter signal missing information"). That is a reviewer's note,
+            not copy for a visitor, so the band is heading-only now. */}
         <div className="grid grid-cols-1 gap-x-12 gap-y-8 border-b border-line pb-10 lg:grid-cols-12 lg:pb-12">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -59,11 +63,6 @@ export default function Services() {
               title={t.title}
               lede={t.lede}
             />
-          </div>
-          <div className="lg:col-span-4 lg:col-start-9 lg:pb-2">
-            <Reveal>
-              <p className="max-w-sm text-[12.5px] leading-relaxed text-mute">{t.note}</p>
-            </Reveal>
           </div>
         </div>
 

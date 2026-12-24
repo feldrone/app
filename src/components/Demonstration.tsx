@@ -39,7 +39,6 @@ export default function Demonstration() {
           id="demonstration-heading"
           eyebrow={t.eyebrow}
           title={t.title}
-          lede={t.lede}
           className="mb-14 lg:mb-20"
         />
 
@@ -91,7 +90,6 @@ export default function Demonstration() {
             <p className="mt-4 max-w-2xl text-[14.5px] leading-[1.62] text-ink-soft">
               {t.projectsText}
             </p>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-mute">{t.projectsNote}</p>
           </div>
         </Reveal>
       </div>
