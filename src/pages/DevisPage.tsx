@@ -51,7 +51,10 @@ export default function DevisPage() {
         tone="paper"
       />
 
-      <section aria-labelledby="devis-form-heading" className="bg-paper pb-20 lg:pb-28">
+      {/* B5: the form band had no top padding, so the form started immediately
+          under the header. ServicesIndexPage and ServiceDetailPage both use
+          `py-20 lg:py-28` for their first band; this matches them. */}
+      <section aria-labelledby="devis-form-heading" className="bg-paper py-20 lg:py-28">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">

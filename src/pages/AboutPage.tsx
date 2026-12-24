@@ -41,6 +41,13 @@ export default function AboutPage() {
       ? `${legal.activitiesList.slice(0, -1).join(", ")} ${legal.activitiesJoin} ${legal.activitiesList[legal.activitiesList.length - 1]}`
       : legal.activitiesList[0];
 
+  // B5: this grid is two columns from `sm` up, so an odd number of services
+  // left the last row half empty — and because the hairlines are drawn with
+  // `gap-px` over a `bg-line` wrapper, that hole showed as a grey block. The
+  // final cell spans the row instead, which closes the grid for any count.
+  const primaryServices = dict.services.list.filter((s) => s.priority === "primary");
+  const lastCellSpans = primaryServices.length % 2 === 1;
+
   const facts: { term: string; value: React.ReactNode }[] = [
     { term: legal.denomination, value: company.legalName },
     { term: legal.legalForm, value: legal.legalFormValue },
@@ -58,7 +65,10 @@ export default function AboutPage() {
         crumbs={[{ label: t.title }]}
       />
 
-      <section aria-labelledby="about-company-heading" className="bg-white pb-20 lg:pb-24">
+      {/* B5: this section had only bottom padding, so it butted straight against
+          the header's `pb-14`. ContactPage's equivalent band is `py-20 lg:py-24`;
+          matching it restores the same gap on both sides. */}
+      <section aria-labelledby="about-company-heading" className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
@@ -69,15 +79,20 @@ export default function AboutPage() {
               <p className="mt-6 text-[15.5px] leading-relaxed text-ink-soft">{t.companyBody}</p>
 
               <ul className="mt-10 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
-                {dict.services.list
-                  .filter((s) => s.priority === "primary")
-                  .map((service) => (
-                    <li key={service.slug} className="bg-paper p-6">
-                      <span className="index-row__n font-display text-[13px] font-semibold">{service.index}</span>
-                      <span className="mt-3 block text-[14.5px] leading-snug font-medium tracking-tight text-navy-900">{service.title}</span>
-                      <span className="mt-2 block text-[12.5px] leading-snug text-mute">{service.tag}</span>
-                    </li>
-                  ))}
+                {primaryServices.map((service, index) => (
+                  <li
+                    key={service.slug}
+                    className={
+                      lastCellSpans && index === primaryServices.length - 1
+                      ? "bg-paper p-6 sm:col-span-2"
+                      : "bg-paper p-6"
+                    }
+                  >
+                    <span className="index-row__n font-display text-[13px] font-semibold">{service.index}</span>
+                    <span className="mt-3 block text-[14.5px] leading-snug font-medium tracking-tight text-navy-900">{service.title}</span>
+                    <span className="mt-2 block text-[12.5px] leading-snug text-mute">{service.tag}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
