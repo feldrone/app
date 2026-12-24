@@ -20,17 +20,17 @@ const services: Dictionary["services"]["list"] = [
     title: "Surveying & photogrammetry",
     tag: "Surveys",
     intro:
-      "Aerial drone surveys for georeferenced orthophotos, digital models and plans — on quotation, study according to the requirement.",
+      "Aerial drone surveys for georeferenced orthophotos, digital models and plans.",
     points: [
       "Georeferenced orthophotos — demonstration example",
       "Digital terrain models (DTM)",
-      "Topographic plans — pricing according to the mission",
+      "Topographic plans",
     ],
     steps: [
       "Site scoping and definition of deliverables",
       "Flight plan and regulatory checks",
       "Acquisition and on-site quality control",
-      "Processing and delivery — on quotation",
+      "Processing and delivery",
     ],
     cta: { label: "Request a quote", verb: "devis" },
     image: serviceImages.topographie,
@@ -47,13 +47,13 @@ const services: Dictionary["services"]["list"] = [
     points: [
       "Periodic photographic monitoring",
       "Documentation of sensitive areas",
-      "Safety and technical observations — report on quotation",
+      "Safety and technical observations",
     ],
     steps: [
       "Definition of the perimeter and points of attention",
       "Flight plan and access authorisations",
       "Photo and video acquisition",
-      "Progress report — pricing according to the mission",
+      "Progress report",
     ],
     cta: { label: "Request a service", verb: "prestation" },
     image: serviceImages.inspection,
@@ -66,14 +66,14 @@ const services: Dictionary["services"]["list"] = [
     title: "Drone maintenance & diagnostics",
     tag: "Workshop",
     intro:
-      "Diagnostics, repair and calibration of drones and sensors — traceability at every step, study according to the requirement.",
+      "Diagnostics, repair and calibration of drones and sensors — traceability at every step.",
     points: [
       "In-depth technical diagnostics",
-      "Repair and return to service — on quotation",
-      "Calibration and adjustment — pricing according to the mission",
+      "Repair and return to service",
+      "Calibration and adjustment",
     ],
     steps: [
-      "Diagnostics and quotation — on quotation",
+      "Diagnostics and quotation",
       "Technical inspection",
       "Workshop intervention",
       "Final verification and hand-back",
@@ -89,17 +89,17 @@ const services: Dictionary["services"]["list"] = [
     title: "Thermal imaging",
     tag: "Inspection",
     intro:
-      "Drone-based thermal inspection for temperature surveys — on quotation, according to the requirement and site accessibility.",
+      "Drone-based thermal inspection for temperature surveys, adapted to the requirement and site accessibility.",
     points: [
       "Aerial thermal surveys — demonstration example",
       "Detection of thermal anomalies",
-      "Visual report — pricing according to the mission",
+      "Visual report",
     ],
     steps: [
       "Scoping of the area and objectives",
       "Flight plan and acquisition conditions",
       "Thermal acquisition",
-      "Delivery of visuals and observations — on quotation",
+      "Delivery of visuals and observations",
     ],
     cta: { label: "Request a service", verb: "prestation" },
     image: serviceImages.thermographie,
@@ -116,13 +116,13 @@ const services: Dictionary["services"]["list"] = [
     points: [
       "NDVI imagery — demonstration example",
       "Plot monitoring",
-      "Vigour maps — pricing according to the mission",
+      "Vigour maps",
     ],
     steps: [
       "Definition of the plot and the objective",
       "Flight plan and acquisition window",
       "Acquisition",
-      "Delivery of the maps — on quotation",
+      "Delivery of the maps",
     ],
     cta: { label: "Request a service", verb: "prestation" },
     image: serviceImages.agriculture,
@@ -135,11 +135,11 @@ const services: Dictionary["services"]["list"] = [
     title: "Equipment sales",
     tag: "Sales",
     intro:
-      "Professional drones and accessories — selected for the use case, tested before hand-over, on quotation.",
+      "Professional drones and accessories — selected for the use case, tested before hand-over.",
     points: [
       "Professional aircraft",
-      "Sensors and accessories — on quotation",
-      "Spare parts — pricing according to the mission",
+      "Sensors and accessories",
+      "Spare parts",
     ],
     steps: [
       "Requirement and use-case definition",
@@ -158,15 +158,15 @@ const services: Dictionary["services"]["list"] = [
     title: "Equipment rental",
     tag: "Fleet",
     intro:
-      "Occasional provision of maintained aircraft under strict operational supervision — on quotation.",
+      "Occasional provision of maintained aircraft under strict operational supervision.",
     points: [
       "Maintained and calibrated fleet",
       "Operational supervision",
-      "One-off missions — pricing according to the mission",
+      "One-off missions",
     ],
     steps: [
       "Definition of the mission and duration",
-      "Availability and quotation — on quotation",
+      "Availability and quotation",
       "Equipment preparation and briefing",
       "Hand-back and inspection",
     ],
@@ -220,7 +220,7 @@ export const en: Dictionary = {
     titleTop: "Aerial survey data",
     titleBottom: "operated like aircraft.",
     body: (c) =>
-      `${c.legalName} in El Tarf: drone surveying & photogrammetry, site monitoring, maintenance & diagnostics, thermal imaging, agriculture, sales and rental. Eight-step method — on quotation, pricing according to the mission.`,
+      `${c.legalName} in El Tarf: drone surveying & photogrammetry, site monitoring, maintenance & diagnostics, thermal imaging, agriculture, sales and rental. Eight-step method, priced on quotation.`,
     ctaPrimary: "Request a quote",
     ctaSecondary: "Explore our services",
     phoneLabel: "direct line",
@@ -257,7 +257,7 @@ export const en: Dictionary = {
   services: {
     eyebrow: "Our services",
     title: "Seven service lines, three priorities — the rest on quotation.",
-    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Thermal imaging, agriculture, sales and rental in support — every mission framed by a quotation, pricing according to the mission, study according to the requirement.",
+    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Thermal imaging, agriculture, sales and rental in support.",
     priorityBadge: "Priority",
     stepsToggle: "How does it work?",
     coverageLabel: (service) => `What ${service} covers`,
@@ -267,7 +267,7 @@ export const en: Dictionary = {
   method: {
     eyebrow: "Our method",
     title: "Eight steps, zero improvisation",
-    lede: "From the requirement to delivery — every mission follows the same framework, framed by a quotation, with no grey areas. On quotation, pricing according to the mission, study according to the requirement.",
+    lede: "From the requirement to delivery — every mission follows the same framework, framed by a quotation, with no grey areas.",
     aria: "Eight-step methodology",
     steps: [
       {
@@ -283,7 +283,7 @@ export const en: Dictionary = {
       {
         n: "03",
         title: "Quotation",
-        desc: "Pricing according to the mission, deliverables and access constraints.",
+        desc: "The price depends on the mission, the deliverables and the access constraints.",
       },
       {
         n: "04",
@@ -345,7 +345,7 @@ export const en: Dictionary = {
       {
         slug: "rapport",
         title: "Report",
-        desc: "Demonstration example — not from a client mission. Observation report — pricing according to the mission.",
+        desc: "Demonstration example — not from a client mission. Observation report.",
         media: null,
       },
     ],
@@ -445,23 +445,23 @@ export const en: Dictionary = {
       },
       {
         q: "How does site monitoring work?",
-        a: "Definition of the perimeter and points of attention, flight plan and access authorisations, photo/video acquisition, then a time-stamped progress report. On quotation, pricing according to the mission.",
+        a: "Definition of the perimeter and points of attention, flight plan and access authorisations, photo/video acquisition, then a time-stamped progress report.",
       },
       {
         q: "Is the rental service for private individuals or companies?",
-        a: "The fleet is made available for one-off missions under strict operational supervision — a framework designed for professional use. Describe your project: we assess feasibility and the suitable conditions. On quotation.",
+        a: "The fleet is made available for one-off missions under strict operational supervision — a framework designed for professional use. Describe your project: we assess feasibility and the suitable conditions.",
       },
       {
         q: "How long does a maintenance operation take?",
-        a: "The duration depends on the nature of the intervention. The prior diagnostics allow us to communicate a lead time before any work. On quotation.",
+        a: "The duration depends on the nature of the intervention. The prior diagnostics allow us to communicate a lead time before any work.",
       },
       {
         q: "Do you operate throughout Algeria?",
-        a: "Based in El Tarf, commune of Aïn El Assel. For projects outside the immediate area, indicate the wilaya of the requirement: we study the logistics and answer on feasibility. Pricing according to the mission.",
+        a: "Based in El Tarf, commune of Aïn El Assel. For projects outside the immediate area, indicate the wilaya of the requirement: we study the logistics and answer on feasibility.",
       },
       {
         q: "How do I request a quote?",
-        a: "Form at the bottom of the page (name, phone, company, wilaya of the requirement, requested service, useful details) or a direct call. The more precise the context, the more accurate the quotation. On quotation.",
+        a: "Form at the bottom of the page (name, phone, company, wilaya of the requirement, requested service, useful details) or a direct call. The more precise the context, the more accurate the quotation.",
       },
       // V13 — four additional entries, recomposed from content already
       // validated elsewhere (coverage points, the eight method steps, the form
@@ -486,9 +486,9 @@ export const en: Dictionary = {
   },
 
   sectors: [
-    { label: "Surveying", value: "Orthophoto, DTM, photogrammetry — on quotation" },
-    { label: "Construction", value: "Site monitoring, inspection — pricing according to the mission" },
-    { label: "Maintenance", value: "Diagnostics & calibration — study according to the requirement" },
+    { label: "Surveying", value: "Orthophoto, DTM, photogrammetry" },
+    { label: "Construction", value: "Site monitoring, inspection" },
+    { label: "Maintenance", value: "Diagnostics & calibration" },
     { label: "Agriculture", value: "NDVI & plot monitoring — demonstration example" },
   ],
 
@@ -591,7 +591,7 @@ export const en: Dictionary = {
   contact: {
     eyebrow: "Contact & quotations",
     title: "Let's talk about your project.",
-    lede: "Quotes on study, pricing according to the mission.",
+    lede: "Quotes on study, according to the mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
     whatsappNote: "Pre-filled message according to service and wilaya",
     whatsappMessage: (service, wilaya) =>
@@ -613,7 +613,7 @@ export const en: Dictionary = {
       servicePlaceholder: "Choose a service…",
       message: "Useful details",
       messagePlaceholder:
-        "Exact location, desired period, area, expected deliverables — what allows an accurate quotation. On quotation.",
+        "Exact location, desired period, area, expected deliverables — what allows an accurate quotation.",
       honeypot: "Do not fill in",
       required: "Fields marked",
       submit: "Send my request",

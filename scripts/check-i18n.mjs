@@ -133,6 +133,16 @@ for (const [loc, d] of Object.entries(dicts)) {
     if (value.trim().length < 2 && !/^\d+$/.test(value.trim()) && !p.endsWith("activitiesJoin"))
       notes.push(`${l}: very short string at ${p} ("${value}")`);
     for (const re of PLACEHOLDERS) if (re.test(value)) fail(`${l}: placeholder text at ${p} — "${value.slice(0, 60)}"`);
+    /* C3 — trimming a clause off the end of a sentence can leave the separator
+       dangling, or eat the full stop with it. Across 96 replacements in three
+       languages neither shows up in a diff, so the checker looks for it: no
+       string may end on a separator, hold a doubled space, or put a space
+       before a comma or a full stop. French spacing before ":" ";" "!" "?" is
+       correct typography and is deliberately not flagged. */
+    if (/[\s—–\-,،;؛:]$/.test(value.trim()))
+      fail(`${l}: string ends on a dangling separator at ${p} — "…${value.slice(-50)}"`);
+    if (/ {2}/.test(value)) fail(`${l}: doubled space at ${p} — "${value.slice(0, 60)}"`);
+    if (/\s[.,]/.test(value)) fail(`${l}: space before a comma or full stop at ${p} — "${value.slice(0, 60)}"`);
     keyPaths[l].push(`${p}=${typeof value === "function" ? "fn" : ""}`);
   });
 }

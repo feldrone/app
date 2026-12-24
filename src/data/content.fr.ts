@@ -29,17 +29,17 @@ const services: Dictionary["services"]["list"] = [
     title: "Topographie & photogrammétrie",
     tag: "Relevés",
     intro:
-      "Relevés aériens par drone pour orthophotos géoréférencées, modèles numériques et plans — sur devis, étude selon le besoin.",
+      "Relevés aériens par drone pour orthophotos géoréférencées, modèles numériques et plans.",
     points: [
       "Orthophotos géoréférencées — exemple de démonstration",
       "Modèles numériques de terrain (MNT)",
-      "Plans topographiques — tarification selon la mission",
+      "Plans topographiques",
     ],
     steps: [
       "Cadrage du site et définition des livrables",
       "Plan de vol et vérifications réglementaires",
       "Acquisition et contrôle qualité terrain",
-      "Traitement et livraison — sur devis",
+      "Traitement et livraison",
     ],
     cta: { label: "Demander un devis", verb: "devis" },
     image: serviceImages.topographie,
@@ -56,13 +56,13 @@ const services: Dictionary["services"]["list"] = [
     points: [
       "Suivi photographique périodique",
       "Documentation des zones sensibles",
-      "Observations sécurité et technique — rapport sur devis",
+      "Observations sécurité et technique",
     ],
     steps: [
       "Définition du périmètre et des points d'attention",
       "Plan de vol et autorisations d'accès",
       "Acquisition photo et vidéo",
-      "Rapport d'avancement — tarification selon la mission",
+      "Rapport d'avancement",
     ],
     cta: { label: "Demander une prestation", verb: "prestation" },
     image: serviceImages.inspection,
@@ -75,14 +75,14 @@ const services: Dictionary["services"]["list"] = [
     title: "Maintenance & diagnostic drone",
     tag: "Atelier",
     intro:
-      "Diagnostic, réparation et étalonnage des drones et capteurs — traçabilité à chaque étape, étude selon le besoin.",
+      "Diagnostic, réparation et étalonnage des drones et capteurs — traçabilité à chaque étape.",
     points: [
       "Diagnostic technique approfondi",
-      "Réparation et remise en service — sur devis",
-      "Étalonnage et calibration — tarification selon la mission",
+      "Réparation et remise en service",
+      "Étalonnage et calibration",
     ],
     steps: [
-      "Diagnostic et devis — sur devis",
+      "Diagnostic et devis",
       "Contrôle technique",
       "Intervention en atelier",
       "Vérification finale et restitution",
@@ -98,17 +98,17 @@ const services: Dictionary["services"]["list"] = [
     title: "Thermographie",
     tag: "Inspection",
     intro:
-      "Inspection thermographique par drone pour relevés thermiques — sur devis, selon le besoin et l'accessibilité du site.",
+      "Inspection thermographique par drone pour relevés thermiques, adaptés au besoin et à l'accessibilité du site.",
     points: [
       "Relevés thermiques aériens — exemple de démonstration",
       "Détection d'anomalies thermiques",
-      "Rapport visuel — tarification selon la mission",
+      "Rapport visuel",
     ],
     steps: [
       "Cadrage de la zone et des objectifs",
       "Plan de vol et conditions d'acquisition",
       "Acquisition thermique",
-      "Livraison des visuels et observations — sur devis",
+      "Livraison des visuels et observations",
     ],
     cta: { label: "Demander une prestation", verb: "prestation" },
     image: serviceImages.thermographie,
@@ -125,13 +125,13 @@ const services: Dictionary["services"]["list"] = [
     points: [
       "Imagerie NDVI — exemple de démonstration",
       "Suivi de parcelles",
-      "Cartes de vigueur — tarification selon la mission",
+      "Cartes de vigueur",
     ],
     steps: [
       "Définition de la parcelle et de l'objectif",
       "Plan de vol et fenêtre d'acquisition",
       "Acquisition",
-      "Livraison des cartes — sur devis",
+      "Livraison des cartes",
     ],
     cta: { label: "Demander une prestation", verb: "prestation" },
     image: serviceImages.agriculture,
@@ -144,11 +144,11 @@ const services: Dictionary["services"]["list"] = [
     title: "Vente",
     tag: "Commerce",
     intro:
-      "Drones professionnels et accessoires — sélection selon l'usage, testés avant remise, sur devis.",
+      "Drones professionnels et accessoires — sélection selon l'usage, testés avant remise.",
     points: [
       "Aéronefs professionnels",
-      "Capteurs et accessoires — sur devis",
-      "Pièces de rechange — tarification selon la mission",
+      "Capteurs et accessoires",
+      "Pièces de rechange",
     ],
     steps: [
       "Expression du besoin et du cas d'usage",
@@ -167,15 +167,15 @@ const services: Dictionary["services"]["list"] = [
     title: "Location",
     tag: "Flotte",
     intro:
-      "Mise à disposition ponctuelle d'aéronefs entretenus, sous supervision opérationnelle stricte — sur devis.",
+      "Mise à disposition ponctuelle d'aéronefs entretenus, sous supervision opérationnelle stricte.",
     points: [
       "Flotte entretenue et calibrée",
       "Supervision opérationnelle",
-      "Missions ponctuelles — tarification selon la mission",
+      "Missions ponctuelles",
     ],
     steps: [
       "Définition de la mission et de la durée",
-      "Disponibilité et devis — sur devis",
+      "Disponibilité et devis",
       "Préparation du matériel et briefing",
       "Restitution et contrôle",
     ],
@@ -234,7 +234,7 @@ export const fr: Dictionary = {
     titleTop: "Des relevés aériens",
     titleBottom: "exploités comme des aéronefs.",
     body: (c) =>
-      `${c.legalName} à El Tarf : topographie & photogrammétrie par drone, suivi de chantier, maintenance & diagnostic, thermographie, agriculture, vente et location. Méthode en huit étapes — sur devis, tarification selon la mission.`,
+      `${c.legalName} à El Tarf : topographie & photogrammétrie par drone, suivi de chantier, maintenance & diagnostic, thermographie, agriculture, vente et location. Méthode en huit étapes, tarification sur devis.`,
     ctaPrimary: "Demander un devis",
     ctaSecondary: "Découvrir nos services",
     phoneLabel: "ligne directe",
@@ -271,7 +271,7 @@ export const fr: Dictionary = {
   services: {
     eyebrow: "Nos services",
     title: "Sept pôles, trois priorités — le reste sur devis.",
-    lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Thermographie, agriculture, vente, location en appui — chaque mission cadrée par devis, tarification selon la mission, étude selon le besoin.",
+    lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Thermographie, agriculture, vente, location en appui.",
     priorityBadge: "Priorité",
     stepsToggle: "Comment ça fonctionne ?",
     coverageLabel: (service) => `Ce que couvre ${service}`,
@@ -281,7 +281,7 @@ export const fr: Dictionary = {
   method: {
     eyebrow: "Notre méthode",
     title: "Huit étapes, zéro improvisation",
-    lede: "De l'expression du besoin à la livraison — chaque mission suit le même cadre, cadré par devis, sans zone grise. Sur devis, tarification selon la mission, étude selon le besoin.",
+    lede: "De l'expression du besoin à la livraison — chaque mission suit le même cadre, cadré par devis, sans zone grise.",
     aria: "Méthodologie en huit étapes",
     steps: [
       {
@@ -296,8 +296,8 @@ export const fr: Dictionary = {
       },
       {
         n: "03",
-        title: "Devis — sur devis",
-        desc: "Tarification selon la mission, livrables et contraintes d'accès.",
+        title: "Devis",
+        desc: "Le prix dépend de la mission, des livrables et des contraintes d'accès.",
       },
       {
         n: "04",
@@ -359,7 +359,7 @@ export const fr: Dictionary = {
       {
         slug: "rapport",
         title: "Rapport",
-        desc: "Exemple de démonstration — non issu d'une mission client. Rapport d'observation — tarification selon la mission.",
+        desc: "Exemple de démonstration — non issu d'une mission client. Rapport d'observation.",
         media: null,
       },
     ],
@@ -459,23 +459,23 @@ export const fr: Dictionary = {
       },
       {
         q: "Comment se déroule un suivi de chantier ?",
-        a: "Définition du périmètre et des points d'attention, plan de vol et autorisations d'accès, acquisition photo/vidéo, puis rapport d'avancement horodaté. Sur devis, tarification selon la mission.",
+        a: "Définition du périmètre et des points d'attention, plan de vol et autorisations d'accès, acquisition photo/vidéo, puis rapport d'avancement horodaté.",
       },
       {
         q: "Le service de location est-il destiné aux particuliers ou aux entreprises ?",
-        a: "La flotte est mise à disposition pour des missions ponctuelles, sous supervision opérationnelle stricte — un cadre pensé pour des usages professionnels. Décrivez votre projet : nous évaluons la faisabilité et les conditions adaptées. Sur devis.",
+        a: "La flotte est mise à disposition pour des missions ponctuelles, sous supervision opérationnelle stricte — un cadre pensé pour des usages professionnels. Décrivez votre projet : nous évaluons la faisabilité et les conditions adaptées.",
       },
       {
         q: "Combien de temps prend une opération de maintenance ?",
-        a: "La durée dépend de la nature de l'intervention. Le diagnostic préalable permet de communiquer un délai avant toute intervention. Sur devis.",
+        a: "La durée dépend de la nature de l'intervention. Le diagnostic préalable permet de communiquer un délai avant toute intervention.",
       },
       {
         q: "Intervenez-vous dans toute l'Algérie ?",
-        a: "Implantés à El Tarf, commune de Aïn El Assel. Pour les projets hors zone immédiate, indiquez la wilaya du besoin : nous étudions la logistique et répondons sur la faisabilité. Tarification selon la mission.",
+        a: "Implantés à El Tarf, commune de Aïn El Assel. Pour les projets hors zone immédiate, indiquez la wilaya du besoin : nous étudions la logistique et répondons sur la faisabilité.",
       },
       {
         q: "Comment demander un devis ?",
-        a: "Formulaire en bas de page (nom, téléphone, société, wilaya du besoin, service demandé, précisions utiles) ou appel direct. Plus le contexte est précis, plus le chiffrage est juste. Sur devis.",
+        a: "Formulaire en bas de page (nom, téléphone, société, wilaya du besoin, service demandé, précisions utiles) ou appel direct. Plus le contexte est précis, plus le chiffrage est juste.",
       },
       // V13 — four additional entries, recomposed from content that is already
       // validated elsewhere (service coverage points, the eight method steps,
@@ -500,9 +500,9 @@ export const fr: Dictionary = {
   },
 
   sectors: [
-    { label: "Topographie", value: "Orthophoto, MNT, photogrammétrie — sur devis" },
-    { label: "BTP & suivi", value: "Suivi de chantier, inspection — tarification selon la mission" },
-    { label: "Maintenance", value: "Diagnostic & étalonnage — étude selon le besoin" },
+    { label: "Topographie", value: "Orthophoto, MNT, photogrammétrie" },
+    { label: "BTP & suivi", value: "Suivi de chantier, inspection" },
+    { label: "Maintenance", value: "Diagnostic & étalonnage" },
     { label: "Agriculture", value: "NDVI & suivi de parcelles — exemple de démonstration" },
   ],
 
@@ -606,7 +606,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact & devis",
     title: "Parlons de votre projet.",
-    lede: "Devis sur étude, tarification selon la mission.",
+    lede: "Devis sur étude, selon la mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
     whatsappNote: "Message pré-rempli selon le service et la wilaya",
     whatsappMessage: (service, wilaya) =>
@@ -628,7 +628,7 @@ export const fr: Dictionary = {
       servicePlaceholder: "Choisir un service…",
       message: "Précisions utiles",
       messagePlaceholder:
-        "Lieu précis, période souhaitée, surface, livrables attendus — ce qui permet de chiffrer juste. Sur devis.",
+        "Lieu précis, période souhaitée, surface, livrables attendus — ce qui permet de chiffrer juste.",
       honeypot: "Ne pas remplir",
       required: "Champs",
       submit: "Envoyer ma demande",
