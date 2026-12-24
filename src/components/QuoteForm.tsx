@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Mail } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Mail, MessageCircle } from "lucide-react";
 import { company } from "../data/company";
 import { useDict, type Dictionary } from "../i18n";
 import { PREFILL_EVENT, PENDING_SERVICE_KEY } from "../utils/quote";
@@ -156,6 +156,16 @@ export default function QuoteForm() {
 
   const idOf = (field: keyof FormValues) => `${uid}-${field}`;
 
+  // B2: the fallback offers WhatsApp as well as e-mail. The service is
+  // pre-filled from the visitor's own selection, using the localized label
+  // (never the canonical French API value) so an Arabic screen stays Arabic.
+  const whatsappHref = () => {
+    const label = t.form.options.find((option) => option.value === values.service)?.label ?? "";
+    return `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
+      t.whatsappMessage(label, values.wilaya.trim()),
+    )}`;
+  };
+
   const mailtoHref = () => {
     const m = t.form.mailto;
     const subject = m.subject(values.service, values.name);
@@ -214,7 +224,11 @@ export default function QuoteForm() {
       } else if (res.status === 429) {
         setStatus("error");
         setErrors({ message: t.form.errors.rateLimited });
-      } else if (res.status === 404 || res.status === 405) {
+      } else if (res.status === 404 || res.status === 405 || res.status === 503) {
+        // B2: 404/405 mean there is no API here (GitHub Pages); 503 means the
+        // API is there but cannot keep the request — no durable store, or the
+        // store refused the write. Both must show the direct-contact fallback
+        // instead of a success screen, because in both cases nothing was sent.
         setStatus("offline");
       } else {
         // Server field errors carry canonical field keys; re-validate locally
@@ -417,6 +431,15 @@ export default function QuoteForm() {
                     <a href={mailtoHref()} className="inline-flex items-center gap-2 bg-navy-900 px-5 py-2.5 text-[13px] font-medium tracking-wide text-white transition-colors hover:bg-navy-800">
                       <Mail size={14} aria-hidden="true" />
                       {t.form.offlineEmail}
+                    </a>
+                    <a
+                      href={whatsappHref()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-line-strong px-5 py-2.5 text-[13px] font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"
+                    >
+                      <MessageCircle size={14} aria-hidden="true" />
+                      WhatsApp
                     </a>
                     <button type="button" onClick={() => setStatus("idle")} className="inline-flex items-center px-2 py-2.5 text-[13px] font-medium text-navy-700 underline decoration-signal-600 decoration-2 underline-offset-4 transition-colors hover:text-navy-900">
                       {t.form.retry}

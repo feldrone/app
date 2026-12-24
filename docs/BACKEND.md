@@ -27,6 +27,9 @@ anything) is just a client of these two routes.
 ```
 visitor → POST /api/quote
             ├─ honeypot filled?      → 201 fake-success, nothing stored
+            ├─ no durable store in   → 503 before the rate-limit budget is
+            │  production? (B2)         spent; the form shows e-mail,
+            │                           WhatsApp and the phone line
             ├─ rate limited (3/min,  → 429 with a clear French message
             │  10/day per IP)
             ├─ server validation +    → 400 { fields: {…} }
@@ -62,6 +65,19 @@ Statuses for the future dashboard: `new → in_review → scheduled → done →
 | `UPSTASH_REDIS_REST_URL` + `TOKEN` | Upstash Redis (hash `feldrone:quotes`)    | Recommended free tier         |
 | —                                  | In-memory                                 | Dev only; resets on cold start |
 | `DEV_DATA_FILE` (dev runner sets it) | `.dev-data/quotes.ndjson` on disk        | Never committed (`git-ignored`) |
+| — **and** `VERCEL` or `NODE_ENV=production` | **Unavailable** — every method throws | **B2:** intake answers **503** and the admin surface answers 503 |
+
+**No silent memory fallback in production (B2).** In-memory storage is a
+development convenience; on a real deployment it is a lead loss — the record
+disappears at the next cold start while the visitor already holds a reference
+number and has been told the team has it. `createStore()` therefore returns an
+*unavailable* store when `VERCEL` or `NODE_ENV=production` is set and Upstash is
+not configured, and logs the misconfiguration once at startup. `intakeQuote()`
+checks for it **before** validation and **before** the rate limiter, so a
+misconfigured deployment neither accepts a request it cannot keep nor burns the
+visitor's budget. The form treats 503 exactly like a missing API (404/405) and
+shows the direct-contact fallback: prefilled e-mail, WhatsApp and the phone
+line.
 
 **No passwords, no IPs, no visitor analytics are stored.** Phone/email/name
 exist solely to answer the request. Redis values are JSON per request; the
@@ -78,8 +94,16 @@ being handed a reference number for a record that does not exist.
 Set `RESEND_API_KEY`, `EMAIL_FROM`, `NOTIFY_TO` and intake immediately also
 sends a plain-text notification (reference, contact, service, message) to
 the company address. Failures never break intake (best-effort, logged
-server-side). Without the vars, requests queue silently in the store — the
-documented behaviour of the current deployment.
+server-side).
+
+**Every request logs its notification outcome (B2)** — a lead stored but never
+announced is the same loss as a lead dropped, so it must be visible:
+
+| Log line | Meaning |
+| --- | --- |
+| `info: request <id> stored; company notified by e-mail` | stored **and** announced |
+| `warn: request <id> stored, but NO e-mail notification is configured …` | stored, nobody told — set the three Resend vars or read the register by hand |
+| `error: request <id> stored, but the e-mail notification FAILED (<reason>)` | stored, Resend refused or was unreachable; `<reason>` is `resend:<status>` or `notify-error:<name>: <message>` |
 
 ## Deploying on Vercel
 
@@ -121,8 +145,13 @@ npm run test:api     # end-to-end + security-regression suite (validation,
   IPv4/IPv6 check) is used, then the socket address, so forged values can
   neither pick arbitrary buckets nor inflate key space (R1).
 - **Rate limiting**: fixed windows per client IP, 3/min + 10/day defaults.
-  Upstash calls carry a 5 s timeout; on a Redis failure the limiter falls
-  back to a bounded per-instance window — it never fails open (R6).
+  The window is encoded in the Redis key (`feldrone:rl:{m,d}:<ip>:<bucket>`),
+  so a request can never extend its own window, and `INCR` + `EXPIRE` travel as
+  separate commands in one `/pipeline` round trip (B4 — they used to be sent as
+  a single malformed `INCR key EXPIRE 61` command, which Upstash rejected, so
+  every deployment silently degraded to the per-instance limiter). Upstash
+  calls carry a 5 s timeout; on a Redis failure the limiter falls back to a
+  bounded per-instance window — it never fails open (R6).
 - **Admin auth**: timing-safe Bearer comparison; missing/weak (<32 chars)
   or known-default `ADMIN_TOKEN` refuses service (surface closed, 401);
   no query-string tokens; bounded per-IP failure budget, 10/15 min → 429,

@@ -639,7 +639,7 @@ export const fr: Dictionary = {
       submit: "Envoyer ma demande",
       submitting: "Envoi en cours…",
       footnote:
-        "requis. Demande enregistrée dans le système FEL DRONE, transmise à l'équipe — utilisée uniquement pour vous répondre. Aucune allégation d'email envoyé sans confirmation serveur.",
+        "requis. Votre demande est enregistrée et sert uniquement à vous répondre.",
       options: [
         { value: "Topographie & photogrammétrie", label: "Topographie & photogrammétrie" },
         { value: "Suivi & inspection de chantier", label: "Suivi & inspection de chantier" },
@@ -701,7 +701,7 @@ export const fr: Dictionary = {
       success: {
         title: "Demande enregistrée",
         reference: "réf.",
-        body: "Votre demande est consignée et transmise à l'équipe. Aucun email n'est prétendu envoyé tant que la livraison n'est pas confirmée côté serveur. Besoin urgent ? Appelez le",
+        body: "Votre demande est enregistrée. Nous vous répondons par téléphone ou par e-mail. Besoin urgent ? Appelez le",
         again: "Envoyer une autre demande",
       },
       errorSend: "L'envoi a échoué — serveur non confirmé. Réessayez ou appelez",
@@ -876,7 +876,7 @@ export const fr: Dictionary = {
       asideBody:
         "Le téléphone reste le moyen le plus direct de cadrer une mission, surtout quand la zone ou l'échéance demandent une précision immédiate.",
       asideNote:
-        "Si la messagerie du site n'est pas disponible, l'écran de confirmation vous propose l'e-mail et le téléphone : la demande n'est jamais perdue de vue.",
+        "Si le formulaire n'est pas disponible, il l'affiche aussitôt et vous propose l'e-mail, WhatsApp et le téléphone : aucune demande n'est perdue.",
       backToServices: "Revoir les prestations",
     },
 

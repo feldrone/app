@@ -627,7 +627,7 @@ export const en: Dictionary = {
       submit: "Send my request",
       submitting: "Sending…",
       footnote:
-        "are required. The request is recorded in the FEL DRONE system and passed to the team — used only to answer you. No claim of a sent email without server confirmation.",
+        "are required. Your request is recorded and used only to answer you.",
       options: [
         { value: "Topographie & photogrammétrie", label: "Surveying & photogrammetry" },
         { value: "Suivi & inspection de chantier", label: "Site monitoring & inspection" },
@@ -688,7 +688,7 @@ export const en: Dictionary = {
       success: {
         title: "Request recorded",
         reference: "ref.",
-        body: "Your request is recorded and passed to the team. No email is claimed as sent until delivery is confirmed server-side. Urgent need? Call",
+        body: "Your request is recorded. We reply by phone or e-mail. Urgent need? Call",
         again: "Send another request",
       },
       errorSend: "Sending failed — server not confirmed. Try again or call",
@@ -862,7 +862,7 @@ export const en: Dictionary = {
       asideBody:
         "The phone is still the fastest way to scope a mission, especially when the area or the deadline needs an immediate answer.",
       asideNote:
-        "If the site's mail service is unavailable, the confirmation screen offers e-mail and phone instead — the request is never left hanging.",
+        "If the form is unavailable it says so at once and offers e-mail, WhatsApp and the phone instead — no request is left hanging.",
       backToServices: "Review the services",
     },
 

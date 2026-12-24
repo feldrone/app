@@ -24,7 +24,7 @@
  */
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { adminRequests, intakeQuote, readJsonBody, validateQuote } from "../lib/quote-core.mjs";
+import { adminRequests, createStore, intakeQuote, readJsonBody, validateQuote } from "../lib/quote-core.mjs";
 
 const PORT = 8791;
 const PORT_MOCK = 8792; // mock Upstash (always 500)
@@ -34,11 +34,30 @@ const PORT_REDIS = 8795; // mock Upstash that enforces single-command semantics
 const PORT_REDIS_API = 8796; // API instance pointed at that mock
 const PORT_POISON = 8797; // mock Upstash whose day counter is already exhausted
 const PORT_POISON_API = 8798; // API instance pointed at the poisoned mock
+const PORT_PROD_API = 8799; // production instance with no store configured (B2)
 const BASE = `http://127.0.0.1:${PORT}`;
 const BASE3 = `http://127.0.0.1:${PORT3}`;
 const BASE_FAIL = `http://127.0.0.1:${PORT_FAIL}`;
 const BASE_REDIS_API = `http://127.0.0.1:${PORT_REDIS_API}`;
 const BASE_POISON_API = `http://127.0.0.1:${PORT_POISON_API}`;
+const BASE_PROD_API = `http://127.0.0.1:${PORT_PROD_API}`;
+
+/**
+ * Run `fn` with console.info/warn/error captured, so the B-series logging can
+ * be asserted instead of merely printed, and the suite output stays readable.
+ */
+async function captureLogs(fn) {
+  const lines = [];
+  const real = { info: console.info, warn: console.warn, error: console.error };
+  console.info = (...a) => lines.push(`info: ${a.join(" ")}`);
+  console.warn = (...a) => lines.push(`warn: ${a.join(" ")}`);
+  console.error = (...a) => lines.push(`error: ${a.join(" ")}`);
+  try {
+    return { result: await fn(), lines };
+  } finally {
+    Object.assign(console, real);
+  }
+}
 
 /**
  * B4: a mock of the Upstash REST proxy that behaves like the real one where it
@@ -149,7 +168,7 @@ const server = spawn("node", ["scripts/dev-api.mjs"], { env, stdio: ["ignore", "
 const server3 = spawn("node", ["scripts/dev-api.mjs"], { env: env3, stdio: ["ignore", "pipe", "pipe"] });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
-let redisMock, poisonMock, redisApi, poisonApi, failingServer, mock;
+let redisMock, poisonMock, redisApi, poisonApi, prodApi, failingServer, mock;
 const check = (name, cond, extra = "") => {
   console.log(`${cond ? "✓" : "✗"} ${name}${cond ? "" : " — " + extra}`);
   if (!cond) failed++;
@@ -385,18 +404,110 @@ try {
     async setStatus() { return null; },
   };
   const openLimiter = { async check() { return true; } };
-  const unitIntake = (payload, envVars = {}, store = fakeStore) =>
-    intakeQuote(
-      { headers: { "content-type": "application/json" }, body: payload, socket: { remoteAddress: "10.77.77.77" } },
-      envVars,
-      { store, limiter: openLimiter },
+  const unitIntake = async (payload, envVars = {}, store = fakeStore) => {
+    const { result, lines } = await captureLogs(() =>
+      intakeQuote(
+        { headers: { "content-type": "application/json" }, body: payload, socket: { remoteAddress: "10.77.77.77" } },
+        envVars,
+        { store, limiter: openLimiter },
+      ),
     );
+    return { ...result, logs: lines };
+  };
 
   const b1 = await unitIntake({ ...VALID, email: "sofiane@gmail.com" });
   check("B1: end-to-end intake accepts sofiane@gmail.com (201 + id)", b1.status === 201 && Boolean(b1.body?.id), `got ${b1.status} ${JSON.stringify(b1.body)}`);
   check("B1: the address is stored unmodified", fakeStore.saved.some((r) => r.email === "sofiane@gmail.com"), JSON.stringify(fakeStore.saved.map((r) => r.email)));
   const b1bad = await unitIntake({ ...VALID, email: "sofiane@" });
   check("B1: a truncated address is still refused with a field error (400)", b1bad.status === 400 && Boolean(b1bad.body?.fields?.email), JSON.stringify(b1bad.body));
+
+  // B2: a production deployment with no durable store must refuse the request
+  // instead of accepting it into memory, where it dies at the next cold start
+  // while the visitor holds a reference number.
+  const { result: prodStore, lines: prodStoreLogs } = await captureLogs(() =>
+    Promise.resolve(createStore({ NODE_ENV: "production" })),
+  );
+  check("B2: dev with nothing configured still uses memory", createStore({}).kind === "memory", createStore({}).kind);
+  check("B2: dev with DEV_DATA_FILE still uses the file store", createStore({ DEV_DATA_FILE: ".dev-data/x.ndjson" }).kind === "file");
+  check("B2: NODE_ENV=production with no Upstash → unavailable, not memory", prodStore.kind === "unavailable", prodStore.kind);
+  check("B2: VERCEL=1 with no Upstash → unavailable, not memory", createStore({ VERCEL: "1" }).kind === "unavailable");
+  check(
+    "B2: production WITH Upstash still uses Redis",
+    createStore({ VERCEL: "1", UPSTASH_REDIS_REST_URL: "http://127.0.0.1:1", UPSTASH_REDIS_REST_TOKEN: "t" }).kind === "redis",
+  );
+  check(
+    "B2: the misconfiguration is logged clearly at store creation",
+    prodStoreLogs.some((l) => /no durable store/i.test(l)),
+    prodStoreLogs.join(" | "),
+  );
+
+  const deadStore = {
+    kind: "unavailable",
+    save() { throw new Error("store-unavailable"); },
+    list() { throw new Error("store-unavailable"); },
+    setStatus() { throw new Error("store-unavailable"); },
+  };
+  let limiterCalls = 0;
+  const countingLimiter = { async check() { limiterCalls++; return true; } };
+  const { result: refused, lines: refusedLogs } = await captureLogs(() =>
+    intakeQuote(
+      { headers: { "content-type": "application/json" }, body: { ...VALID, email: "sofiane@gmail.com" }, socket: { remoteAddress: "10.77.77.78" } },
+      { NODE_ENV: "production" },
+      { store: deadStore, limiter: countingLimiter },
+    ),
+  );
+  check("B2: intake against an unavailable store → 503, never a false 201", refused.status === 503 && refused.body?.ok === false, `got ${refused.status}`);
+  check("B2: the refusal happens before the rate-limit budget is spent", limiterCalls === 0, `limiter called ${limiterCalls}×`);
+  check("B2: the refusal is logged", refusedLogs.some((l) => /intake refused \(503\)/.test(l)), refusedLogs.join(" | "));
+
+  const stored200 = await unitIntake({ ...VALID, email: "sofiane@gmail.com" }, { NODE_ENV: "production", VERCEL: "1" }, fakeStore);
+  check("B2: production WITH a durable store still accepts (201)", stored200.status === 201, `got ${stored200.status}`);
+
+  // B2: the notification outcome must be logged — a lead nobody is told about
+  // is the same loss as a lead dropped.
+  // unitIntake captures its own logs, so assert on what it returns.
+  const notifyMissing = await unitIntake({ ...VALID, email: "sofiane@gmail.com" }, {}, fakeStore);
+  check(
+    "B2: a stored request with no e-mail notification configured logs a clear warning",
+    notifyMissing.logs.some((l) => l.startsWith("warn:") && /NO e-mail notification is configured/.test(l)),
+    notifyMissing.logs.join(" | "),
+  );
+  // Configured but unreachable: the failure branch must be logged too, with
+  // the reason, so a lead that is stored but never announced is visible.
+  const notifyFailed = await unitIntake(
+    { ...VALID, email: "sofiane@gmail.com" },
+    { RESEND_API_KEY: "re_test_unreachable", EMAIL_FROM: "FEL DRONE <notifier@feldrone.dz>", NOTIFY_TO: "contact.feldrone@gmail.com" },
+    fakeStore,
+  );
+  check(
+    "B2: a failed e-mail notification is logged as an error with its reason",
+    notifyFailed.status === 201 &&
+      notifyFailed.logs.some((l) => l.startsWith("error:") && /e-mail notification FAILED \(notify-error/.test(l)),
+    `${notifyFailed.status} · ${notifyFailed.logs.join(" | ")}`,
+  );
+
+  // B2 end to end: a real server process, NODE_ENV=production, no Upstash, no
+  // dev file — exactly the misconfigured Vercel deployment being repaired.
+  prodApi = spawn("node", ["scripts/dev-api.mjs"], {
+    env: {
+      ...baseEnv,
+      PORT: String(PORT_PROD_API),
+      NODE_ENV: "production",
+      DEV_DATA_FILE: "",
+      UPSTASH_REDIS_REST_URL: "",
+      UPSTASH_REDIS_REST_TOKEN: "",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  await wait(700);
+  const prodIntake = await fetch(BASE_PROD_API + "/api/quote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...VALID, email: "sofiane@gmail.com" }),
+  });
+  check("B2: end to end — a production instance with no store answers 503", prodIntake.status === 503, "got " + prodIntake.status);
+  const prodAdmin = await fetch(BASE_PROD_API + "/api/quote-requests", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
+  check("B2: its admin surface answers 503 too, never an empty 200", prodAdmin.status === 503, "got " + prodAdmin.status);
 
   // B4: rate limiting must really reach Redis. A mock Upstash enforces
   // single-command semantics, and an API instance is pointed at it.
@@ -496,6 +607,7 @@ try {
   failingServer?.kill("SIGTERM");
   redisApi?.kill("SIGTERM");
   poisonApi?.kill("SIGTERM");
+  prodApi?.kill("SIGTERM");
   redisMock?.server.close();
   poisonMock?.server.close();
   mock?.close();
