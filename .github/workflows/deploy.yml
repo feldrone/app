@@ -35,7 +35,10 @@ jobs:
       - name: Security gate (R1–R10)
         run: |
           test -f public/.well-known/security.txt
-          grep -q '^Contact: mail:' public/.well-known/security.txt
+          # A1: the gate greps what the file must actually contain. `mail:` is not a
+          # URI scheme, so the file said `Contact: mail:` and this gate enforced the
+          # mistake — both move to `mailto:` together, or the deploy on main fails.
+          grep -q '^Contact: mailto:' public/.well-known/security.txt
           node -e "
             const fs = require('node:fs');
             const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
