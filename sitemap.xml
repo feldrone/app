@@ -22,55 +22,55 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.feldrone.dz/</loc>
+    <loc>https://feldrone.vercel.app/</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services</loc>
+    <loc>https://feldrone.vercel.app/services</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/topographie</loc>
+    <loc>https://feldrone.vercel.app/services/topographie</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/inspection</loc>
+    <loc>https://feldrone.vercel.app/services/inspection</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/maintenance</loc>
+    <loc>https://feldrone.vercel.app/services/maintenance</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/vente-location</loc>
+    <loc>https://feldrone.vercel.app/services/vente-location</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/devis</loc>
+    <loc>https://feldrone.vercel.app/devis</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/contact</loc>
+    <loc>https://feldrone.vercel.app/contact</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/a-propos</loc>
+    <loc>https://feldrone.vercel.app/a-propos</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

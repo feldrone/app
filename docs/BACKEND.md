@@ -112,7 +112,7 @@ announced is the same loss as a lead dropped, so it must be visible:
    - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (Upstash → Redis → REST proxy)
    - `RESEND_API_KEY`, `EMAIL_FROM`, `NOTIFY_TO=contact.feldrone@gmail.com`
    - `ADMIN_TOKEN` (generate: `openssl rand -hex 24`)
-   - `SITE_ORIGIN=https://www.feldrone.dz,https://feldrone.github.io` (comma list, CORS allow-list — same-origin calls need no entry)
+   - `SITE_ORIGIN=https://feldrone.vercel.app,https://feldrone.github.io` (comma list, CORS allow-list — same-origin calls need no entry)
 3. Optional `RATE_LIMIT_PER_MINUTE` / `RATE_LIMIT_PER_DAY` overrides.
 4. Redeploy. No secret is committed; `.env*` is git-ignored (`.env.example` documents the contract).
 
