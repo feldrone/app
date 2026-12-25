@@ -7,12 +7,17 @@ import { IllustrationTag } from "./IllustrationTag";
 /**
  * Operational standards — the single intentional dark band on the page, used
  * as a register change, not as an aesthetic. Claims stay strictly at the level
- * the company's own positioning supports: certified remote pilots,
- * plan-before-fly, structured supervision. Imagery is UAV ground operations.
+ * the owner's inputs verify: plan-before-fly and structured supervision. The
+ * certified-pilot row is gone (A2 — `PILOT_CERTIFICATE` is empty) and comes back
+ * only with the certificate's exact reference; `scripts/check-i18n.mjs` now fails
+ * on any claim of a certified or licensed pilot in the three dictionaries, so
+ * this comment cannot drift back into describing one.
+ * Imagery is UAV ground operations.
  *
- * V14 art direction (docs/upgrade/DESIGN.md §2). The `S.1 / S.2 / S.3`
- * references stay: in a safety document those are clause designations that can
- * be pointed at, not an invented order. What goes is the gradient wash over the
+ * V14 art direction (docs/upgrade/DESIGN.md §2). The `S.1 / S.2` references
+ * stay: in a safety document those are clause designations that can be pointed
+ * at, not an invented order — and they were renumbered when the third row left,
+ * so the band reads S.1 then S.2 with no gap. What goes is the gradient wash over the
  * photograph — the caption now sits under the frame instead of on top of it, so
  * the image needs no scrim to stay legible — and the frame itself becomes the
  * survey plate in its dark variant, which keeps the device a system. The three

@@ -210,6 +210,12 @@ const shape = (loc) => {
     apiValues: d.services.list.map((s) => s.apiValue).join("|"),
     slugs: d.services.list.map((s) => s.slug).join("|"),
     steps: d.method.steps.length,
+    /* A2 — `PILOT_CERTIFICATE` is empty, so the band carries two standards and
+       their clause numbers are part of the contract: `Safety.tsx` renders `n`
+       verbatim, so a removal applied to the rows but not to the numbering shows
+       up here as a gap (S.2, S.3) instead of in a diff review. */
+    safetyStandards: d.safety.standards.length,
+    safetyNs: d.safety.standards.map((s) => s.n).join("|"),
     faq: d.faq.items.length,
     options: d.contact.form.options.length,
     optionValues: d.contact.form.options.map((o) => o.value).join("|"),
@@ -239,6 +245,13 @@ const base2 = {
 if (base.nav !== 9) fail(`nav links: ${base.nav} (expected 9)`);
 if (base.services !== 7 || base.primary !== 3) fail(`services: ${base.services} with ${base.primary} primary (expected 7 / 3)`);
 if (base.steps !== 8) fail(`method steps: ${base.steps} (expected 8)`);
+/* A2 — the certified-pilot row stays out until the owner supplies the
+   certificate, and the two standards that remain keep the numbering they were
+   given when it left. Three standards, or a numbering that starts at S.2, means
+   the claim came back without the reference that justifies it. */
+if (base.safetyStandards !== 2)
+  fail(`safety standards: ${base.safetyStandards} (expected 2 — PILOT_CERTIFICATE is empty)`);
+if (base.safetyNs !== "S.1|S.2") fail(`safety clause numbers: ${base.safetyNs} (expected S.1|S.2)`);
 if (base.faq !== 10) fail(`faq items: ${base.faq} (expected 10)`);
 if (base.options !== 8) fail(`quote form options: ${base.options} (expected 8)`);
 /* C6 — sectors 4→3 and equipment rows 9→7 are the two sensor services being
@@ -300,7 +313,8 @@ for (const [loc, d] of Object.entries(dicts)) {
 for (const loc of ["en", "ar"]) {
   const s = shape(loc);
   for (const key of [
-    "nav", "services", "primary", "steps", "faq", "options", "sectors", "demo",
+    "nav", "services", "primary", "steps", "safetyStandards", "safetyNs",
+    "faq", "options", "sectors", "demo",
     "equipmentGroups", "team", "alts",
     "credPublish", "credRefuse", "credAfter", "finderNeeds", "finderContexts",
     "finderNotes", "wilayaSuggestions",
@@ -331,6 +345,36 @@ for (const [loc, d] of Object.entries(dicts)) {
 }
 notes.push(`structure: ${base.nav} nav · ${base.services} services (${base.primary} primary) · ${base.steps} steps · ${base.faq} FAQ · ${base.options} form options`);
 notes.push(`V13: ${base.credPublish}/${base.credRefuse}/${base.credAfter} transparency rows · ${base.finderNeeds} finder needs · ${base.finderContexts} contexts · ${base.wilayaSuggestions} wilaya suggestions`);
+
+/* A2 — no claim of a certified or licensed pilot, in any of the three languages.
+   This is the permanent form of the C6 decision: the row was removed rather than
+   reworded, because a substitute claim is exactly what C2 forbids. The patterns
+   name the claim, not the word "certificate" — the transparency band publishes
+   "Certifications or approvals that have not been issued to the company" and the
+   Arabic projects note disclaims "no certificate … without a verifiable basis",
+   and both must survive. When `PILOT_CERTIFICATE` arrives, the row comes back
+   with its exact reference and this list is narrowed deliberately, in the open. */
+const PILOT_CLAIMS = [
+  /t[ée]l[ée]pilote[s]?\s+(certifi|dipl[oô]m|brevet|licenci)/i,
+  /pilote[s]?\s+(certifi|dipl[oô]m|brevet|licenci)/i,
+  /comp[ée]tence\s+certifi[ée]e/i,
+  /certificat\s+(professionnel|d['’]aptitude)/i,
+  /titulaire\s+d['’]un\s+certificat/i,
+  /certified\s+(remote\s+)?pilots?/i,
+  /licensed\s+pilots?/i,
+  /certified\s+competence/i,
+  /professional\s+certification/i,
+  /طيار[^.]{0,24}معتمد/,
+  /كفاءة\s+معتمدة/,
+  /رخصة\s+(طيران|طيار)/,
+  /مسيّرة?[^.]{0,20}مرخّص/,
+];
+for (const [loc, d] of Object.entries(dicts)) {
+  walk(d, "", loc, (value, p) => {
+    for (const re of PILOT_CLAIMS)
+      if (re.test(value)) fail(`${loc}: certified-pilot claim at ${p} — "${value.slice(0, 70)}"`);
+  });
+}
 
 /* 7 — no hard-coded French in components */
 const componentFiles = fs.readdirSync(path.join(root, "src/components")).filter((f) => f.endsWith(".tsx"));
