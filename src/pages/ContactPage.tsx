@@ -1,12 +1,14 @@
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import QuoteForm from "../components/QuoteForm";
+import Faq from "../components/Faq";
 import Reveal from "../components/Reveal";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
+import { breadcrumbNode, faqPageNode } from "../router/jsonld";
 
 /**
  * `/contact` — the contact route.
@@ -19,19 +21,50 @@ import { usePageMeta } from "../router/seo";
  *
  * The quote form is the same component as `/devis`: one implementation, one
  * API contract.
+ *
+ * C4 — the FAQ accordion moved here from the landing page (owner's choice of
+ * 2026-09-17): this route already answers those questions with a form, a phone
+ * number, an e-mail and a map, so the ten questions belong beside them rather
+ * than above the fold on `/`. `#faq` moved with the content and FAQPage moved
+ * with it.
  */
 export default function ContactPage() {
   const dict = useDict();
   const t = dict.routes.contact;
   const c = dict.routes.common;
   const ct = dict.contact;
-  usePageMeta({ title: t.meta.title, description: t.meta.description, path: PATHS.contact });
+  usePageMeta({
+    title: t.meta.title,
+    description: t.meta.description,
+    path: PATHS.contact,
+    // V13 — the route states its own position in the site: the same
+    // trail PageHeader prints below (Home › this page).
+    jsonLd: [
+      breadcrumbNode([
+        { name: dict.routes.common.home, path: "/" },
+        { name: t.title },
+      ]),
+      /* C4 — FAQPage follows the accordion: the node is emitted by the route
+         that renders the ten questions, never by one that does not. */
+      faqPageNode(dict.faq.items),
+    ],
+  });
 
   const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
     ct.whatsappMessage("", ""),
   )}`;
 
-  const channels = [
+  /* C2 — `note` is optional: a channel carries a second line only when there is
+     something verified to put in it. The phone row's second line was a pending
+     marker, so the row now shows the number and nothing else. */
+  const channels: {
+    icon: typeof Phone;
+    label: string;
+    note?: string;
+    href?: string;
+    dir?: "ltr";
+    external?: boolean;
+  }[] = [
     {
       icon: MapPin,
       label: dict.place.seatLine,
@@ -42,7 +75,6 @@ export default function ContactPage() {
     {
       icon: Phone,
       label: company.phone,
-      note: ct.phoneNote,
       href: `tel:${company.phoneHref}`,
       dir: "ltr" as const,
     },
@@ -76,10 +108,9 @@ export default function ContactPage() {
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <Link
             to={PATHS.devis}
-            className="group inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white shadow-[0_16px_32px_-18px_rgba(14,31,48,0.65)] transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
+            className="inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
           >
             {c.quoteCta}
-            <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
           </Link>
           <a
             href={`tel:${company.phoneHref}`}
@@ -108,11 +139,13 @@ export default function ContactPage() {
                           {channel.label}
                         </span>
                       </span>
-                      <span className="mt-1 block text-[12.5px] text-mute">{channel.note}</span>
+                      {channel.note ? (
+                        <span className="mt-1 block text-[12.5px] text-mute">{channel.note}</span>
+                      ) : null}
                     </>
                   );
                   return (
-                    <li key={channel.note} className="border-b border-line">
+                    <li key={channel.href ?? channel.label} className="border-b border-line">
                       <div className="flex items-start gap-4 py-6">
                         <Icon size={18} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
                         {channel.href ? (
@@ -133,7 +166,7 @@ export default function ContactPage() {
                 })}
               </ul>
 
-              <Reveal delay={80}>
+              <Reveal>
                 <div className="no-print mt-10 aspect-[4/3] w-full overflow-hidden border border-line grayscale transition-[filter] duration-500 hover:grayscale-0">
                   <iframe
                     title={ct.mapTitle}
@@ -158,6 +191,11 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* C4 — the FAQ closed the landing page; it closes this one, after the
+          channels and the form, so a visitor who still has a question finds it
+          here. `#faq` moved with the content (nav: `/contact#faq`). */}
+      <Faq />
     </>
   );
 }

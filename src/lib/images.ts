@@ -68,22 +68,28 @@ function photo({ id, alt, ratio, sizes }: PhotoConfig): Img {
 /* ------------------------------------------------------------------ */
 
 export const heroImage: Img = photo({
-  id: 28467369,
-  alt: "Télépilote en tenue opérationnelle contrôlant un drone professionnel face à un parc éolien",
+  /* C6 — was 28467369, "a drone operator in camouflage standing in a wind
+     farm". Camouflage is precisely the military read this file's policy exists
+     to prevent, and the owner chose to replace the frame rather than keep it
+     (2026-09-17). 33751637 is a civilian field technician preparing an aircraft
+     for launch beside a utility truck, verified on its Pexels page, and it is
+     natively 4:5 — this slot's ratio — so the pinned crop loses nothing. */
+  id: 33751637,
+  alt: "Technicien préparant un drone pour le décollage à côté d'un camion utilitaire, en extérieur",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 100vw, 44vw",
 });
 
 export const controlImage: Img = photo({
   id: 8981852,
-  alt: "Mains d'un télépilote tenant la radiocommande d'un drone professionnel, smartphone de retour vidéo fixé sur le support",
+  alt: "Gros plan de mains tenant la radiocommande d'un drone, avec un smartphone fixé dessus, en extérieur",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 92vw, 38vw",
 });
 
 export const safetyImage: Img = photo({
   id: 34585109,
-  alt: "Drone professionnel et radiocommande posés au sol, préparés et contrôlés avant le décollage",
+  alt: "Vue de dessus d'un drone et de sa radiocommande posés sur une table en extérieur, prêts pour le vol",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 92vw, 32vw",
 });
@@ -91,60 +97,67 @@ export const safetyImage: Img = photo({
 /* ------------------------------------------------------------------ */
 /* Service cards — consistent framing: hands-on, documentary, warm    */
 /* natural light, no renders. Each subject verified on its Pexels     */
-/* page as real UAV / drone-operations photography.                   */
+/* page as real UAV / drone-operations photography (re-verified for   */
+/* C7 on 2026-09-17: every `alt` below describes what the photograph  */
+/* actually shows — never an output, a sensor or a deliverable the    */
+/* frame does not contain — and every one of them is captionned       */
+/* "illustration" on the page by <IllustrationTag />).                */
 /* ------------------------------------------------------------------ */
 
 export const serviceImages: Record<string, Img> = {
   topographie: photo({
     id: 1087180,
-    alt: "Vue aérienne topographique — relevé photogrammétrique, exemple de démonstration",
+    alt: "Gros plan d'un drone en vol en extérieur",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   inspection: photo({
     id: 6165166,
-    alt: "Drone professionnel en vol à proximité d'un chantier urbain, structures et engins dans le cadre",
+    alt: "Drone en vol à proximité d'un chantier en zone urbaine",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   maintenance: photo({
     id: 32208773,
-    alt: "Technicien réparant un drone à l'établi, outils de précision en atelier",
+    alt: "Homme réparant un drone à l'établi avec une pince, dans un atelier",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   thermographie: photo({
-    id: 442150,
-    alt: "Inspection thermographique par drone — exemple de démonstration",
+    /* C7 — was 442150, which is an IT technician cabling a server rack: not a
+       drone photograph, and a false description of a thermal service. 3823555 is
+       a quadcopter carrying an infrared camera, verified on its Pexels page. */
+    id: 3823555,
+    alt: "Drone équipé d'une caméra infrarouge en vol au-dessus d'une zone arborée",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   agriculture: photo({
     id: 34182367,
-    alt: "Drone agricole en vol au-dessus d'une parcelle — imagerie NDVI, exemple de démonstration",
+    alt: "Drone de traitement en vol au-dessus d'une parcelle, montagnes en arrière-plan",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   vente: photo({
     id: 9182739,
-    alt: "Drone professionnel et sa radiocommande présentés en lumière rasante, matériel prêt à la livraison",
+    alt: "Gros plan d'un drone et de sa radiocommande posés sur une surface texturée, au coucher du soleil",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   location: photo({
     id: 37288723,
-    alt: "Drone professionnel en configuration de décollage dans un champ au lever du soleil, prêt pour une mission",
+    alt: "Drone prêt au décollage dans un champ au lever du soleil",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   // Legacy keys for V8 compatibility (kept, not used in V10 primary)
   prestations: photo({
     id: 34182367,
-    alt: "Drone agricole de traitement en vol au-dessus d'une parcelle cultivée, reliefs en arrière-plan",
+    alt: "Drone de traitement en vol au-dessus d'une parcelle cultivée",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
 };
 
-/** 1200×630 crop for social preview cards. */
-export const ogImageUrl = pexels(28467369, 1200, 630);
+/** 1200×630 crop for social preview cards — the hero frame (C6: 33751637). */
+export const ogImageUrl = pexels(33751637, 1200, 630);

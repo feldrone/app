@@ -82,6 +82,31 @@ Factual rules for this site:
   UAVs, operators or workshops — never manned aircraft, cockpits, airports
   or military hardware (see `docs/IMAGES.md`).
 
+## Launch blockers — owner inputs
+
+Phase 2 of the upgrade (C6) is driven by six owner inputs. **Two were answered on
+2026-09-17 and four are still empty.** The rule in this repository is that an
+empty input is never filled in by guesswork — an answer is applied, an absence is
+not. Each row says what the site does today and what changes the moment a value
+arrives.
+
+| Input | Status | What the site does now | What supplying it changes |
+| --- | --- | --- | --- |
+| `AGREMENT_CNSAPB` | **empty — launch blocker** | No accreditation claim anywhere. The transparency band states that certifications and approvals *not issued* to the company are not published. | The accreditation appears in the hero and in “Mentions légales”, worded exactly as granted. |
+| `PILOT_CERTIFICATE` | **empty — launch blocker** | The certified-pilot claim is removed: `safety.standards` carries two standards (systematic flight plan, aeronautical supervision) instead of three. | The row returns with the certificate’s exact reference and the band renumbers to three. |
+| `THERMAL_SENSOR` | **answered “no” on 2026-09-17 — applied** | Thermography is withdrawn the way the table said it would be: no card on the landing page, no tile in the catalogue, no question in the assistant, no option in the quote form, no sitemap entry and no structured data. `/services/thermographie` answers with the catalogue and replaces the address, so an older link resolves instead of failing. The service’s copy stays in all three dictionaries behind the gate. | Flip `thermal` to `true` in `OWNER_SENSOR_INPUTS` (`src/data/sections.ts`) — the one place the answer lives. The service, its route, its card, its assistant question and its quote option all return together, with no dictionary or component edit. |
+| `MULTISPECTRAL_SENSOR` | **answered “no” on 2026-09-17 — applied** | Agriculture is withdrawn the same way, and the NDVI wording went with it: the hero’s sector row (“NDVI & suivi de parcelles”), the catalogue lede, the meta and Open Graph descriptions. The two sensor rows of the withheld equipment band were deleted rather than left null — they can never be filled now, so keeping them would imply a payload the company does not fly. | Flip `multispectral` to `true` in the same object. The deleted rows are the one part that needs copy: they are in the git history at `bcc7eac`. |
+| `DOMAIN_EMAIL` | empty | The published address stays `contact.feldrone@gmail.com`. | The dictionaries, the mailto links and the API’s `NOTIFY_TO` move to the domain address. |
+| `TECH_LEAD_BIO` | empty | The technical lead’s existing note is kept exactly as written. | The supplied biography replaces it in all three languages. |
+
+Four of these rows are still values only the company can supply; two are answers
+that have been applied. Until the rest arrive the site says less, never more — and
+the equipment and demonstration bands stay withheld for the same reason
+(`docs/MEDIA-SLOTS.md`). The quote API keeps accepting `Thermographie` and
+`Agriculture` as service values (`lib/quote-core.mjs`): the backend whitelist is a
+vocabulary, and rejecting a request that arrives by e-mail would lose a lead. The
+site simply no longer offers them.
+
 ## Notes
 
 - Photography is hotlinked from the Pexels CDN with server-side crops

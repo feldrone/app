@@ -3,60 +3,75 @@
   Route list — kept in sync by hand with `allPaths()` in src/router/routes.ts
   (V12 introduced the service, quote, contact and about routes). Only real,
   public pages belong here: the 404 view is noindex and is not listed.
+
+  C6 (2026-09-17): `/services/thermographie` and `/services/agriculture` are NOT
+  listed and must not be re-added by hand. The owner answered "no" to
+  `THERMAL_SENSOR` and `MULTISPECTRAL_SENSOR`, so both services are withdrawn:
+  `allPaths()` filters them out, and an older URL answers with the catalogue and
+  replaces the address (see `matchRoute` in src/router/routes.ts). Listing them
+  here would ask a crawler to index a page that no longer exists. They return to
+  this file by flipping one boolean in `OWNER_SENSOR_INPUTS`
+  (src/data/sections.ts) and re-running the build — nine URLs, not eleven.
+
+  `lastmod` (V13) is the date the rendered output of the route last changed, not
+  a rolling "today": every URL below changed together in the competitive upgrade
+  (transparency band, assisted selection, service sheet, quote-form quick-fill
+  and per-route structured data). Update it per URL on the next content change —
+  a lastmod that always reads "today" is worse than none, because crawlers stop
+  trusting it.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.feldrone.dz/</loc>
+    <loc>https://feldrone.vercel.app/</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services</loc>
+    <loc>https://feldrone.vercel.app/services</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/topographie</loc>
+    <loc>https://feldrone.vercel.app/services/topographie</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/inspection</loc>
+    <loc>https://feldrone.vercel.app/services/inspection</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/maintenance</loc>
+    <loc>https://feldrone.vercel.app/services/maintenance</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/thermographie</loc>
+    <loc>https://feldrone.vercel.app/services/vente-location</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/agriculture</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.feldrone.dz/services/vente-location</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.feldrone.dz/devis</loc>
+    <loc>https://feldrone.vercel.app/devis</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/contact</loc>
+    <loc>https://feldrone.vercel.app/contact</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/a-propos</loc>
+    <loc>https://feldrone.vercel.app/a-propos</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

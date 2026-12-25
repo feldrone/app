@@ -1,11 +1,14 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
 import { Link, useRouter } from "../router";
-import { PATHS, SERVICE_PAGES, type ServicePageSlug } from "../router/routes";
+import { PATHS, publishedServicePages, SERVICE_PAGES, type ServicePageSlug } from "../router/routes";
+import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
+import { breadcrumbNode, serviceNode } from "../router/jsonld";
 import { requestQuoteRoute } from "../utils/quote";
+import { IllustrationTag } from "../components/IllustrationTag";
 
 /**
  * One route, six service pages: `/services/:slug`.
@@ -27,8 +30,6 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
     .map((s) => dict.services.list.find((item) => item.slug === s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  usePageMeta({ title: copy.meta.title, description: copy.meta.description, path: `/services/${slug}` });
-
   if (sources.length === 0) {
     // Defensive only: the route table and the dictionaries are checked for
     // parity, so this cannot happen with a valid build.
@@ -36,10 +37,50 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
   }
 
   const primary = sources.find((s) => s.priority === "primary") ?? sources[0];
-  const image = sources.find((s) => s.image)?.image ?? sources[0].image;
+  const imageSource = sources.find((s) => s.image) ?? sources[0];
+  const image = imageSource.image;
+  /** Alt text is localised in the dictionary; `image.alt` is the French
+   *  canonical kept as a fallback (C7). */
+  const imageAlt = dict.media.services[imageSource.slug] ?? image.alt;
   const points = sources.flatMap((s) => s.points);
   const steps = sources.flatMap((s) => s.steps);
-  const related = SERVICE_PAGES.filter((p) => p.slug !== slug).slice(0, 3);
+  /* C6 — related links are drawn from the published pages only, so a withdrawn
+     service can never be offered from a page that is still live. */
+  const related = publishedServicePages().filter((p) => p.slug !== slug).slice(0, 3);
+
+  // V13 — this route now describes itself: a `Service` node that references the
+  // single Organization entity declared in template.html (no duplicate, no
+  // offer, no price, no rating, no areaServed), plus the breadcrumb trail that
+  // mirrors the visible one printed by PageHeader.
+  usePageMeta({
+    title: copy.meta.title,
+    description: copy.meta.description,
+    path: `/services/${slug}`,
+    jsonLd: [
+      serviceNode({
+        name: copy.label,
+        description: copy.meta.description,
+        path: `/services/${slug}`,
+        serviceType: primary.tag,
+      }),
+      breadcrumbNode([
+        { name: c.home, path: "/" },
+        { name: c.services, path: PATHS.services },
+        { name: copy.label },
+      ]),
+    ],
+  });
+
+  /** V13 — at-a-glance sheet: counts and labels recomposed from content that is
+   *  already validated on this page (tag, priority badge, coverage points,
+   *  mission steps). Nothing new is claimed, so no new copy is needed beyond the
+   *  five labels added to `routes.common`. */
+  const sheet: { term: string; value: string }[] = [
+    { term: c.sheetPole, value: primary.tag },
+    { term: c.sheetCoverage, value: String(points.length) },
+    { term: c.sheetSteps, value: String(steps.length) },
+  ];
+  if (primary.priority === "primary") sheet.splice(1, 0, { term: c.sheetPriority, value: dict.services.priorityBadge });
 
   return (
     <>
@@ -59,12 +100,25 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
             <div className="lg:col-span-7">
               <p className="text-[16px] leading-relaxed text-ink">{primary.intro}</p>
 
+              <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-5" role="list">
+                {sheet.map((cell) => (
+                  <li key={cell.term}>
+                    <span className="block text-[12px] font-medium text-mute">
+                      {cell.term}
+                    </span>
+                    <span className="mt-1 block text-[14px] font-semibold tracking-tight text-navy-900 tabular-nums">
+                      {cell.value}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
               <div className="mt-12 border-t border-line pt-10">
                 <h3 className="font-display text-[1.15rem] font-medium tracking-tight text-navy-900">{c.coverageTitle}</h3>
                 <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                   {points.map((point) => (
                     <li key={point} className="flex items-start gap-3 text-[14px] leading-snug text-ink">
-                      <Check size={15} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
+                      <span className="datum mt-[8px]" aria-hidden="true" />
                       {point}
                     </li>
                   ))}
@@ -76,7 +130,7 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
                 <ol className="mt-6 space-y-5" role="list">
                   {steps.map((step, i) => (
                     <li key={step} className="flex gap-5">
-                      <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-600 tabular-nums">
+                      <span className="w-6 shrink-0 font-display text-[12px] font-semibold text-signal-700 tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="text-[14.5px] leading-relaxed text-ink-soft">{step}</span>
@@ -88,7 +142,10 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
 
             <div className="lg:col-span-5">
               <Reveal>
-                <figure className="border border-line bg-white">
+                {/* V14 — the service photograph sits in the same survey plate as
+                    the hero: one frame language for every real image on the site,
+                    with the seat line as its datum strip. */}
+                <figure className="survey-plate">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <img
                       src={image.src}
@@ -96,37 +153,54 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
                       sizes={image.sizes}
                       width={image.width}
                       height={image.height}
-                      alt={image.alt}
+                      alt={imageAlt}
                       className="h-full w-full object-cover"
                       loading="lazy"
                       decoding="async"
                     />
+                    <IllustrationTag label={dict.media.caption} />
                   </div>
-                  <figcaption className="border-t border-line px-6 py-4 text-[12px] leading-snug text-mute">
+                  <figcaption className="border-t border-line bg-white px-5 py-4 text-[12px] leading-snug text-mute">
                     {dict.place.seatLine}
                   </figcaption>
                 </figure>
               </Reveal>
 
-              <div className="mt-10 border border-line bg-white p-8">
+              {/* V13 — the conversion card follows the visitor down the page on
+                  desktop (`lg:sticky`), so the quote action is never scrolled
+                  away: the mobile dock covers small screens, this covers the
+                  rest. The column keeps its normal flow everywhere else. */}
+              <div className="mt-10 border border-line bg-white p-8 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
                 <h3 className="font-display text-[1.2rem] leading-snug font-medium tracking-tight text-navy-900">{c.ctaTitle}</h3>
                 <p className="mt-4 text-[13.5px] leading-relaxed text-ink-soft">{c.ctaBody}</p>
                 <div className="mt-7 flex flex-col gap-3">
                   <button
                     type="button"
                     onClick={() => requestQuoteRoute(primary.apiValue, navigate)}
-                    className="group inline-flex items-center justify-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white shadow-[0_16px_32px_-18px_rgba(14,31,48,0.65)] transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
+                    className="inline-flex items-center justify-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
                   >
                     {c.quoteCta}
-                    <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
                   </button>
                   <Link
                     to={PATHS.contact}
-                    className="inline-flex items-center justify-center border border-line-strong px-6 py-3.5 text-[13px] font-medium tracking-wide text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"
+                    className="inline-flex min-h-12 items-center justify-center border border-line-strong px-6 py-3.5 text-[13px] font-medium tracking-wide text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"
                   >
                     {c.contactCta}
                   </Link>
+                  <a
+                    href={`tel:${company.phoneHref}`}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-medium text-navy-700 underline decoration-signal-600 decoration-2 underline-offset-4 transition-colors hover:text-navy-900"
+                  >
+                    <Phone size={14} className="text-signal-600" aria-hidden="true" />
+                    <span dir="ltr" className="inline-block">{company.phone}</span>
+                  </a>
                 </div>
+                <Link
+                  to="/contact#faq"
+                  className="mt-6 inline-flex items-center gap-2 border-t border-line pt-5 text-[12.5px] font-medium text-navy-900 transition-colors hover:text-navy-700"
+                >
+                  {c.faqCta}
+                </Link>
               </div>
             </div>
           </div>
@@ -138,21 +212,22 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
           <h2 id="related-heading" className="font-display text-[1.3rem] font-medium tracking-tight text-navy-900">
             {c.relatedTitle}
           </h2>
+          <Reveal>
           <ul className="mt-8 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
-            {related.map((item, i) => (
-              <Reveal as="li" key={item.slug} delay={i * 60} className="bg-white">
-                <Link to={`/services/${item.slug}`} className="group flex h-full flex-col justify-between gap-6 p-7">
+            {related.map((item) => (
+              <li key={item.slug} className="bg-white transition-colors hover:bg-paper">
+                <Link to={`/services/${item.slug}`} className="flex h-full flex-col justify-between gap-6 p-7">
                   <span className="font-display text-[1.05rem] leading-snug font-medium tracking-tight text-navy-900">
                     {dict.routes.service[item.slug].label}
                   </span>
-                  <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-wide text-navy-700 uppercase">
+                  <span className="inline-flex w-fit items-center border-b border-line-strong pb-0.5 text-[12.5px] font-semibold text-navy-700 transition-colors hover:border-navy-900 hover:text-navy-900">
                     {c.detailCta}
-                    <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>
-              </Reveal>
+              </li>
             ))}
           </ul>
+          </Reveal>
           <div className="mt-10">
             <Link to={PATHS.services} className="text-[13.5px] font-medium text-navy-900 underline decoration-signal-600 decoration-2 underline-offset-4">
               {c.services}

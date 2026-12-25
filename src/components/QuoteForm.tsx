@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, ChevronDown, Loader2, Mail } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Mail, MessageCircle } from "lucide-react";
 import { company } from "../data/company";
 import { useDict, type Dictionary } from "../i18n";
 import { PREFILL_EVENT, PENDING_SERVICE_KEY } from "../utils/quote";
 import { cn } from "../utils/cn";
+import { publishedServiceApiValues } from "../data/sections";
 
 /**
  * Quote request form — V10 behaviour, V11 languages, V12 reusable.
@@ -85,6 +86,14 @@ function validate(values: FormValues, e: Dictionary["contact"]["form"]["errors"]
 export default function QuoteForm() {
   const dict = useDict();
   const t = dict.contact;
+  /* C6 — the form offers only services the company can perform. `Autre`
+     always stays: a visitor whose need is not listed must still be able to
+     ask, and a value left in localStorage from a withdrawn service falls
+     back to it rather than being submitted for work we cannot do. */
+  const orderable = publishedServiceApiValues(dict);
+  const publishedFormOptions = t.form.options.filter(
+    (option) => option.value === "Autre" || orderable.includes(option.value),
+  );
   const uid = useId();
   const [values, setValues] = useState<FormValues>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -102,12 +111,27 @@ export default function QuoteForm() {
     setErrors((er) => ({ ...er, [field]: validate(values, t.form.errors)[field] }));
   };
 
+  /**
+   * V13 — quick-fill the wilaya field from a suggestion chip.
+   *
+   * Additive only: the field stays free text, the chip writes the SAME canonical
+   * Latin value in every language (like `apiValue`, so the request register is
+   * easy to triage), the payload and the validation rules are untouched, and
+   * nothing here is a coverage promise — the note under the chips says the
+   * feasibility is studied for every request.
+   */
+  const pickWilaya = (value: string) => {
+    setValues((v) => ({ ...v, wilaya: value }));
+    setTouched((t) => ({ ...t, wilaya: true }));
+    setErrors((er) => ({ ...er, wilaya: undefined }));
+  };
+
   /** Accept a service prefill from a service card — always a canonical value. */
   const applyService = (service: string) => {
     setStatus("idle");
     setValues((v) => ({
       ...v,
-      service: t.form.options.some((o) => o.value === service) ? service : "Autre",
+      service: publishedFormOptions.some((o) => o.value === service) ? service : "Autre",
     }));
     setErrors((er) => ({ ...er, service: undefined }));
   };
@@ -140,6 +164,16 @@ export default function QuoteForm() {
   };
 
   const idOf = (field: keyof FormValues) => `${uid}-${field}`;
+
+  // B2: the fallback offers WhatsApp as well as e-mail. The service is
+  // pre-filled from the visitor's own selection, using the localized label
+  // (never the canonical French API value) so an Arabic screen stays Arabic.
+  const whatsappHref = () => {
+    const label = publishedFormOptions.find((option) => option.value === values.service)?.label ?? "";
+    return `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
+      t.whatsappMessage(label, values.wilaya.trim()),
+    )}`;
+  };
 
   const mailtoHref = () => {
     const m = t.form.mailto;
@@ -199,7 +233,11 @@ export default function QuoteForm() {
       } else if (res.status === 429) {
         setStatus("error");
         setErrors({ message: t.form.errors.rateLimited });
-      } else if (res.status === 404 || res.status === 405) {
+      } else if (res.status === 404 || res.status === 405 || res.status === 503) {
+        // B2: 404/405 mean there is no API here (GitHub Pages); 503 means the
+        // API is there but cannot keep the request — no durable store, or the
+        // store refused the write. Both must show the direct-contact fallback
+        // instead of a success screen, because in both cases nothing was sent.
         setStatus("offline");
       } else {
         // Server field errors carry canonical field keys; re-validate locally
@@ -229,7 +267,7 @@ export default function QuoteForm() {
   });
 
   return (
-    <div ref={statusRef} id="quote-form" className="border border-line bg-white p-7 shadow-[0_32px_64px_-48px_rgba(14,31,48,0.35)] sm:p-10">
+    <div ref={statusRef} id="quote-form" className="border border-line bg-white p-7 sm:p-10">
       {status === "success" ? (
         <div role="status" className="flex flex-col items-start gap-4 py-6">
           <CheckCircle2 size={34} className="text-success" aria-hidden="true" />
@@ -253,10 +291,9 @@ export default function QuoteForm() {
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="mt-2 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-navy-700 uppercase transition-colors hover:text-navy-900"
+            className="mt-2 inline-flex items-center gap-2 text-[13.5px] font-semibold text-navy-700 transition-colors hover:text-navy-900"
           >
             {t.form.success.again}
-            <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
           </button>
         </div>
       ) : (
@@ -265,11 +302,46 @@ export default function QuoteForm() {
             <TextField label={t.form.name} required {...field("name")} error={touched.name ? errors.name : undefined} autoComplete="name" placeholder={t.form.namePlaceholder} />
             <TextField label={t.form.phone} required {...field("phone")} error={touched.phone ? errors.phone : undefined} type="tel" inputMode="tel" autoComplete="tel" placeholder={t.form.phonePlaceholder} hint={t.form.phoneHint} />
             <TextField label={t.form.company} {...field("company")} error={touched.company ? errors.company : undefined} autoComplete="organization" placeholder={t.form.companyPlaceholder} />
-            <TextField label={t.form.wilaya} required {...field("wilaya")} error={touched.wilaya ? errors.wilaya : undefined} autoComplete="address-level1" placeholder={t.form.wilayaPlaceholder} />
+            <div>
+              {/* `value` is bound for this ONE field on purpose (V13): the rest of
+                  the form is uncontrolled by design and stays exactly as it was,
+                  but a quick-fill chip has to be *visible* in the field it fills.
+                  Binding the value changes nothing else — same onChange, same
+                  validation, same payload. */}
+              <TextField label={t.form.wilaya} required {...field("wilaya")} value={values.wilaya} error={touched.wilaya ? errors.wilaya : undefined} autoComplete="address-level1" placeholder={t.form.wilayaPlaceholder} />
+              <div className="mt-4">
+                <p className="text-[12px] font-medium text-mute">
+                  {t.form.wilayaQuick.label}
+                </p>
+                <ul className="mt-2.5 flex flex-wrap gap-2" role="list">
+                  {t.form.wilayaQuick.suggestions.map((suggestion) => {
+                    const selected = values.wilaya.trim() === suggestion.value;
+                    return (
+                      <li key={suggestion.value}>
+                        <button
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => pickWilaya(suggestion.value)}
+                          className={cn(
+                            "min-h-10 border px-3 py-1.5 text-[12px] leading-none transition-colors duration-200",
+                            selected
+                              ? "border-navy-900 bg-navy-900 text-white"
+                              : "border-line-strong text-ink-soft hover:border-navy-900 hover:text-navy-900",
+                          )}
+                        >
+                          {suggestion.label}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-2.5 text-[11.5px] leading-relaxed text-mute">{t.form.wilayaQuick.note}</p>
+              </div>
+            </div>
             <TextField label={t.form.email} {...field("email")} error={touched.email ? errors.email : undefined} type="email" inputMode="email" autoComplete="email" placeholder={t.form.emailPlaceholder} />
             <div>
               <label htmlFor={idOf("service")} className="mb-2 block text-[13px] font-medium text-navy-900">
-                {t.form.service} <span className="text-signal-600" aria-hidden="true">*</span>
+                {t.form.service} <span className="text-signal-700" aria-hidden="true">*</span>
               </label>
               <div className="relative">
                 <select
@@ -284,7 +356,9 @@ export default function QuoteForm() {
                   <option value="" disabled>
                     {t.form.servicePlaceholder}
                   </option>
-                  {t.form.options.map((option) => (
+                  {/* C6 — a withdrawn service is not orderable. The API keeps
+                      accepting the value (see `publishedServiceApiValues`). */}
+                  {publishedFormOptions.map((option) => (
                     <option key={option.value} value={option.value} className="text-ink">
                       {option.label}
                     </option>
@@ -297,7 +371,7 @@ export default function QuoteForm() {
 
             <div className="sm:col-span-2">
               <label htmlFor={idOf("message")} className="mb-2 block text-[13px] font-medium text-navy-900">
-                {t.form.message} <span className="text-signal-600" aria-hidden="true">*</span>
+                {t.form.message} <span className="text-signal-700" aria-hidden="true">*</span>
               </label>
               <textarea
                 {...field("message")}
@@ -323,10 +397,14 @@ export default function QuoteForm() {
             </div>
 
             <div className="sm:col-span-2">
+              {/* V13 — one line at the decision point: which channel answers, and
+                  what the data is used for. No delivery promise (the honest
+                  success/offline states below still own that). */}
+              <p className="mb-4 max-w-xl text-[12.5px] leading-relaxed text-ink-soft">{t.form.reassure}</p>
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex w-full items-center justify-center gap-2 bg-navy-900 px-8 py-4 text-[14px] font-medium tracking-wide text-white shadow-[0_16px_32px_-18px_rgba(14,31,48,0.65)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-navy-800 active:translate-y-px disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 bg-navy-900 px-8 py-4 text-[14px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px disabled:cursor-wait disabled:opacity-70 sm:w-auto"
               >
                 {status === "submitting" ? (
                   <>
@@ -336,12 +414,11 @@ export default function QuoteForm() {
                 ) : (
                   <>
                     {t.form.submit}
-                    <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
                   </>
                 )}
               </button>
               <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-mute">
-                {t.form.required} <span className="text-signal-600">*</span> — {t.form.footnote}
+                {t.form.required} <span className="text-signal-700">*</span> — {t.form.footnote}
               </p>
 
               {status === "error" && !Object.values(errors).some(Boolean) && (
@@ -365,6 +442,15 @@ export default function QuoteForm() {
                     <a href={mailtoHref()} className="inline-flex items-center gap-2 bg-navy-900 px-5 py-2.5 text-[13px] font-medium tracking-wide text-white transition-colors hover:bg-navy-800">
                       <Mail size={14} aria-hidden="true" />
                       {t.form.offlineEmail}
+                    </a>
+                    <a
+                      href={whatsappHref()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-line-strong px-5 py-2.5 text-[13px] font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"
+                    >
+                      <MessageCircle size={14} aria-hidden="true" />
+                      WhatsApp
                     </a>
                     <button type="button" onClick={() => setStatus("idle")} className="inline-flex items-center px-2 py-2.5 text-[13px] font-medium text-navy-700 underline decoration-signal-600 decoration-2 underline-offset-4 transition-colors hover:text-navy-900">
                       {t.form.retry}
@@ -409,7 +495,7 @@ function TextField({
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-[13px] font-medium text-navy-900">
-        {label} {required && <span className="text-signal-600" aria-hidden="true">*</span>}
+        {label} {required && <span className="text-signal-700" aria-hidden="true">*</span>}
       </label>
       <input
         id={id}

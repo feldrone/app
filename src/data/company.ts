@@ -34,7 +34,7 @@ export const company = {
   email: "contact.feldrone@gmail.com",
   phone: "+213 6 61 61 33 99",
   phoneHref: "+213661613399",
-  url: "https://www.feldrone.dz",
+  url: "https://feldrone.vercel.app",
   gerant: "Yassine Fellah",
 } as const;
 

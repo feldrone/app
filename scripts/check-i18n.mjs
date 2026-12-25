@@ -106,6 +106,12 @@ for (const file of scanned) {
 const PLACEHOLDERS = [
   /translation here/i, /to translate/i, /à traduire/i, /a traduire/i, /todo/i, /tbd/i,
   /coming soon/i, /lorem ipsum/i, /placeholder text/i, /xxx+/i, /\bwip\b/i, /à compléter la traduction/i,
+  /* C2 — a visitor must never be shown a pending marker. The rule that used to
+     require these strings to be *translated* now forbids them outright: data
+     that has not been verified is not published, so there is nothing to mark.
+     All three languages, plus the "media to be supplied" variants. */
+  /à compléter/i, /à renseigner/i, /to be completed/i, /media to be supplied/i,
+  /média à fournir/i, /قيد الاستكمال/, /وسائط تُوفَّر/,
 ];
 function walk(node, pathStr, loc, visit) {
   if (typeof node === "string") return visit(node, pathStr, loc);
@@ -127,6 +133,20 @@ for (const [loc, d] of Object.entries(dicts)) {
     if (value.trim().length < 2 && !/^\d+$/.test(value.trim()) && !p.endsWith("activitiesJoin"))
       notes.push(`${l}: very short string at ${p} ("${value}")`);
     for (const re of PLACEHOLDERS) if (re.test(value)) fail(`${l}: placeholder text at ${p} — "${value.slice(0, 60)}"`);
+    /* C3 — trimming a clause off the end of a sentence can leave the separator
+       dangling, or eat the full stop with it. Across 96 replacements in three
+       languages neither shows up in a diff, so the checker looks for it: no
+       string may end on a separator, hold a doubled space, or put a space
+       before a comma or a full stop. French spacing before ":" ";" "!" "?" is
+       correct typography and is deliberately not flagged. */
+    /* C5 — the headline is one sentence the owner supplied verbatim, split at
+       its comma across the mark's 45° shear: `titleTop` + " " + `titleBottom`
+       is that sentence. The first half therefore ends on a comma by design, and
+       the harness proves the two halves stay separate words. */
+    if (p !== "hero.titleTop" && /[\s—–\-,،;؛:]$/.test(value.trim()))
+      fail(`${l}: string ends on a dangling separator at ${p} — "…${value.slice(-50)}"`);
+    if (/ {2}/.test(value)) fail(`${l}: doubled space at ${p} — "${value.slice(0, 60)}"`);
+    if (/\s[.,]/.test(value)) fail(`${l}: space before a comma or full stop at ${p} — "${value.slice(0, 60)}"`);
     keyPaths[l].push(`${p}=${typeof value === "function" ? "fn" : ""}`);
   });
 }
@@ -190,6 +210,12 @@ const shape = (loc) => {
     apiValues: d.services.list.map((s) => s.apiValue).join("|"),
     slugs: d.services.list.map((s) => s.slug).join("|"),
     steps: d.method.steps.length,
+    /* A2 — `PILOT_CERTIFICATE` is empty, so the band carries two standards and
+       their clause numbers are part of the contract: `Safety.tsx` renders `n`
+       verbatim, so a removal applied to the rows but not to the numbering shows
+       up here as a gap (S.2, S.3) instead of in a diff review. */
+    safetyStandards: d.safety.standards.length,
+    safetyNs: d.safety.standards.map((s) => s.n).join("|"),
     faq: d.faq.items.length,
     options: d.contact.form.options.length,
     optionValues: d.contact.form.options.map((o) => o.value).join("|"),
@@ -197,23 +223,102 @@ const shape = (loc) => {
     demo: d.demonstration.items.length,
     equipmentGroups: d.equipment.groups.reduce((n, g) => n + g.items.length, 0),
     team: d.leadership.members.length,
+    /* V13 — the competitive-upgrade blocks must stay in parity too: the
+       transparency band, the assisted-selection assistant (needs, contexts and
+       the one note per context) and the wilaya quick-fill suggestions. Their
+       IDs are language-independent, so they are compared as values below. */
+    credPublish: d.credentials.publish.length,
+    credRefuse: d.credentials.refuse.length,
+    credAfter: d.credentials.after.length,
+    finderNeeds: d.finder.needs.length,
+    finderContexts: d.finder.contexts.length,
+    finderNotes: Object.keys(d.finder.contextNote).length,
+    wilayaSuggestions: d.contact.form.wilayaQuick.suggestions.length,
     teamNames: d.leadership.members.map((m) => m.name).join("|"),
     alts: Object.keys(d.media.services).length,
   };
 };
 const base = shape("fr");
+const base2 = {
+  wilayaValues: dicts.fr.contact.form.wilayaQuick.suggestions.map((s) => s.value).join("|"),
+};
 if (base.nav !== 9) fail(`nav links: ${base.nav} (expected 9)`);
 if (base.services !== 7 || base.primary !== 3) fail(`services: ${base.services} with ${base.primary} primary (expected 7 / 3)`);
 if (base.steps !== 8) fail(`method steps: ${base.steps} (expected 8)`);
-if (base.faq !== 6) fail(`faq items: ${base.faq} (expected 6)`);
+/* A2 — the certified-pilot row stays out until the owner supplies the
+   certificate, and the two standards that remain keep the numbering they were
+   given when it left. Three standards, or a numbering that starts at S.2, means
+   the claim came back without the reference that justifies it. */
+if (base.safetyStandards !== 2)
+  fail(`safety standards: ${base.safetyStandards} (expected 2 — PILOT_CERTIFICATE is empty)`);
+if (base.safetyNs !== "S.1|S.2") fail(`safety clause numbers: ${base.safetyNs} (expected S.1|S.2)`);
+if (base.faq !== 10) fail(`faq items: ${base.faq} (expected 10)`);
 if (base.options !== 8) fail(`quote form options: ${base.options} (expected 8)`);
-if (base.sectors !== 4) fail(`hero sectors: ${base.sectors} (expected 4)`);
+/* C6 — sectors 4→3 and equipment rows 9→7 are the two sensor services being
+   withdrawn (the owner answered no to `THERMAL_SENSOR` and
+   `MULTISPECTRAL_SENSOR`). Unlike the cards, the assistant's needs and the
+   quote options, these rows are deleted from the dictionaries rather than
+   filtered at render: the hero rail and the withheld equipment band are prose
+   and spec, and leaving an NDVI line or a "Thermal" row behind would keep
+   naming a payload the company does not fly. */
+if (base.sectors !== 3) fail(`hero sectors: ${base.sectors} (expected 3)`);
 if (base.demo !== 4) fail(`demonstration items: ${base.demo} (expected 4)`);
-if (base.equipmentGroups !== 9) fail(`equipment rows: ${base.equipmentGroups} (expected 9)`);
+if (base.equipmentGroups !== 7) fail(`equipment rows: ${base.equipmentGroups} (expected 7)`);
 if (base.team !== 3) fail(`team members: ${base.team} (expected 3)`);
+/* V13 counts — one FAQ block of 10 (6 original + 4 recomposed from validated
+   content), and the three new blocks with their fixed cardinality. */
+/* C2 — intentional change: the counts are updated, the checks are not removed.
+   The equipment row left `publish` (the section is not rendered while no
+   specification is verified, so claiming it as published would be false) and
+   joined `refuse`, which is exactly the list of what is not published for lack
+   of a verifiable basis. 5/5 → 4/6. */
+if (base.credPublish !== 4) fail(`credentials.publish: ${base.credPublish} (expected 4 since C2)`);
+if (base.credRefuse !== 6) fail(`credentials.refuse: ${base.credRefuse} (expected 6 since C2)`);
+if (base.credAfter !== 3) fail(`credentials.after: ${base.credAfter} (expected 3)`);
+if (base.finderNeeds !== 7) fail(`finder needs: ${base.finderNeeds} (expected 7)`);
+if (base.finderContexts !== 4) fail(`finder contexts: ${base.finderContexts} (expected 4)`);
+if (base.finderNotes !== base.finderContexts)
+  fail(`finder contextNote: ${base.finderNotes} notes for ${base.finderContexts} contexts (one per context)`);
+if (base.wilayaSuggestions !== 8) fail(`wilaya suggestions: ${base.wilayaSuggestions} (expected 8)`);
+
+/* C2 — "no data ⇒ no row and no section" is derived from the data by
+   src/data/sections.ts, so the data must keep the shape that derivation reads.
+   Three invariants, in all three languages:
+     · the gated nav entries stay in the dictionaries (filtering happens at
+       render time — deleting them here would break the section's return);
+     · a specification is either null (row not rendered) or a real string, so an
+       empty string can never sneak a blank row onto the page;
+     · demonstration media is either null or carries src *and* alt, so a photo
+       can never be published without text saying what it actually shows. */
+const GATED_ANCHORS = ["/#equipement", "/#demonstration"];
+for (const [loc, d] of Object.entries(dicts)) {
+  for (const anchor of GATED_ANCHORS)
+    if (!d.nav.links.some((l) => l.href === anchor))
+      fail(`${loc}: nav.links lost ${anchor} — C2 filters at render time, the entry must stay in the data`);
+  const rows = d.equipment.groups.flatMap((g) => g.items);
+  for (const group of d.equipment.groups)
+    for (const item of group.items)
+      if (item.value !== null && !String(item.value).trim())
+        fail(`${loc}: equipment "${group.category} / ${item.label}" is an empty string — use null so the row is not rendered`);
+  for (const item of d.demonstration.items)
+    if (item.media !== null && !(item.media.src?.trim() && item.media.alt?.trim()))
+      fail(`${loc}: demonstration "${item.slug}" has media without both src and alt text`);
+  const published = rows.filter((i) => i.value !== null).length;
+  const specimens = d.demonstration.items.filter((i) => i.media !== null).length;
+  notes.push(
+    `${loc}: C2 gates — equipment ${published}/${rows.length} rows publishable (${published > 0 ? "section renders" : "section withheld"})` +
+      ` · demonstration ${specimens}/${d.demonstration.items.length} specimens with media (${specimens > 0 ? "section renders" : "section withheld"})`,
+  );
+}
 for (const loc of ["en", "ar"]) {
   const s = shape(loc);
-  for (const key of ["nav", "services", "primary", "steps", "faq", "options", "sectors", "demo", "equipmentGroups", "team", "alts"]) {
+  for (const key of [
+    "nav", "services", "primary", "steps", "safetyStandards", "safetyNs",
+    "faq", "options", "sectors", "demo",
+    "equipmentGroups", "team", "alts",
+    "credPublish", "credRefuse", "credAfter", "finderNeeds", "finderContexts",
+    "finderNotes", "wilayaSuggestions",
+  ]) {
     if (s[key] !== base[key]) fail(`${loc}: ${key} = ${s[key]} but fr has ${base[key]}`);
   }
   for (const key of ["apiValues", "slugs", "optionValues", "teamNames"]) {
@@ -221,7 +326,55 @@ for (const loc of ["en", "ar"]) {
   }
   if (Object.values(s).some((v) => v === 0)) fail(`${loc}: a structural field is empty`);
 }
+/* V13 — the assistant's need IDs must match the language-independent mapping in
+   src/data/finder.ts, and the wilaya quick-fill must send the SAME canonical
+   Latin values in every language (same principle as `apiValue`: data bound for
+   the request register never changes with the interface language). */
+const finderSrc = read("src/data/finder.ts");
+const mappedNeeds = [...finderSrc.matchAll(/^\s{2}(\w+): \{ legacy:/gm)].map((m) => m[1]);
+for (const [loc, d] of Object.entries(dicts)) {
+  const ids = d.finder.needs.map((n) => n.id);
+  if (ids.join("|") !== mappedNeeds.join("|"))
+    fail(`${loc}: finder need ids [${ids}] do not match src/data/finder.ts [${mappedNeeds}]`);
+  const ctxIds = d.finder.contexts.map((c) => c.id);
+  const noteKeys = Object.keys(d.finder.contextNote);
+  if (noteKeys.join("|") !== ctxIds.join("|"))
+    fail(`${loc}: finder.contextNote keys [${noteKeys}] must be exactly the context ids [${ctxIds}]`);
+  const values = d.contact.form.wilayaQuick.suggestions.map((s) => s.value).join("|");
+  if (values !== base2.wilayaValues) fail(`${loc}: wilaya suggestion values differ from fr — the register must receive canonical values`);
+}
 notes.push(`structure: ${base.nav} nav · ${base.services} services (${base.primary} primary) · ${base.steps} steps · ${base.faq} FAQ · ${base.options} form options`);
+notes.push(`V13: ${base.credPublish}/${base.credRefuse}/${base.credAfter} transparency rows · ${base.finderNeeds} finder needs · ${base.finderContexts} contexts · ${base.wilayaSuggestions} wilaya suggestions`);
+
+/* A2 — no claim of a certified or licensed pilot, in any of the three languages.
+   This is the permanent form of the C6 decision: the row was removed rather than
+   reworded, because a substitute claim is exactly what C2 forbids. The patterns
+   name the claim, not the word "certificate" — the transparency band publishes
+   "Certifications or approvals that have not been issued to the company" and the
+   Arabic projects note disclaims "no certificate … without a verifiable basis",
+   and both must survive. When `PILOT_CERTIFICATE` arrives, the row comes back
+   with its exact reference and this list is narrowed deliberately, in the open. */
+const PILOT_CLAIMS = [
+  /t[ée]l[ée]pilote[s]?\s+(certifi|dipl[oô]m|brevet|licenci)/i,
+  /pilote[s]?\s+(certifi|dipl[oô]m|brevet|licenci)/i,
+  /comp[ée]tence\s+certifi[ée]e/i,
+  /certificat\s+(professionnel|d['’]aptitude)/i,
+  /titulaire\s+d['’]un\s+certificat/i,
+  /certified\s+(remote\s+)?pilots?/i,
+  /licensed\s+pilots?/i,
+  /certified\s+competence/i,
+  /professional\s+certification/i,
+  /طيار[^.]{0,24}معتمد/,
+  /كفاءة\s+معتمدة/,
+  /رخصة\s+(طيران|طيار)/,
+  /مسيّرة?[^.]{0,20}مرخّص/,
+];
+for (const [loc, d] of Object.entries(dicts)) {
+  walk(d, "", loc, (value, p) => {
+    for (const re of PILOT_CLAIMS)
+      if (re.test(value)) fail(`${loc}: certified-pilot claim at ${p} — "${value.slice(0, 70)}"`);
+  });
+}
 
 /* 7 — no hard-coded French in components */
 const componentFiles = fs.readdirSync(path.join(root, "src/components")).filter((f) => f.endsWith(".tsx"));

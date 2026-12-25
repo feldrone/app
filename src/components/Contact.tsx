@@ -23,22 +23,22 @@ export default function Contact() {
   )}`;
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-paper py-28 lg:py-36">
+    <section id="contact" aria-labelledby="contact-heading" className="bg-paper py-14 md:py-28 lg:py-36">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 md:gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="mb-5 flex flex-wrap items-center gap-3 text-[11px] font-medium tracking-[0.24em] text-mute uppercase sm:text-[12px]">
-                <span className="h-px w-8 bg-signal-600" aria-hidden="true" />
+              <p className="mb-5 flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium text-navy-700">
+                <span className="tick-rule text-signal-600" aria-hidden="true" />
                 {t.eyebrow}
               </p>
-              <h2 id="contact-heading" className="font-display text-[1.9rem] leading-[1.12] font-medium tracking-tight text-navy-900 sm:text-[2.4rem]">
+              <h2 id="contact-heading" className="font-display text-[clamp(1.8rem,3.1vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.022em] text-navy-900">
                 {t.title}
               </h2>
               <p className="mt-6 text-[15px] leading-relaxed text-ink-soft">{t.lede}</p>
             </Reveal>
 
-            <ul className="mt-10 space-y-6">
+            <ul className="mt-7 space-y-4 md:mt-10 md:space-y-6">
               <li className="flex items-start gap-4">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
                 <span className="text-[14px] leading-relaxed text-ink">
@@ -50,7 +50,10 @@ export default function Contact() {
                 <Phone size={18} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
                 <a href={`tel:${company.phoneHref}`} className="group text-[14px] text-ink transition-colors hover:text-navy-900">
                   <span dir="ltr" className="inline-block">{company.phone}</span>
-                  <span className="block text-[12px] text-mute group-hover:text-ink-soft">{t.phoneNote}</span>
+                  {/* C2 — this second line described the phone row with a
+                      pending marker. The number is real, the opening hours have
+                      not been supplied, so the line is gone rather than
+                      published as a placeholder. */}
                 </a>
               </li>
               <li className="flex items-start gap-4">
@@ -68,8 +71,8 @@ export default function Contact() {
               </li>
             </ul>
 
-            <Reveal delay={160}>
-              <div className="no-print mt-12 aspect-[4/3] w-full overflow-hidden border border-line grayscale transition-[filter] duration-500 hover:grayscale-0">
+            <Reveal>
+              <div className="no-print mt-8 aspect-[16/9] w-full overflow-hidden border border-line grayscale md:mt-12 md:aspect-[4/3] transition-[filter] duration-500 hover:grayscale-0">
                 <iframe
                   title={t.mapTitle}
                   src="https://www.google.com/maps?q=Q9JM%2B542%20A%C3%AFn%20El%20Assel&output=embed"

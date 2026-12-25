@@ -7,9 +7,28 @@
  * all read the same source.
  *
  * V12 keeps the V11 anchors working *in addition*: the home page still exposes
- * `#expertise`, `#services`, `#methode`, `#demonstration`, `#equipement`,
- * `#securite`, `#direction`, `#faq`, `#contact`, `#mentions-legales`, so older
- * links keep resolving while the navigation rail now points at real routes.
+ * `#expertise`, `#services`, `#methode`, `#securite`, `#faq`, `#contact` and
+ * `#mentions-legales`, so older links keep resolving while the navigation rail
+ * points at real routes.
+ *
+ * C4: `#direction` moved to `/a-propos`, which is where the leadership band
+ * lives now — the landing page no longer carries it. An older `/#direction`
+ * link still loads the home page rather than failing; it has no section to
+ * scroll to, and `/a-propos#direction` is the anchor that resolves.
+ *
+ * C4 (second pass): `#expertise` and `#securite` moved to `/a-propos` with it,
+ * and `#faq` moved to `/contact`, beside the form that answers those questions.
+ * The navigation entries were retargeted rather than dropped, so every anchor
+ * still resolves somewhere; an older `/#expertise`, `/#securite` or `/#faq` link
+ * loads the home page exactly as `/#direction` does — no failure, no section.
+ * The landing page keeps `#services`, `#methode`, `#contact` and
+ * `#mentions-legales`.
+ *
+ * C2: `#demonstration` and `#equipement` exist only while their sections have
+ * real content — sample media, verified specifications (`data/sections.ts`).
+ * An older link to either still loads the home page rather than failing; it
+ * simply has no section to scroll to until that content is supplied, and the
+ * navigation stops offering it in the meantime.
  */
 
 export type RouteName =
@@ -48,6 +67,8 @@ export const PATHS = {
  * already-translated content the page reuses. Nothing new is claimed: the
  * detail pages recompose verified content instead of inventing capabilities.
  */
+import { isServicePublished } from "../data/sections";
+
 export type ServicePageSlug =
   | "topographie"
   | "inspection"
@@ -68,6 +89,14 @@ export const SERVICE_PAGES: { slug: ServicePageSlug; sources: string[] }[] = [
 export const SERVICE_PAGE_SLUGS: ServicePageSlug[] = SERVICE_PAGES.map((s) => s.slug);
 
 /**
+ * The detail pages that exist for a visitor (C6). `SERVICE_PAGES` stays the full
+ * catalogue — it is what the router matches against and what a restored sensor
+ * republishes — while the sitemap, the structured data and the index page list
+ * only what can actually be performed.
+ */
+export const publishedServicePages = () => SERVICE_PAGES.filter((page) => isServicePublished(page.slug));
+
+/**
  * Map a V11 service entry (the seven commercial poles) to its V12 route. Vente
  * and Location both live on `/services/vente-location`.
  */
@@ -82,7 +111,7 @@ export function servicePath(slug: string): string {
 
 /** Every route the sitemap and the SEO layer know about. */
 export function allPaths(): string[] {
-  return [PATHS.home, PATHS.services, ...SERVICE_PAGE_SLUGS.map(servicePath), PATHS.devis, PATHS.contact, PATHS.about];
+  return [PATHS.home, PATHS.services, ...publishedServicePages().map((page) => servicePath(page.slug)), PATHS.devis, PATHS.contact, PATHS.about];
 }
 
 /**
@@ -112,6 +141,10 @@ export function matchRoute(path: string): RouteMatch {
   if (path.startsWith("/services/")) {
     const slug = path.slice("/services/".length);
     if ((SERVICE_PAGE_SLUGS as string[]).includes(slug)) {
+      /* C6 — a withdrawn service is not a dead end. The catalogue answers, and
+         `App.tsx` replaces the URL so the withdrawn path is neither shared nor
+         bookmarked. An older link keeps working instead of 404-ing. */
+      if (!isServicePublished(slug)) return { name: "services", path: PATHS.services };
       return { name: "service", serviceSlug: slug as ServicePageSlug, path };
     }
   }

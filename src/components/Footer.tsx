@@ -3,6 +3,7 @@ import { company } from "../data/company";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
+import { visibleNavLinks } from "../data/sections";
 import Logo from "./Logo";
 
 /**
@@ -14,6 +15,12 @@ import Logo from "./Logo";
  * the active language; the address comes from the dictionary (place names are
  * translated, the registry values are not) and the logo switches to the
  * inverse lockup on the navy ground.
+ *
+ * V14: the two column headings carry the tick rule, so the device language
+ * runs from the hero to the last line of the page instead of stopping at the
+ * content sections. The `ArrowUp` on "back to top" stays — that one arrow
+ * encodes a direction rather than decorating a label. The tracked-out capitals
+ * are gone (sentence case, semibold, 12.5px).
  */
 export default function Footer() {
   const dict = useDict();
@@ -22,7 +29,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white/90">
       <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Link to={PATHS.home} aria-label={dict.nav.logoHome}>
               <Logo dark />
@@ -33,9 +40,12 @@ export default function Footer() {
           </div>
 
           <nav aria-label={t.sitemap} className="lg:col-span-3 lg:col-start-6">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/85">{t.sitemap}</p>
-            <ul className="mt-5 space-y-3">
-              {dict.nav.links.map((link) => (
+            <p className="flex items-center gap-3 text-[12.5px] font-semibold text-white/85">
+              <span className="tick-rule text-signal-500" aria-hidden="true" />
+              {t.sitemap}
+            </p>
+            <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
+              {visibleNavLinks(dict).map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className="text-[13.5px] transition-colors hover:text-white">
                     {link.label}
@@ -51,8 +61,11 @@ export default function Footer() {
           </nav>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/85">{t.contactTitle}</p>
-            <address className="mt-5 space-y-2.5 text-[13.5px] leading-relaxed not-italic text-white/90">
+            <p className="flex items-center gap-3 text-[12.5px] font-semibold text-white/85">
+              <span className="tick-rule text-signal-500" aria-hidden="true" />
+              {t.contactTitle}
+            </p>
+            <address className="mt-4 space-y-2 text-[13.5px] leading-relaxed not-italic text-white/90 sm:mt-5 sm:space-y-2.5">
               <p>{dict.place.seatLine}</p>
               <p>
                 <a href={`mailto:${company.email}`}>
@@ -68,7 +81,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-[12.5px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-4 border-t border-white/10 pt-6 sm:mt-14 sm:pt-7 text-[12.5px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.legalName}. {t.rights}
           </p>

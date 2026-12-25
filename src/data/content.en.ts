@@ -3,8 +3,9 @@
  *
  * B2B English for an Algerian drone operator: factual, restrained, no
  * marketing inflation. Mirrors `content.fr.ts` field for field — same facts,
- * same caveats ("To be completed" where a specification is not verified), no
- * claim added or removed in translation.
+ * same caveats, no claim added or removed in translation. A specification that
+ * is not verified is not published at all rather than carrying a marker (C2 —
+ * see `data/sections.ts`).
  *
  * Service identifiers sent to POST /api/quote stay canonical (French) in
  * `apiValue`: only the visible labels change with the language.
@@ -19,17 +20,17 @@ const services: Dictionary["services"]["list"] = [
     title: "Surveying & photogrammetry",
     tag: "Surveys",
     intro:
-      "Aerial drone surveys for georeferenced orthophotos, digital models and plans — on quotation, study according to the requirement.",
+      "Aerial drone surveys for georeferenced orthophotos, digital models and plans.",
     points: [
       "Georeferenced orthophotos — demonstration example",
-      "Digital terrain models (DTM) — to be completed, sensor dependent",
-      "Topographic plans — pricing according to the mission",
+      "Digital terrain models (DTM)",
+      "Topographic plans",
     ],
     steps: [
       "Site scoping and definition of deliverables",
       "Flight plan and regulatory checks",
       "Acquisition and on-site quality control",
-      "Processing and delivery — on quotation",
+      "Processing and delivery",
     ],
     cta: { label: "Request a quote", verb: "devis" },
     image: serviceImages.topographie,
@@ -46,13 +47,13 @@ const services: Dictionary["services"]["list"] = [
     points: [
       "Periodic photographic monitoring",
       "Documentation of sensitive areas",
-      "Safety and technical observations — report on quotation",
+      "Safety and technical observations",
     ],
     steps: [
       "Definition of the perimeter and points of attention",
       "Flight plan and access authorisations",
       "Photo and video acquisition",
-      "Progress report — pricing according to the mission",
+      "Progress report",
     ],
     cta: { label: "Request a service", verb: "prestation" },
     image: serviceImages.inspection,
@@ -65,14 +66,14 @@ const services: Dictionary["services"]["list"] = [
     title: "Drone maintenance & diagnostics",
     tag: "Workshop",
     intro:
-      "Diagnostics, repair and calibration of drones and sensors — traceability at every step, study according to the requirement.",
+      "Diagnostics, repair and calibration of drones and sensors — traceability at every step.",
     points: [
-      "In-depth technical diagnostics — to be completed, model dependent",
-      "Repair and return to service — on quotation",
-      "Calibration and adjustment — pricing according to the mission",
+      "In-depth technical diagnostics",
+      "Repair and return to service",
+      "Calibration and adjustment",
     ],
     steps: [
-      "Diagnostics and quotation — on quotation",
+      "Diagnostics and quotation",
       "Technical inspection",
       "Workshop intervention",
       "Final verification and hand-back",
@@ -88,17 +89,17 @@ const services: Dictionary["services"]["list"] = [
     title: "Thermal imaging",
     tag: "Inspection",
     intro:
-      "Drone-based thermal inspection for temperature surveys — on quotation, according to the requirement and site accessibility.",
+      "Drone-based thermal inspection for temperature surveys, adapted to the requirement and site accessibility.",
     points: [
       "Aerial thermal surveys — demonstration example",
-      "Detection of thermal anomalies — interpretation to be completed",
-      "Visual report — pricing according to the mission",
+      "Detection of thermal anomalies",
+      "Visual report",
     ],
     steps: [
       "Scoping of the area and objectives",
       "Flight plan and acquisition conditions",
       "Thermal acquisition",
-      "Delivery of visuals and observations — on quotation",
+      "Delivery of visuals and observations",
     ],
     cta: { label: "Request a service", verb: "prestation" },
     image: serviceImages.thermographie,
@@ -114,14 +115,14 @@ const services: Dictionary["services"]["list"] = [
       "Agricultural drone imaging (NDVI, plot monitoring) — services on study, with no yield promise.",
     points: [
       "NDVI imagery — demonstration example",
-      "Plot monitoring — to be completed",
-      "Vigour maps — pricing according to the mission",
+      "Plot monitoring",
+      "Vigour maps",
     ],
     steps: [
       "Definition of the plot and the objective",
       "Flight plan and acquisition window",
       "Acquisition",
-      "Delivery of the maps — on quotation",
+      "Delivery of the maps",
     ],
     cta: { label: "Request a service", verb: "prestation" },
     image: serviceImages.agriculture,
@@ -134,15 +135,15 @@ const services: Dictionary["services"]["list"] = [
     title: "Equipment sales",
     tag: "Sales",
     intro:
-      "Professional drones and accessories — selected for the use case, tested before hand-over, on quotation.",
+      "Professional drones and accessories — selected for the use case, tested before hand-over.",
     points: [
-      "Professional aircraft — to be completed, availability dependent",
-      "Sensors and accessories — on quotation",
-      "Spare parts — pricing according to the mission",
+      "Professional aircraft",
+      "Sensors and accessories",
+      "Spare parts",
     ],
     steps: [
       "Requirement and use-case definition",
-      "Equipment selection and configuration — to be completed",
+      "Equipment selection and configuration",
       "Testing and checks before hand-over",
       "Delivery and hand-over briefing",
     ],
@@ -157,15 +158,15 @@ const services: Dictionary["services"]["list"] = [
     title: "Equipment rental",
     tag: "Fleet",
     intro:
-      "Occasional provision of maintained aircraft under strict operational supervision — on quotation.",
+      "Occasional provision of maintained aircraft under strict operational supervision.",
     points: [
-      "Maintained and calibrated fleet — to be completed",
+      "Maintained and calibrated fleet",
       "Operational supervision",
-      "One-off missions — pricing according to the mission",
+      "One-off missions",
     ],
     steps: [
       "Definition of the mission and duration",
-      "Availability and quotation — on quotation",
+      "Availability and quotation",
       "Equipment preparation and briefing",
       "Hand-back and inspection",
     ],
@@ -183,21 +184,21 @@ export const en: Dictionary = {
     title:
       "FEL DRONE — Drone surveying, site inspection and drone maintenance | El Tarf, Algeria",
     description:
-      "SARL FEL DRONE, El Tarf: drone surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, thermography, agriculture, sales and rental. Quoted per mission.",
+      "SARL FEL DRONE, El Tarf: drone surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, sales and rental. Quoted per mission.",
   },
 
   nav: {
     aria: "Main navigation",
     mobileAria: "Mobile navigation",
     links: [
-      { href: "/#expertise", label: "Expertise" },
+      { href: "/a-propos#expertise", label: "Expertise" },
       { href: "/services", label: "Services" },
       { href: "/#methode", label: "Method" },
       { href: "/#demonstration", label: "Demonstration" },
       { href: "/#equipement", label: "Capabilities" },
-      { href: "/#securite", label: "Flight safety" },
+      { href: "/a-propos#securite", label: "Flight safety" },
       { href: "/a-propos", label: "About" },
-      { href: "/#faq", label: "FAQ" },
+      { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
     ],
     cta: "Request a quote",
@@ -208,22 +209,22 @@ export const en: Dictionary = {
     language: "Language",
     languageAria: "Choose the site language",
     servicesMenu: "Drone services",
+    // V13 — the persistent small-screen action dock (quote / call).
+    dockAria: "Quick actions",
   },
 
   hero: {
     aria: "Introduction to FEL DRONE",
-    eyebrow:
-      "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics — eight steps, zero improvisation.",
-    titleTop: "Aerial survey data",
-    titleBottom: "operated like aircraft.",
+    proof: "Flights are supervised by a retired aviation executive.",
+    titleTop: "Your site measured from the air,",
+    titleBottom: "your plans in hand.",
     body: (c) =>
-      `${c.legalName} in El Tarf: drone surveying & photogrammetry, site monitoring, maintenance & diagnostics, thermal imaging, agriculture, sales and rental. Eight-step method — on quotation, pricing according to the mission.`,
+      `${c.legalName} in El Tarf: aerial drone surveys, from the flight plan to the deliverable.`,
     ctaPrimary: "Request a quote",
     ctaSecondary: "Explore our services",
     phoneLabel: "direct line",
     whatsapp: "WhatsApp",
     whatsappMessage: "Hello FEL DRONE — information request",
-    verifiedNote: "Existing verified number — no intrusive bubble. On quotation.",
     figcaption: "Eight-step method, zero improvisation — pre-flight check on the ground.",
   },
 
@@ -255,8 +256,10 @@ export const en: Dictionary = {
   services: {
     eyebrow: "Our services",
     title: "Seven service lines, three priorities — the rest on quotation.",
-    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Thermal imaging, agriculture, sales and rental in support — every mission framed by a quotation, pricing according to the mission, study according to the requirement.",
-    note: 'No price shown, and no model, sensor, flight time, accuracy or certification invented. Entries marked "To be completed" flag information that is not verified. On quotation, pricing according to the mission, study according to the requirement.',
+    /* C6 — thermography and agriculture are withdrawn (no thermal or
+       multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
+       lede names only the five services that can be ordered. */
+    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Sales and rental in support.",
     priorityBadge: "Priority",
     stepsToggle: "How does it work?",
     coverageLabel: (service) => `What ${service} covers`,
@@ -266,8 +269,7 @@ export const en: Dictionary = {
   method: {
     eyebrow: "Our method",
     title: "Eight steps, zero improvisation",
-    lede: "From the requirement to delivery — every mission follows the same framework, framed by a quotation, with no grey areas. On quotation, pricing according to the mission, study according to the requirement.",
-    note: "No promise of results, no invented statistics. The method describes the process, not a guarantee.",
+    lede: "From the requirement to delivery — every mission follows the same framework, framed by a quotation, with no grey areas.",
     aria: "Eight-step methodology",
     steps: [
       {
@@ -283,7 +285,7 @@ export const en: Dictionary = {
       {
         n: "03",
         title: "Quotation",
-        desc: "Pricing according to the mission, deliverables and access constraints.",
+        desc: "The price depends on the mission, the deliverables and the access constraints.",
       },
       {
         n: "04",
@@ -303,12 +305,12 @@ export const en: Dictionary = {
       {
         n: "07",
         title: "Processing & control",
-        desc: "Data processing, quality checks — to be completed, sensor dependent.",
+        desc: "Data processing and quality checks.",
       },
       {
         n: "08",
         title: "Delivery & archiving",
-        desc: "Delivery of the agreed deliverables, archiving — demonstration example not from a client mission.",
+        desc: "Delivery of the agreed deliverables, and archiving.",
       },
     ],
   },
@@ -316,71 +318,69 @@ export const en: Dictionary = {
   demonstration: {
     eyebrow: "Demonstration",
     title: "What does a deliverable look like?",
-    lede: "Four demonstration examples — not from a client mission. Each visual is a documented placeholder, not a client project.",
     badge: "Demo",
     disclaimer:
-      "Demonstration example — not from a client mission. To be completed according to sensor and mission. On quotation.",
-    mediaPending: "Media to be supplied",
+      "Demonstration example — not from a client mission.",
     projectsTitle: "Projects",
     projectsBadge: "Transparency",
     projectsText:
       "First projects to come. We present no client name, no project, no result, no testimonial and no statistic without a verifiable basis. This section will only be fed with real, authorised missions.",
-    projectsNote: "To be completed — no fictional project presented as real.",
     items: [
       {
         slug: "orthophoto",
         title: "Orthophoto",
-        desc: "Demonstration example — not from a client mission. Georeferenced orthomosaic — to be completed.",
+        desc: "Demonstration example — not from a client mission. Georeferenced orthomosaic.",
+        media: null,
       },
       {
         slug: "mnt",
         title: "DTM",
-        desc: "Demonstration example — not from a client mission. Digital terrain model — to be completed.",
+        desc: "Demonstration example — not from a client mission. Digital terrain model.",
+        media: null,
       },
       {
         slug: "ndvi",
         title: "NDVI",
-        desc: "Demonstration example — not from a client mission. Vegetation vigour map — to be completed.",
+        desc: "Demonstration example — not from a client mission. Vegetation vigour map.",
+        media: null,
       },
       {
         slug: "rapport",
         title: "Report",
-        desc: "Demonstration example — not from a client mission. Observation report — pricing according to the mission.",
+        desc: "Demonstration example — not from a client mission. Observation report.",
+        media: null,
       },
     ],
   },
 
   equipment: {
     eyebrow: "Equipment",
-    title: "Verified capabilities, no invented catalogue",
-    lede: "Only verified capabilities are listed. Everything else is marked to be completed — we do not speculate on models, sensors, flight time or accuracy.",
-    note: "No drone model, no sensor, no flight time, no accuracy figure and no certification is invented. On quotation, study according to the requirement.",
-    mediaPending: "Media to be supplied",
-    mediaNote:
-      "Workshop photographs, verified data sheets, certificates — to be completed. No toy-drone imagery, no 3D renders, no manned aviation.",
     groups: [
       {
         category: "Aircraft",
         items: [
-          { label: "Professional multirotors", value: "To be completed — models according to availability" },
-          { label: "Flight time", value: "To be completed" },
-          { label: "Payload", value: "To be completed" },
+          { label: "Professional multirotors", value: null },
+          { label: "Flight time", value: null },
+          { label: "Payload", value: null },
         ],
       },
       {
         category: "Sensors",
         items: [
-          { label: "RGB / Photogrammetry", value: "To be completed — sensor according to mission" },
-          { label: "Thermal", value: "To be completed" },
-          { label: "Multispectral / NDVI", value: "To be completed" },
+          { label: "RGB / Photogrammetry", value: null },
+          /* C6 — the owner answered no to `THERMAL_SENSOR` and
+             `MULTISPECTRAL_SENSOR` (2026-09-17), so thermography and agriculture
+             are not pending data, they are absent: the rows are deleted
+             rather than left with a null value. This band is withheld
+             anyway (C2) — deleting keeps it honest when it returns. */
         ],
       },
       {
         category: "Processing",
         items: [
-          { label: "Orthophoto", value: "On quotation — demonstration example" },
-          { label: "DTM / Modelling", value: "To be completed" },
-          { label: "Deliverables", value: "Pricing according to the mission" },
+          { label: "Orthophoto", value: null },
+          { label: "DTM / Modelling", value: null },
+          { label: "Deliverables", value: null },
         ],
       },
     ],
@@ -390,19 +390,23 @@ export const en: Dictionary = {
     eyebrow: "Safety & operating standards",
     title: "Air safety is not an option. It is the foundation.",
     lede: "Our operations direction applies to every mission the same rigour as manned air operations: planning, verification, supervision. No flight is improvised.",
+    /* C6 — `PILOT_CERTIFICATE` is empty, so the certified-pilot claim is
+       gone. This band's first standard read "every mission is operated by a
+       remote pilot holding a professional certification", and nothing the
+       owner supplied verifies it. The row is removed rather than reworded: a
+       substitute claim would be exactly what C2 forbids. The two standards
+       that remain are the ones the site already shows its work on — the
+       eight-step method publishes the flight plan (step 04) and the pre-flight
+       check (step 05). When the certificate is supplied, put the row back with
+       its exact reference and renumber — see README, "Launch blockers". */
     standards: [
       {
         n: "S.1",
-        label: "Certified competence",
-        detail: "Every mission is operated by a remote pilot holding a professional certification.",
-      },
-      {
-        n: "S.2",
         label: "Systematic flight plan",
         detail: "No flight is engaged without a formalised plan and prior validation of the operating conditions.",
       },
       {
-        n: "S.3",
+        n: "S.2",
         label: "Aeronautical supervision",
         detail: "The fleet is operated under aeronautical supervision: protocols, checklists and traceability on every sortie.",
       },
@@ -450,33 +454,140 @@ export const en: Dictionary = {
       },
       {
         q: "How does site monitoring work?",
-        a: "Definition of the perimeter and points of attention, flight plan and access authorisations, photo/video acquisition, then a time-stamped progress report. On quotation, pricing according to the mission.",
+        a: "Definition of the perimeter and points of attention, flight plan and access authorisations, photo/video acquisition, then a time-stamped progress report.",
       },
       {
         q: "Is the rental service for private individuals or companies?",
-        a: "The fleet is made available for one-off missions under strict operational supervision — a framework designed for professional use. Describe your project: we assess feasibility and the suitable conditions. On quotation.",
+        a: "The fleet is made available for one-off missions under strict operational supervision — a framework designed for professional use. Describe your project: we assess feasibility and the suitable conditions.",
       },
       {
         q: "How long does a maintenance operation take?",
-        a: "The duration depends on the nature of the intervention. The prior diagnostics allow us to communicate a lead time before any work. On quotation.",
+        a: "The duration depends on the nature of the intervention. The prior diagnostics allow us to communicate a lead time before any work.",
       },
       {
         q: "Do you operate throughout Algeria?",
-        a: "Based in El Tarf, commune of Aïn El Assel. For projects outside the immediate area, indicate the wilaya of the requirement: we study the logistics and answer on feasibility. Pricing according to the mission.",
+        a: "Based in El Tarf, commune of Aïn El Assel. For projects outside the immediate area, indicate the wilaya of the requirement: we study the logistics and answer on feasibility.",
       },
       {
         q: "How do I request a quote?",
-        a: "Form at the bottom of the page (name, phone, company, wilaya of the requirement, requested service, useful details) or a direct call. The more precise the context, the more accurate the quotation. On quotation.",
+        a: "Form at the bottom of the page (name, phone, company, wilaya of the requirement, requested service, useful details) or a direct call. The more precise the context, the more accurate the quotation.",
+      },
+      // V13 — four additional entries, recomposed from content already
+      // validated elsewhere (coverage points, the eight method steps, the form
+      // fields). No new capability, lead time or permit is claimed.
+      {
+        q: "Which deliverables do I receive after a surveying mission?",
+        a: "The deliverables agreed in the quotation: georeferenced orthophotos, a digital terrain model and plans according to the need. The exact content depends on the sensor used. Delivery includes archiving of the mission data.",
+      },
+      {
+        q: "What information makes a quotation more accurate?",
+        a: "The area and its surface, the expected deliverable, the deadline, site accessibility and access constraints. These are exactly the fields of the quote form: the more precise the context, the more accurate the pricing.",
+      },
+      {
+        q: "How are site access and authorisations handled?",
+        a: "The flight plan is formalised before every flight, with the regulatory checks, the site access authorisations, the weather and the briefing. No flight is started without that framing: the eight-step method applies to every mission.",
+      },
+      {
+        q: "What happens after delivery?",
+        a: "The agreed deliverables are handed over and the mission data is archived. Questions about the delivered outputs are answered on request; no follow-up is promised beyond what the quotation provides.",
       },
     ],
   },
 
   sectors: [
-    { label: "Surveying", value: "Orthophoto, DTM, photogrammetry — on quotation" },
-    { label: "Construction", value: "Site monitoring, inspection — pricing according to the mission" },
-    { label: "Maintenance", value: "Diagnostics & calibration — study according to the requirement" },
-    { label: "Agriculture", value: "NDVI & plot monitoring — demonstration example" },
+    { label: "Surveying", value: "Orthophoto, DTM, photogrammetry" },
+    { label: "Construction", value: "Site monitoring, inspection" },
+    { label: "Maintenance", value: "Diagnostics & calibration" },
+    /* C6 — the NDVI line is withdrawn with agriculture: the company flies no
+       multispectral sensor (`MULTISPECTRAL_SENSOR` = no). */
   ],
+
+  /**
+   * V13 — transparency band. FEL DRONE publishes no review, no rating, no logo
+   * and no statistic, because none is verified and the project rules forbid
+   * inventing them; the band therefore publishes the facts that CAN be checked
+   * and states plainly what is deliberately absent. Registry values are not
+   * duplicated here, and the Registre de Commerce number stays out of the
+   * marketing flow — the band links to the legal notice instead.
+   */
+  credentials: {
+    eyebrow: "Transparency",
+    title: "What we publish — and what we refuse to claim.",
+    lede: "No customer review, no rating, no logo, no statistic and no price is displayed unless it rests on a verifiable basis. Instead: the facts that can be checked — legal identity, declared activities, real contact details, published method.",
+    factsTitle: "Verifiable facts",
+    publishTitle: "Published, because it can be verified",
+    publish: [
+      "Legal identity and registered office — in the legal notice, at the bottom of the page",
+      "The declared activities of the company, as registered",
+      "Real contact details: phone line, email, WhatsApp and the Plus Code of the office",
+      "The eight-step method and the detailed workflow of every service",
+    ],
+    refuseTitle: "Not published, for lack of a verifiable basis",
+    refuse: [
+      "Customer reviews and ratings — no published collection to date",
+      "Customer or partner logos — no usage agreement",
+      "Statistics, volumes, years in activity or success rates",
+      "Displayed prices — pricing depends on the mission studied",
+      "Fleet and sensor specifications — no model, flight time or accuracy published without verified data",
+      "Certifications or approvals that have not been issued to the company",
+    ],
+    afterTitle: "After the mission",
+    after: [
+      "Hand-over of the deliverables agreed in the quotation",
+      "Archiving of the mission data",
+      "Answers to questions about the delivered outputs, on request",
+    ],
+    legalCta: "Read the legal notice",
+    note: "This section promises no result: it describes what is published and what is not. New information is added only once it is verified.",
+  },
+
+  /**
+   * V13 — assisted selection. Two questions, one orientation among the SEVEN
+   * existing poles (the mapping lives in `src/data/finder.ts`, never in the
+   * copy). The result pre-fills the quote request with the canonical French
+   * `apiValue`, so the API contract is untouched, and it is labelled indicative
+   * because the feasibility study still happens per request.
+   */
+  finder: {
+    eyebrow: "Assistant",
+    title: "Which service for which need?",
+    lede: "Two questions, one orientation. The assistant does not replace the study: it points to the pole closest to the need and pre-fills the quote request.",
+    aria: "Service selection assistant",
+    questionNeed: "What is your main need?",
+    questionContext: "Who is this need for?",
+    stepLabel: (n, total) => `Question ${n} of ${total}`,
+    pickHint: "Choose an answer",
+    needs: [
+      { id: "relever", label: "Measure or survey a site", hint: "Orthophoto, digital model, plan" },
+      { id: "chantier", label: "Monitor a construction site", hint: "Progress, visual inspection, dated images" },
+      { id: "installation", label: "Inspect an installation", hint: "Thermal contrasts, difficult access" },
+      { id: "atelier", label: "Service or repair a drone", hint: "Diagnostics, intervention, calibration" },
+      { id: "cultures", label: "Observe agricultural plots", hint: "Vegetation imaging, visual monitoring" },
+      { id: "acheter", label: "Buy equipment", hint: "Drone and accessories, chosen for the use case" },
+      { id: "louer", label: "Rent a drone for a mission", hint: "One-off availability, supervised" },
+    ],
+    contexts: [
+      { id: "company", label: "A company" },
+      { id: "institution", label: "A public body or local authority" },
+      { id: "individual", label: "A private individual" },
+      { id: "undecided", label: "Not decided yet" },
+    ],
+    resultTitle: "Recommended pole",
+    resultBody:
+      "Indicative orientation — technical and regulatory feasibility is still studied for every request.",
+    contextNote: {
+      company:
+        "For a need carried by a company, give the registered name and the wilaya: the study covers site access and the expected deliverables.",
+      institution:
+        "For a public body or a local authority, state the requesting department and the framework of the need: the quotation is prepared on study.",
+      individual:
+        "For a private individual, the request is studied the same way: describe the area and the intended use, and the answer addresses feasibility.",
+      undecided:
+        "With no context given, the request is sent as it stands: the useful questions are asked before any pricing.",
+    },
+    alsoTitle: "Worth considering too",
+    resetCta: "Start again",
+  },
 
   place: {
     addressLine1: "Cité 150 Logements B",
@@ -490,9 +601,8 @@ export const en: Dictionary = {
   contact: {
     eyebrow: "Contact & quotations",
     title: "Let's talk about your project.",
-    lede: "Quotes on study, pricing according to the mission. Form with name, phone, company, wilaya of the requirement, requested service and useful details — the request enters the FEL DRONE system.",
+    lede: "Quotes on study, according to the mission.",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
-    phoneNote: "direct line — business hours — to be completed",
     whatsappNote: "Pre-filled message according to service and wilaya",
     whatsappMessage: (service, wilaya) =>
       `Hello FEL DRONE — ${service ? `request for ${service}` : "information request"}${wilaya ? ` — wilaya ${wilaya}` : ""}`,
@@ -513,13 +623,13 @@ export const en: Dictionary = {
       servicePlaceholder: "Choose a service…",
       message: "Useful details",
       messagePlaceholder:
-        "Exact location, desired period, area, expected deliverables — what allows an accurate quotation. On quotation.",
+        "Exact location, desired period, area, expected deliverables — what allows an accurate quotation.",
       honeypot: "Do not fill in",
       required: "Fields marked",
       submit: "Send my request",
       submitting: "Sending…",
       footnote:
-        "are required. The request is recorded in the FEL DRONE system and passed to the team — used only to answer you. No claim of a sent email without server confirmation.",
+        "are required. Your request is recorded and used only to answer you.",
       options: [
         { value: "Topographie & photogrammétrie", label: "Surveying & photogrammetry" },
         { value: "Suivi & inspection de chantier", label: "Site monitoring & inspection" },
@@ -530,6 +640,26 @@ export const en: Dictionary = {
         { value: "Location", label: "Equipment rental" },
         { value: "Autre", label: "Other" },
       ],
+      // V13 — wilaya quick-fill. Optional chips only: the field stays free
+      // text, the payload is unchanged, and `value` keeps the canonical Latin
+      // spelling in every language (same principle as `apiValue`). The list is
+      // geography, not a coverage promise — the note says so.
+      wilayaQuick: {
+        label: "Quick fill",
+        note: "Optional selection — feasibility is studied for every request, whatever the wilaya given.",
+        suggestions: [
+          { label: "El Tarf", value: "El Tarf" },
+          { label: "Annaba", value: "Annaba" },
+          { label: "Guelma", value: "Guelma" },
+          { label: "Souk Ahras", value: "Souk Ahras" },
+          { label: "Skikda", value: "Skikda" },
+          { label: "Constantine", value: "Constantine" },
+          { label: "Sétif", value: "Sétif" },
+          { label: "Algiers", value: "Alger" },
+        ],
+      },
+      reassure:
+        "Answer by phone or by email — the request is used only to answer you.",
       errors: {
         nameRequired: "Please give your name.",
         nameLength: "Between 2 and 80 characters.",
@@ -560,7 +690,7 @@ export const en: Dictionary = {
       success: {
         title: "Request recorded",
         reference: "ref.",
-        body: "Your request is recorded and passed to the team. No email is claimed as sent until delivery is confirmed server-side. Urgent need? Call",
+        body: "Your request is recorded. We reply by phone or e-mail. Urgent need? Call",
         again: "Send another request",
       },
       errorSend: "Sending failed — server not confirmed. Try again or call",
@@ -587,6 +717,10 @@ export const en: Dictionary = {
       "Wholesale and retail trade in drones and accessories",
       "Rental of remotely piloted aircraft",
       "Maintenance, diagnostics and calibration",
+      /* C6 — the two services withdrawn from the offer (thermography,
+         agriculture) stay in the declared activities: this list reproduces what
+         the company declared to the trade register, not what it offers today.
+         Dropping it here would invent a legal fact. */
       "Drone service operations — surveying & photogrammetry, site monitoring & inspection, thermal imaging, agriculture",
     ],
   },
@@ -622,13 +756,21 @@ export const en: Dictionary = {
         "Describe the area, the deliverable you expect and the timeline — we answer with a proposed approach. Quoted per mission, priced on study.",
       relatedTitle: "Other services",
       backHome: "Back to home",
+      // V13 — service detail page: at-a-glance sheet, recomposed from content
+      // that is already validated (tag, priority, coverage points, steps).
+      sheetTitle: "Service sheet",
+      sheetPole: "Pole",
+      sheetPriority: "Priority",
+      sheetCoverage: "Coverage points",
+      sheetSteps: "Workflow steps",
+      faqCta: "Read the frequently asked questions",
     },
 
     services: {
       meta: {
         title: "Drone services — surveying, inspection, maintenance",
         description:
-          "FEL DRONE drone services: surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, thermography, agriculture, sales and rental. Quoted per mission.",
+          "FEL DRONE drone services: surveying and photogrammetry, site inspection and progress monitoring, maintenance and diagnostics, sales and rental. Quoted per mission.",
       },
       eyebrow: "Services",
       title: "Drone services",
@@ -726,7 +868,7 @@ export const en: Dictionary = {
       asideBody:
         "The phone is still the fastest way to scope a mission, especially when the area or the deadline needs an immediate answer.",
       asideNote:
-        "If the site's mail service is unavailable, the confirmation screen offers e-mail and phone instead — the request is never left hanging.",
+        "If the form is unavailable it says so at once and offers e-mail, WhatsApp and the phone instead — no request is left hanging.",
       backToServices: "Review the services",
     },
 
@@ -781,18 +923,19 @@ export const en: Dictionary = {
   },
 
   media: {
-    hero: "Remote pilot in operational gear controlling a professional drone in front of a wind farm",
-    control: "Hands of a remote pilot holding the controller of a professional drone, with a video-feed smartphone on the mount",
-    safety: "Professional drone and controller on the ground, prepared and checked before take-off",
+    caption: "Illustrative photo",
+    hero: "Field technician preparing a drone for take-off beside a utility truck, outdoors",
+    control: "Close-up of hands holding a drone controller with a smartphone attached, outdoors",
+    safety: "Top view of a drone and its controller laid out on a table outdoors, ready for flight",
     services: {
-      topographie: "Aerial topographic view — photogrammetric survey, demonstration example",
-      inspection: "Professional drone in flight near an urban construction site, structures and machinery in frame",
-      maintenance: "Technician repairing a drone at the workbench, precision tools in the workshop",
-      thermographie: "Drone-based thermal inspection — demonstration example",
-      agriculture: "Agricultural drone in flight over a plot — NDVI imagery, demonstration example",
-      vente: "Professional drone and its controller presented in raking light, equipment ready for delivery",
-      location: "Professional drone in take-off configuration in a field at sunrise, ready for a mission",
-      prestations: "Agricultural treatment drone in flight over a cultivated plot, reliefs in the background",
+      topographie: "Close-up of a drone in flight outdoors",
+      inspection: "Drone in flight near an urban construction site",
+      maintenance: "Man repairing a drone at a workbench with pliers, in a workshop",
+      thermographie: "Drone carrying an infrared camera, in flight above a wooded area",
+      agriculture: "Spraying drone in flight over a plot, mountains in the background",
+      vente: "Close-up of a drone and its controller on a textured surface, at sunset",
+      location: "Drone ready for take-off in a field at sunrise",
+      prestations: "Spraying drone in flight over a cultivated plot",
     },
   },
 };
