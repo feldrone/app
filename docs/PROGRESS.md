@@ -51,14 +51,14 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 ## Phase 3 — accueil et menu
 
-- [ ] Bloc « Que voulez-vous faire ? » : 5 tuiles selon section 0 (formation invisible si FORMATION=non) + téléphone + « Écrivez-nous »
-- [ ] Barre de confiance : faits déjà publiés seulement ; emplacements note Google + certification invisibles si vides
-- [ ] Deux offres (Inspection de bâtiment / Suivi de terrain) avec « Devis express » + « Être rappelé »
-- [ ] `src/data/site.ts` : logos clients, avis, bandeau annonce — composants prêts, invisibles si vides ; phrases du bloc Transparence dépendantes des données
-- [ ] Tuiles compactes en tête de Prestations / Location / Boutique / Support
-- [ ] Menu : Prestations (déroulant secteurs+prestations), Location, Boutique, Formation, Support, À propos, « Demander un devis » ; liens seulement si page active ; anciennes entrées → pied de page ; ancres `/#equipement`, `/#demonstration` conservées dans les données ; pas de sélecteur de pays
-- [ ] Accueil mobile : un bloc ajouté = un bloc remplacé/compacté (budget hauteur)
-- [ ] Gates ; commit + push + PROGRESS
+- [x] Bloc « Que voulez-vous faire ? » : 5 tuiles construites selon section 0 (`src/components/IntentTiles.tsx`) — visibles aujourd'hui : « Faire réaliser une prestation » (assistant) et « Faire réparer ou entretenir mon drone » (assistant pré-rempli `Maintenance & diagnostic drone`, notre touche) ; « Louer un drone », « Acheter du matériel » et « Me former » n'apparaissent que si la capacité est à oui ET si la route existe (`isRouteLive`) — donc formation invisible (FORMATION=non), location/boutique à l'arrivée de leurs pages (phases 6 et 7). Dessous : ligne téléphonique réelle + « Écrivez-nous » (mailto)
+- [x] Barre de confiance (`src/components/TrustBar.tsx`) : 4 faits déjà publiés ailleurs (société enregistrée + activités déclarées, devis avant mission, après la mission, coordonnées réelles), sans répéter l'ouverture (siège à El Tarf, vols supervisés, huit étapes) ; emplacements note Google et certification rendus seulement si `dict.site.googleRating` / `dict.site.certification` sont fournis (null aujourd'hui → aucun emplacement vide affiché)
+- [x] Deux offres (`src/components/Offers.tsx`) : « Inspection de bâtiment » (Photos, Modèle 3D, Plans → assistant pré-rempli `Topographie & photogrammétrie`) et « Suivi de terrain » (Inspection, Mesure de volumes → `Suivi & inspection de chantier`) ; « Devis express » ouvre l'assistant, « Être rappelé » ouvre la fenêtre de rappel avec le même service ; aucun prix, aucun délai ; une offre dont le service n'est pas publié ne s'affiche pas
+- [x] `src/data/site.ts` : dérivations `publishedAnnouncement/publishedLogos/publishedReviews/publishedRating/publishedCertification/absentProof/hasAnyProof` + `isRouteLive` + `mainNav` ; composants prêts `AnnouncementBanner` (fermable, fermeture mémorisée en session, aucun cookie), `ClientLogos`, `Reviews` — tous trois rendent `null` tant que les données sont vides ; bloc Transparence : `credentials.refuse` devenu objet à 6 clés, chaque ligne retirée dès que la donnée existe, et `lede` bascule sur `ledePartial` quand une preuve est publiée (`scripts/check-i18n.mjs` mis à jour avec commentaire, toujours 6 catégories)
+- [~] Tuiles compactes : `IntentTiles variant="compact"` construit (rangée de puces icône + titre, sans titre de section ni ligne de téléphone) — montage en tête des pages Prestations, Location, Boutique et Support à mesure que ces pages sont créées (phases 4, 6, 7, 5)
+- [x] Menu : `mainNav()` (Prestations, Location, Boutique, Formation, Support, À propos) dérivé du routeur et de la section 0 — aujourd'hui Prestations (déroulant des pages service, pointe sur `/services` jusqu'à `/prestations` en phase 4) et À propos, puis « Demander un devis » (assistant) ; le sélecteur de langue reste, aucun sélecteur de pays ; les entrées sorties du menu (Expertise, Services, Méthode, Démonstration, Équipement, Sécurité, FAQ, Contact) restent au plan du site du pied de page, dédupliquées, toujours filtrées par `visibleNavLinks` ; `/#equipement` et `/#demonstration` conservés dans les données ; espion de défilement retiré de l'en-tête (plus aucune entrée à ancre dans le menu)
+- [x] Accueil mobile : les trois nouveaux blocs sont payés par la compactage de l'index des services (`<Services compact />`) — photo, liste de puces et méthode dépliée retirées de l'accueil (elles restent sur `/services` et sur chaque page service, rien n'est supprimé du site), ligne de couverture et deux actions conservées, paddings resserrés ; l'ordre devient héros → annonce → tuiles → confiance → offres → logos → avis → services → méthode → transparence → contact
+- [x] Gates ; commit + push + PROGRESS — `8812816` (site.ts + dictionnaires + transparence dérivée), `8aeb54f` (blocs accueil), `3ef146e` (menu + pied de page) ; typecheck ✓, check:i18n ✓, brand:check ✓, test:api ✓ ALL PASSED, build ✓ 637,92 kB (gzip 197,77 kB)
 
 ## Phase 4 — prestations, tarifs, couverture
 
@@ -152,7 +152,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | ProjectWizard + types API | Fait | API 10 types testée (`18be3ff`) ; wizard 8 étapes + modale rappel + `/devis` intégré + CTA câblés (`ccf7a26`, `fd242d0`) ; i18n FR/EN/AR (`296ccc8`) ; étape mot de passe invisible sans clés Supabase |
 | `/donnees-personnelles` | Fait | page factuelle FR/EN/AR + sitemap (`7af1833`) |
 | `/admin` | Fait | registre privé : jeton Bearer, filtres type/statut, recherche, détail, PATCH statut, CSV neutralisé ; absent du sitemap, noindex (`bd9d1b5`) |
-| Tuiles accueil + menu | Manquant → phase 3 | — |
+| Tuiles accueil + menu | Fait | tuiles/barre/offres/preuves sociales (`8aeb54f`) ; menu dérivé du routeur (`3ef146e`) ; tuiles compactes prêtes, à monter sur les pages des phases 4–7 |
 | Prestations/secteurs, prices, guide, zones | Manquant → phase 4 | — |
 | `/support` | Manquant → phase 5 | — |
 | Location (fleet vide) | Manquant → phase 6 | — |
