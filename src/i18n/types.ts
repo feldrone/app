@@ -507,5 +507,33 @@ export type Dictionary = {
     backToTop: string;
   };
 
+  wizard: {
+    title: string; close: string;
+    step: (n: number, total: number) => string;
+    next: string; back: string; cancel: string; submit: string;
+    t1: string; t2: string; t3: string; t4: string; t5: string; t6: string; t7: string; t8: string;
+    serviceLabel: string;
+    projectNamePh: string; projectNameErr: string;
+    place: string; placePh: string; placeErr: string; placeMaint: string;
+    timingPh: string; timingErr: string;
+    descPh: string; descErr: string; descMaint: string;
+    counter: (n: number, max: number) => string;
+    budgetErr: string;
+    budgets: { moins30k: string; k30_60: string; k60_150: string; plus150k: string; unknown: string };
+    emailPh: string; emailErr: string; emailRequired: string;
+    password: string; passwordHint: string; passwordErr: string;
+    clientType: string; particulier: string; entreprise: string;
+    company: string; companyPh: string; companyErr: string;
+    taxId: string; taxIdPh: string;
+    firstName: string; lastName: string; nameErr: string;
+    phone: string; phonePh: string; phoneErr: string; wilayaErr: string;
+    consent: string; consentLink: string; consentError: string;
+    recapTitle: string; recapEdit: string;
+    successTitle: string; successRef: (r: string) => string; successClose: string;
+    errorTitle: string; errorBody: string; fallbackEmail: string; fallbackWhatsapp: string;
+    draftNote: string;
+    callback: { title: string; slot: string; matin: string; apresMidi: string; service: string; submit: string; success: string; slotErr: string };
+  };
+
   media: MediaAlts;
 };
