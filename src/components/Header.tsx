@@ -8,7 +8,7 @@ import { Link, useRouter } from "../router";
 import { PATHS, publishedServicePages, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import { cn } from "../utils/cn";
-import { visibleNavLinks } from "../data/sections";
+import { mainNav } from "../data/site";
 
 /**
  * Corporate header: fixed rail with a stable height (--header-h), quiet
@@ -32,30 +32,20 @@ import { visibleNavLinks } from "../data/sections";
  * the full rail only fits from xl (1280 px), so below that the burger + sheet
  * takes over while the language selector stays visible in the header from lg.
  */
-/**
- * A nav href's own route. `"/#methode"` → `"/"`, `"/a-propos#expertise"` →
- * `"/a-propos"`. C4 moved three anchored bands off the landing page, so a hash
- * no longer implies home — the spy and the active state both need the path.
- */
-const pathOf = (href: string) => {
-  const path = href.includes("#") ? href.slice(0, href.indexOf("#")) : href;
-  return path === "" ? PATHS.home : path;
-};
-
-/** The spy stores bare DOM ids (`"#expertise"`); the nav writes a path in front. */
-const hashOf = (href: string) => href.slice(href.indexOf("#"));
-
 export default function Header() {
   const dict = useDict();
-  /* C2 — a link to a section that has no content is not a link: the rail, the
-     sheet, the footer and the scroll-spy all read this filtered list, so an
-     entry can never outlive its section (and comes back with it). */
-  const navLinks = visibleNavLinks(dict);
+  /* Phase 3 — the rail carries the main menu only: Prestations, Location,
+     Boutique, Formation, Support, À propos. `mainNav()` derives it from the
+     route table and from section 0, so an entry can never point at a page that
+     does not exist, and it appears by itself the day its route is added. The
+     anchored entries (méthode, démonstration, équipement, expertise, sécurité,
+     FAQ, contact) keep working from the footer's sitemap. */
+  const navLinks = mainNav(dict);
+  const prestationsHref = navLinks.find((link) => link.key === "prestations")?.href ?? PATHS.services;
   const { path, isActive } = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [activeAnchor, setActiveAnchor] = useState<string>("");
   const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -64,47 +54,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Scroll-spy — meaningful on whichever route carries the anchored bands.
-  // The observer watches the anchor entries of the nav and re-registers when
-  // the visitor moves between routes.
-  useEffect(() => {
-    /* C4 — expertise and safety moved to `/a-propos` and the FAQ to
-       `/contact`, so a nav hash is only observable on the route that carries
-       it. Filtering by each link's own path keeps B3's rule intact (exactly
-       one marked entry) on every page instead of only on `/`. */
-    const hashes = navLinks
-      .filter((link) => link.href.includes("#") && pathOf(link.href) === path)
-      .map((link) => hashOf(link.href));
-    if (hashes.length === 0) {
-      setActiveAnchor("");
-      return;
-    }
-    const targets = hashes
-      .map((hash) => document.querySelector(hash))
-      .filter((el): el is Element => Boolean(el));
-    if (targets.length === 0) return;
-    // B3: track the whole visible set and mark the topmost one in nav order.
-    // Two faults fixed here: entries used to be applied in callback order, so
-    // the last entry of a batch won regardless of where it sits on the page;
-    // and nothing ever cleared the state, so scrolling back to the top left
-    // the last section marked. "None marked at the top" needs both.
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = `#${entry.target.id}`;
-          if (entry.isIntersecting) visible.add(id);
-          else visible.delete(id);
-        }
-        const next = hashes.find((hash) => visible.has(hash)) ?? "";
-        setActiveAnchor((prev) => (prev === next ? prev : next));
-      },
-      { rootMargin: "-40% 0px -50% 0px" },
-    );
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
-  }, [dict, path]);
 
   // Body scroll lock + Escape-to-close for the mobile sheet.
   useEffect(() => {
@@ -143,37 +92,11 @@ export default function Header() {
     setOpen(false);
   }, [path, dict.locale.tag]);
 
-  /**
-   * B3: one rule for the rail and the sheet. A link carrying a hash points at a
-   * section of the landing page, so its active state comes from the scroll-spy
-   * above — never from route matching, which strips the hash and therefore used
-   * to report all six sections as active at once. A link without a hash is a
-   * real route and is matched by the router.
-   *
-   * `aria-current` uses the token that fits what is current: "page" for a route,
-   * "location" for the section the visitor is reading.
-   */
-  const isRouteLink = (href: string) => !href.includes("#");
-  // Comparing a nav href whole against the spy's bare DOM id never matched,
-  // which is why every section link used to fall back to route matching and
-  // all six lit up together. C4 adds the route half of the comparison: the
-  // anchored bands now live on three different pages.
-  const navActive = (href: string) => {
-    if (!isRouteLink(href)) return path === pathOf(href) && activeAnchor === hashOf(href);
-    if (href === PATHS.home || !isActive(href)) return false;
-    /* C4 — `/a-propos` now appears in the rail three times (twice as an anchor,
-       once as the route) and `/contact` twice. B3's rule is that exactly one
-       entry is marked, so the route entry yields to the section the visitor is
-       actually reading instead of lighting up beside it. */
-    const readingSection = navLinks.some(
-      (link) => link.href.includes("#") && pathOf(link.href) === href && hashOf(link.href) === activeAnchor,
-    );
-    return !readingSection;
-  };
-  const navCurrent = (href: string): "page" | "location" | undefined => {
-    if (!navActive(href)) return undefined;
-    return isRouteLink(href) ? "page" : "location";
-  };
+  /* B3 kept, simplified: the rail and the sheet mark exactly one entry, and
+     since phase 3 every entry is a real route (the anchored ones live in the
+     footer), route matching is the whole rule — no scroll-spy, no hash. */
+  const navActive = (href: string) => href !== PATHS.home && isActive(href);
+  const navCurrent = (href: string): "page" | undefined => (navActive(href) ? "page" : undefined);
 
   /* C6 — the dropdown offers only the services that can be performed. */
   const serviceItems = publishedServicePages().map((page) => ({
@@ -188,19 +111,19 @@ export default function Header() {
         aria-expanded={servicesOpen}
         aria-haspopup="true"
         aria-controls="services-menu"
-        aria-current={isActive(PATHS.services) ? "page" : undefined}
+        aria-current={isActive(prestationsHref) ? "page" : undefined}
         onClick={() => setServicesOpen((v) => !v)}
         className={cn(
           "relative inline-flex items-center gap-1.5 py-1 text-[13px] font-medium tracking-wide transition-colors hover:text-navy-900",
-          isActive(PATHS.services) ? "text-navy-900" : "text-ink-soft",
+          isActive(prestationsHref) ? "text-navy-900" : "text-ink-soft",
         )}
       >
-        {dict.nav.links.find((l) => l.href === PATHS.services)?.label ?? dict.routes.common.services}
+        {dict.nav.main.prestations}
         <ChevronDown size={13} className={cn("transition-transform duration-200", servicesOpen && "rotate-180")} aria-hidden="true" />
         <span
           className={cn(
             "absolute right-0 -bottom-0.5 left-0 h-px origin-left scale-x-0 bg-signal-600 transition-transform duration-300 rtl:origin-right",
-            isActive(PATHS.services) && "scale-x-100",
+            isActive(prestationsHref) && "scale-x-100",
           )}
           aria-hidden="true"
         />
@@ -252,7 +175,7 @@ export default function Header() {
     >
       <nav aria-label={dict.nav.mobileAria} className="sheet-scroll flex flex-col overflow-y-auto px-6 pt-2">
         {navLinks.map((link) => (
-          <div key={link.href}>
+          <div key={link.key}>
             <Link
               to={link.href}
               onClick={() => setOpen(false)}
@@ -267,7 +190,7 @@ export default function Header() {
             >
               {link.label}
             </Link>
-            {link.href === PATHS.services && (
+            {link.key === "prestations" && (
               <ul className="border-b border-line bg-paper/60">
                 {serviceItems.map((item) => (
                   <li key={item.to}>
@@ -331,14 +254,11 @@ export default function Header() {
 
           <nav aria-label={dict.nav.aria} className="hidden items-center gap-4 xl:flex 2xl:gap-8">
             {navLinks.map((link) => {
-              if (link.href === PATHS.services) return <div key={link.href}>{servicesMenu}</div>;
-              // B3: `routeLink` used to also accept any href starting with "/",
-              // which is every section anchor written as `/#section` — so all
-              // six went through isActive() and all six read as active.
+              if (link.key === "prestations") return <div key={link.key}>{servicesMenu}</div>;
               const current = navActive(link.href);
               return (
                 <Link
-                  key={link.href}
+                  key={link.key}
                   to={link.href}
                   aria-current={navCurrent(link.href)}
                   className={cn(

@@ -4,6 +4,7 @@ import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
 import { visibleNavLinks } from "../data/sections";
+import { mainNav } from "../data/site";
 import Logo from "./Logo";
 
 /**
@@ -23,7 +24,16 @@ import Logo from "./Logo";
  * are gone (sentence case, semibold, 12.5px).
  */
 export default function Footer() {
+  /* Phase 3 — the footer is the sitemap: the main-menu entries first, then the
+     entries that left the rail (section anchors, FAQ, contact). Deduplicated by
+     href, and still filtered by `visibleNavLinks`, so an anchor whose section
+     carries no content is not a link — `/#equipement` and `/#demonstration`
+     stay in the dictionaries and come back with their data. */
   const dict = useDict();
+  const footerLinks = [
+    ...mainNav(dict).map((entry) => ({ href: entry.href, label: entry.label })),
+    ...visibleNavLinks(dict),
+  ].filter((link, index, all) => all.findIndex((candidate) => candidate.href === link.href) === index);
   const t = dict.footer;
 
   return (
@@ -45,7 +55,7 @@ export default function Footer() {
               {t.sitemap}
             </p>
             <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
-              {visibleNavLinks(dict).map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className="text-[13.5px] transition-colors hover:text-white">
                     {link.label}

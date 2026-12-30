@@ -15,7 +15,8 @@
  * true, and stops being true by itself the day the data is filled in.
  */
 import type { Dictionary } from "../i18n/types";
-import { matchRoute } from "../router/routes";
+import { FEATURES } from "./features";
+import { PATHS, matchRoute } from "../router/routes";
 
 /**
  * A page is "live" when the router resolves its path to a real view. This is
@@ -87,3 +88,43 @@ export const absentProof = (dict: Dictionary): AbsentProof => ({
 /** True as soon as one category of proof is published somewhere on the site. */
 export const hasAnyProof = (dict: Dictionary): boolean =>
   Object.values(absentProof(dict)).some((absent) => !absent);
+
+/* ------------------------------------------------------------------ */
+/* Main menu (phase 3)                                                 */
+/* ------------------------------------------------------------------ */
+
+export type MainNavEntry = { key: string; label: string; href: string };
+
+/**
+ * The main menu: Prestations, Location, Boutique, Formation, Support, À propos.
+ *
+ * An entry exists only when its page is live, and the capability entries also
+ * obey section 0 — so today the rail carries "Prestations" (pointing at the
+ * catalogue that exists, `/services`, until `/prestations` arrives in phase 4)
+ * and "À propos". Nothing has to be switched on later: adding the route to
+ * `src/router/routes.ts` makes the entry appear by itself.
+ */
+export const mainNav = (dict: Dictionary): MainNavEntry[] => {
+  const labels = dict.nav.main;
+  const prestations = isRouteLive("/prestations")
+    ? "/prestations"
+    : isRouteLive(PATHS.services)
+      ? PATHS.services
+      : null;
+
+  const entries: (MainNavEntry | null)[] = [
+    prestations ? { key: "prestations", label: labels.prestations, href: prestations } : null,
+    FEATURES.LOCATION && isRouteLive("/location")
+      ? { key: "location", label: labels.location, href: "/location" }
+      : null,
+    FEATURES.BOUTIQUE && isRouteLive("/boutique")
+      ? { key: "boutique", label: labels.boutique, href: "/boutique" }
+      : null,
+    FEATURES.FORMATION && isRouteLive("/formation")
+      ? { key: "formation", label: labels.formation, href: "/formation" }
+      : null,
+    isRouteLive("/support") ? { key: "support", label: labels.support, href: "/support" } : null,
+    isRouteLive(PATHS.about) ? { key: "about", label: labels.about, href: PATHS.about } : null,
+  ];
+  return entries.filter((entry): entry is MainNavEntry => entry !== null);
+};

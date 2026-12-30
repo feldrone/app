@@ -201,6 +201,17 @@ export const en: Dictionary = {
       { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
     ],
+    /* Phase 3 — the main menu. An entry appears only when its page is live
+       (`mainNav()` in src/data/site.ts); the other current entries (section
+       anchors, FAQ, contact) stay in the footer. */
+    main: {
+      prestations: "Services",
+      location: "Rental",
+      boutique: "Shop",
+      formation: "Training",
+      support: "Support",
+      about: "About",
+    },
     cta: "Request a quote",
     skip: "Skip to main content",
     logoHome: "FEL DRONE — back to top of page",

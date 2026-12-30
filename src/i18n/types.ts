@@ -351,6 +351,15 @@ export type Dictionary = {
     aria: string;
     mobileAria: string;
     links: NavLink[];
+    /** Phase 3 — the main menu, gated on the route table (see `data/site.ts`). */
+    main: {
+      prestations: string;
+      location: string;
+      boutique: string;
+      formation: string;
+      support: string;
+      about: string;
+    };
     cta: string;
     skip: string;
     logoHome: string;

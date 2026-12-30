@@ -206,6 +206,17 @@ export const ar: Dictionary = {
       { href: "/contact#faq", label: "أسئلة شائعة" },
       { href: "/contact", label: "اتصل بنا" },
     ],
+    /* المرحلة 3 — القائمة الرئيسية. لا يظهر الرابط إلا إذا كانت صفحته قائمة
+       (`mainNav()` في src/data/site.ts)؛ وتبقى الروابط الأخرى (أقسام الصفحة،
+       الأسئلة، الاتصال) في تذييل الموقع. */
+    main: {
+      prestations: "الخدمات",
+      location: "الإيجار",
+      boutique: "المتجر",
+      formation: "التكوين",
+      support: "الدعم",
+      about: "من نحن",
+    },
     cta: "طلب عرض سعر",
     skip: "الانتقال إلى المحتوى الرئيسي",
     logoHome: "FEL DRONE — العودة إلى أعلى الصفحة",

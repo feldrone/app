@@ -215,6 +215,17 @@ export const fr: Dictionary = {
       { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
     ],
+    /* Phase 3 — le menu principal. Une entrée n'apparaît que si sa page est
+       active (`mainNav()` dans src/data/site.ts) ; les autres entrées actuelles
+       (ancres de sections, FAQ, contact) restent dans le pied de page. */
+    main: {
+      prestations: "Prestations",
+      location: "Location",
+      boutique: "Boutique",
+      formation: "Formation",
+      support: "Support",
+      about: "À propos",
+    },
     cta: "Demander un devis",
     skip: "Aller au contenu principal",
     logoHome: "FEL DRONE — retour en haut de page",
