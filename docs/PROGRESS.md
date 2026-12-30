@@ -43,11 +43,11 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 ## Phase 2 — `/admin`
 
-- [ ] Page `/admin` : aucun lien sur le site, noindex, saisie ADMIN_TOKEN (sessionStorage, Bearer)
-- [ ] Liste + recherche + filtres type/statut ; détail ; changement de statut via PATCH existant
-- [ ] Export CSV avec neutralisation `= + - @`
-- [ ] Messages clairs 401 / 429 / 503
-- [ ] Gates ; commit + push + PROGRESS
+- [x] Page `/admin` : aucun lien sur le site (aucun menu, aucun pied de page, absent de `allPaths()` donc absent du sitemap), `noindex` via `usePageMeta`, jeton saisi puis gardé dans `sessionStorage` (`fel-drone:admin-token`) et envoyé en `Authorization: Bearer` — jamais en query string. Vérifié en direct : `?token=` → 401, jeton faux → 401, sans jeton → 401
+- [x] Liste + recherche locale + filtres type/statut (paramètres serveur `?type=&status=`) ; fiche détail (tous les champs présents, libellés traduits, budget et créneau traduits) ; changement de statut par `PATCH /api/quote-requests` existant. Correction serveur associée : les filtres sont appliqués AVANT la limite (`ADMIN_SCAN_LIMIT = 500`), sinon `?limit=1&type=callback` répondait « 0 demande » — 2 tests ajoutés, `npm run test:api` vert ; essai en direct : PATCH → `scheduled` persisté avec `updatedAt`, puis `?status=scheduled` → 1 résultat
+- [x] Export CSV construit dans le navigateur (BOM UTF-8, séparateur point-virgule non : virgule standard, cellules entre guillemets) ; toute cellule commençant par `=`, `+`, `-`, `@`, tabulation ou retour chariot est préfixée par une apostrophe ; en-têtes = noms de champs bruts (artefact de données, stable quelle que soit la langue) ; nom de fichier `fel-drone-demandes-AAAA-MM-JJ.csv`
+- [x] Messages clairs 401 (jeton refusé + bouton « Quitter »), 429 (trop de tentatives, 15 minutes), 503 (stockage injoignable : rien n'est affiché, pas de registre « vide »), réseau/autre (serveur muet) — textes FR/EN/AR dans `routes.admin`
+- [x] Gates ; commit + push + PROGRESS — `1c96f0b` (i18n admin), `89de7f4` (correction API + tests), `bd9d1b5` (page `/admin`) ; typecheck ✓, check:i18n ✓, test:api ✓ ALL PASSED, build ✓ 617,00 kB (gzip 193,04 kB)
 
 ## Phase 3 — accueil et menu
 
@@ -151,7 +151,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | `src/data/features.ts` | Fait | réponses section 0 + date 2026-12-30 ; `OWNER_SENSOR_INPUTS` en dérive |
 | ProjectWizard + types API | Fait | API 10 types testée (`18be3ff`) ; wizard 8 étapes + modale rappel + `/devis` intégré + CTA câblés (`ccf7a26`, `fd242d0`) ; i18n FR/EN/AR (`296ccc8`) ; étape mot de passe invisible sans clés Supabase |
 | `/donnees-personnelles` | Fait | page factuelle FR/EN/AR + sitemap (`7af1833`) |
-| `/admin` | Manquant → phase 2 | — |
+| `/admin` | Fait | registre privé : jeton Bearer, filtres type/statut, recherche, détail, PATCH statut, CSV neutralisé ; absent du sitemap, noindex (`bd9d1b5`) |
 | Tuiles accueil + menu | Manquant → phase 3 | — |
 | Prestations/secteurs, prices, guide, zones | Manquant → phase 4 | — |
 | `/support` | Manquant → phase 5 | — |
