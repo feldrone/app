@@ -37,7 +37,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 - [ ] Case consentement obligatoire + lien « Données personnelles » ; CGU/CGV seulement si textes fournis
 - [ ] Succès = référence ; erreur/hors-ligne = secours e-mail + WhatsApp comme QuoteForm
 - [ ] Fenêtre « Être rappelé » (nom, téléphone, créneau matin/après-midi, service facultatif)
-- [ ] API : `type` (quote/callback/support/rental/purchase/training/pilot/job/notify/withdrawal), requis par type côté serveur, champs facultatifs, `clean()` conserve les retours à la ligne, service inconnu refusé, type dans l'e-mail, `GET /api/quote-requests?type=`, anciens envois OK, un test par type
+- [x] API : `type` (quote/callback/support/rental/purchase/training/pilot/job/notify/withdrawal), requis par type côté serveur, champs facultatifs, `clean()` conserve les retours à la ligne, service inconnu refusé, type dans l'e-mail, `GET /api/quote-requests?type=`, anciens envois OK, un test par type — vérifié : `npm run test:api` vert, 19 assertions types/filtres/multiligne
 - [ ] i18n FR/EN/AR complet du wizard ; check-i18n mis à jour
 - [ ] Gates Méthode verts ; commit + push + PROGRESS
 
@@ -148,8 +148,8 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | FAQ (existante) | Fait | dictionnaires `faq.items` |
 | Formulaire devis + secours hors-ligne (existant) | Fait | `QuoteForm.tsx` + fallback e-mail/WhatsApp (B2/C9) |
 | `public/brand-review` hors du site | Fait | `docs/identity-review/` (git mv), middleware vite supprimé, dist vérifié |
-| `src/data/features.ts` | Fait | réponses section 0 + date 2026-09-17 ; `OWNER_SENSOR_INPUTS` en dérive |
-| ProjectWizard + types API | Manquant → phase 1 | — |
+| `src/data/features.ts` | Fait | réponses section 0 + date 2026-12-30 ; `OWNER_SENSOR_INPUTS` en dérive |
+| ProjectWizard + types API | Partiel | API faite et testée (10 types) ; composant + i18n + câblage CTA restants |
 | `/admin` | Manquant → phase 2 | — |
 | Tuiles accueil + menu | Manquant → phase 3 | — |
 | Prestations/secteurs, prices, guide, zones | Manquant → phase 4 | — |

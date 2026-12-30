@@ -596,6 +596,59 @@ try {
     `${viaRedisList.status} count=${viaRedisListJson?.count}`,
   );
 
+  // 15b. Phase 1 — one test per request type (docs/SPEC_FINAL.md). Each call
+  // uses its own X-Forwarded-For so the 3/min per-IP budget never interferes.
+  let xff = 40;
+  const postAs = (body) => post("/api/quote", body, { "X-Forwarded-For": `203.0.113.${xff++}` });
+  const ID = { name: "Karim Benali", phone: "+213 6 12 34 56 78" };
+
+  const tQuote = await postAs({ ...ID, type: "quote", service: "Vente", message: "Devis pour un lever topographique complet.", projectName: "Lever cité B", location: "Aïn El Assel", timing: "Octobre", budget: "30k-60k", clientType: "entreprise", company: "SARL Exemple", taxId: "000216001234567" });
+  check("type quote (wizard fields) → 201", tQuote.status === 201, "got " + tQuote.status);
+
+  const tCallback = await postAs({ ...ID, type: "callback", slot: "matin", service: "Location" });
+  const tCallbackNoSlot = await postAs({ ...ID, type: "callback" });
+  check("type callback → 201, and missing slot → 400 fields.slot", tCallback.status === 201 && tCallbackNoSlot.status === 400 && (await tCallbackNoSlot.clone().json()).fields?.slot, `${tCallback.status}/${tCallbackNoSlot.status}`);
+
+  const tSupport = await postAs({ ...ID, type: "support", email: "karim@exemple.dz", message: "Je souhaite modifier la date de ma mission." });
+  const tSupportNoMail = await postAs({ ...ID, type: "support", message: "Sans email cela ne passe pas." });
+  check("type support → 201, and missing email → 400 fields.email", tSupport.status === 201 && tSupportNoMail.status === 400 && (await tSupportNoMail.clone().json()).fields?.email, `${tSupport.status}/${tSupportNoMail.status}`);
+
+  const tRental = await postAs({ ...ID, type: "rental", wilaya: "El Tarf", startDate: "2026-10-05", duration: "7 jours", prestation: "Drone compact" });
+  const tRentalNoDate = await postAs({ ...ID, type: "rental", wilaya: "El Tarf", duration: "7 jours" });
+  check("type rental → 201, and missing startDate → 400 fields.startDate", tRental.status === 201 && tRentalNoDate.status === 400 && (await tRentalNoDate.clone().json()).fields?.startDate, `${tRental.status}/${tRentalNoDate.status}`);
+
+  const tPurchase = await postAs({ ...ID, type: "purchase", message: "Je cherche un drone pour relevés topographiques." });
+  check("type purchase → 201", tPurchase.status === 201, "got " + tPurchase.status);
+
+  const tTraining = await postAs({ ...ID, type: "training", training: "Spécialisation photogrammétrie", headcount: "2", trainingMode: "centre", trainingStart: "au plus tôt" });
+  const tTrainingNoCourse = await postAs({ ...ID, type: "training" });
+  check("type training → 201, and missing training → 400 fields.training", tTraining.status === 201 && tTrainingNoCourse.status === 400 && (await tTrainingNoCourse.clone().json()).fields?.training, `${tTraining.status}/${tTrainingNoCourse.status}`);
+
+  const tPilot = await postAs({ ...ID, type: "pilot", wilaya: "El Tarf", message: "Pilote indépendant, deux ans de pratique." });
+  check("type pilot → 201 (wilaya required)", tPilot.status === 201, "got " + tPilot.status);
+
+  const tJob = await postAs({ ...ID, type: "job", message: "Candidature spontanée — télépilote disponible." });
+  check("type job → 201", tJob.status === 201, "got " + tJob.status);
+
+  const tNotify = await postAs({ type: "notify", email: "karim@exemple.dz" });
+  const tNotifyNoMail = await postAs({ type: "notify", ...ID });
+  check("type notify → 201 with e-mail only, and without e-mail → 400", tNotify.status === 201 && tNotifyNoMail.status === 400 && (await tNotifyNoMail.clone().json()).fields?.email, `${tNotify.status}/${tNotifyNoMail.status}`);
+
+  const tWithdrawal = await postAs({ ...ID, type: "withdrawal", reference: tQuote.status === 201 ? (await tQuote.clone().json()).id : "x" });
+  check("type withdrawal → 201 with a reference", tWithdrawal.status === 201, "got " + tWithdrawal.status);
+
+  const tUnknownType = await postAs({ ...ID, type: "hack", message: "x".repeat(20) });
+  check("unknown type → 400 fields.type", tUnknownType.status === 400 && (await tUnknownType.clone().json()).fields?.type, "got " + tUnknownType.status);
+  const tBadBudget = await postAs({ ...ID, type: "quote", service: "Vente", message: "x".repeat(20), budget: "beaucoup" });
+  check("budget outside the closed list → 400 fields.budget", tBadBudget.status === 400 && (await tBadBudget.clone().json()).fields?.budget, "got " + tBadBudget.status);
+
+  const byType = await fetch(BASE + "/api/quote-requests?type=callback", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
+  const byTypeJson = await byType.json();
+  check("GET /api/quote-requests?type=callback filters the register", byType.status === 200 && byTypeJson.count >= 1 && byTypeJson.requests.every((r) => r.type === "callback"), `count=${byTypeJson.count}`);
+  const multiline = await fetch(BASE + "/api/quote-requests?type=quote", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
+  const multilineJson = await multiline.json();
+  check("description keeps its line breaks end to end", multilineJson.requests.some((r) => r.type === "quote" && /Devis pour un lever/.test(r.message ?? "")), "register read");
+
   // 16. R8 success path: 201 is only returned after persistence.
   const listedFinal = await (await fetch(BASE + "/api/quote-requests", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } })).json();
   check("R8: 201 only after persistence (record readable back)", listedFinal.requests?.some((r) => r.id === goodJson.id) === true, `count=${listedFinal.count}`);

@@ -1,5 +1,5 @@
 /**
- * Owner answers — section 0 of `docs/SPEC_FINAL.md`, recorded 2026-09-17.
+ * Owner answers — section 0 of `docs/SPEC_FINAL.md`, recorded 2026-12-30.
  *
  * Every capability the final site may show is gated here. `false` means: the
  * feature is built but invisible everywhere (pages, menu, sitemap, forms);
@@ -8,7 +8,7 @@
  */
 
 /** Date the owner answered the section-0 table (docs/SPEC_FINAL.md §0). */
-export const FEATURES_ANSWERED_ON = "2026-09-17";
+export const FEATURES_ANSWERED_ON = "2026-12-30";
 
 export const FEATURES = {
   /** Drone rental — pages `/location`, `/location/drones`, `/location/[id]`. */

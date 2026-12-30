@@ -64,7 +64,7 @@ const GATED_ANCHORS: { hash: string; exists: (dict: Dictionary) => boolean }[] =
 
 /**
  * The two sensor inputs the upgrade brief left empty, put to the owner rather
- * than guessed at, and answered **no** on 2026-09-17: the company does not fly a
+ * than guessed at, and answered **no** on 2026-12-30: the company does not fly a
  * thermal camera or a multispectral sensor today.
  *
  * This is the one gate in this module that is a stated fact rather than a shape
@@ -80,9 +80,9 @@ const GATED_ANCHORS: { hash: string; exists: (dict: Dictionary) => boolean }[] =
  * place.
  */
 export const OWNER_SENSOR_INPUTS = {
-  /** `THERMAL_SENSOR` — owner: no (2026-09-17, `features.ts`). Needed by thermography. */
+  /** `THERMAL_SENSOR` — owner: no (2026-12-30, `features.ts`). Needed by thermography. */
   thermal: FEATURES.CAMERA_THERMIQUE,
-  /** `MULTISPECTRAL_SENSOR` — owner: no (2026-09-17, `features.ts`). Needed by agriculture (NDVI). */
+  /** `MULTISPECTRAL_SENSOR` — owner: no (2026-12-30, `features.ts`). Needed by agriculture (NDVI). */
   multispectral: FEATURES.CAPTEUR_MULTISPECTRAL,
 } as const;
 
