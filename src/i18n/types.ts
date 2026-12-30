@@ -266,6 +266,46 @@ export type RoutesCopy = {
     ctaTitle: string;
     ctaBody: string;
   };
+  prestations: { meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    sectorsTitle: string;
+    pricesTitle: string;
+    pricesFrom: string;
+    coverageTitle: string;
+    coverageLede: string;
+    coverageLink: string;
+  };
+  prestation: {
+    metaDescription: (sector: string) => string;
+    order: string;
+    featuredTitle: string;
+    allTitle: string;
+    sectorsAria: string;
+    backToAll: string;
+    questionTitle: string;
+    questionCta: string;
+  };
+  guide: { meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    stepsTitle: string;
+    steps: { title: string; body: string }[];
+    gridTitle: string;
+    types: Record<string, string>;
+    order: string;
+  };
+  zone: {
+    metaDescription: (wilaya: string) => string;
+    titleFor: (wilaya: string) => string;
+    ledeFor: (wilaya: string) => string;
+    servicesTitle: string;
+    questionTitle: string;
+    questionCta: string;
+    backToCoverage: string;
+  };
   data: { meta: MetaCopy;
     eyebrow: string;
     title: string;
@@ -663,6 +703,20 @@ export type Dictionary = {
     expressCta: string;
     callbackCta: string;
     items: { id: string; title: string; deliverables: string[]; service: string }[];
+  };
+
+  /**
+   * Phase 4 — the sector catalogue. Keys are the ids declared in
+   * `src/data/prestations.ts`; an id with no label here fails the i18n check,
+   * so the data file and the three dictionaries cannot drift apart silently.
+   */
+  prestations: {
+    sectors: Record<string, { name: string; lede: string }>;
+    categories: Record<string, string>;
+    items: Record<string, string>;
+    /** "À partir de" lines — one label per planned entry (phase 4). */
+    priceEntries: Record<string, string>;
+    priceAudiences: Record<string, string>;
   };
 
   media: MediaAlts;
