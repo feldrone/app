@@ -383,7 +383,7 @@ export const fr: Dictionary = {
         items: [
           { label: "RGB / Photogrammétrie", value: null },
           /* C6 — the owner answered no to `THERMAL_SENSOR` and
-             `MULTISPECTRAL_SENSOR` (2026-09-17), so la thermographie and l'agriculture
+             `MULTISPECTRAL_SENSOR` (2026-12-30), so la thermographie and l'agriculture
              are not pending data, they are absent: the rows are deleted
              rather than left with a null value. This band is withheld
              anyway (C2) — deleting keeps it honest when it returns. */

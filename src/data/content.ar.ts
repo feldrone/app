@@ -374,7 +374,7 @@ export const ar: Dictionary = {
         items: [
           { label: "RGB / القياس التصويري", value: null },
           /* C6 — the owner answered no to `THERMAL_SENSOR` and
-             `MULTISPECTRAL_SENSOR` (2026-09-17), so التصوير الحراري and الفلاحة
+             `MULTISPECTRAL_SENSOR` (2026-12-30), so التصوير الحراري and الفلاحة
              are not pending data, they are absent: the rows are deleted
              rather than left with a null value. This band is withheld
              anyway (C2) — deleting keeps it honest when it returns. */
