@@ -26,20 +26,20 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 - [x] `npm ci` + contrôles Méthode : résultat de départ noté ci-dessous
 - [x] Tableau Fait/Partiel/Manquant initial dans ce fichier
 - [x] `src/data/features.ts` créé (réponses section 0 + date) ; `OWNER_SENSOR_INPUTS` piloté par features.ts
-- [ ] Commit + push + PROGRESS mis à jour
+- [x] Commit + push + PROGRESS mis à jour — `f66a9b0` (déplacements) + `5e1f9cb` (chemins, features.ts, gates)
 
 ## Phase 1 — assistant de projet `ProjectWizard`
 
-- [ ] Composant unique `ProjectWizard` (modale + intégré `/devis`), ouvert par tous les CTA « Demander un devis » (en-tête, accueil, cartes/pages service, résultat assistant de choix, barre mobile, tuiles), pré-rempli service/prestation
-- [ ] Étapes 1→8 conformes au tableau (champs, max, requis) ; maintenance : étape 2 lieu du drone, étape 4 modèle + panne
-- [ ] Boutons Annuler/Retour/Suivant/Envoyer ; croix, Échap, focus piégé, fond bloqué, plein écran mobile
-- [ ] « Étape n sur N » + filet de progression ; brouillon sessionStorage ; récapitulatif avant envoi
-- [ ] Case consentement obligatoire + lien « Données personnelles » ; CGU/CGV seulement si textes fournis
-- [ ] Succès = référence ; erreur/hors-ligne = secours e-mail + WhatsApp comme QuoteForm
-- [ ] Fenêtre « Être rappelé » (nom, téléphone, créneau matin/après-midi, service facultatif)
+- [x] Composant unique `ProjectWizard` (modale + intégré `/devis`), ouvert par tous les CTA « Demander un devis » — `src/components/ProjectWizard.tsx` + `WizardHost.tsx` (monté une fois dans `App.tsx`) + `src/utils/wizard.ts` ; CTA câblés : en-tête (bureau + feuille mobile), héros, cartes service accueil, page/index services, détail service, résultat de l'assistant de choix, FAQ, barre mobile, à propos, contact ; pré-remplissage par `apiValue` canonique (et `PENDING_SERVICE_KEY` sur `/devis`). Tuiles accueil : phase 3
+- [x] Étapes 1→8 conformes au tableau (champs, max, requis) ; maintenance : étape 2 lieu du drone, étape 4 modèle + panne — 7 étapes visibles aujourd'hui : l'étape 7 (mot de passe) est construite mais invisible tant que les variables Supabase sont absentes (`src/lib/accounts.ts`), conformément à la section 0 (COMPTES_CLIENTS = oui, activation par les clés). Limites : nom projet 256, lieu 512, période 256, description 15–2000, budget = liste fermée de `features.ts`, e-mail 120, société 120, NIF/RC 40, nom/prénom 80
+- [x] Boutons Annuler/Retour/Suivant/Envoyer ; croix, Échap, focus piégé (Tab et Tab+Maj cyclent dans le panneau), fond bloqué (`body.overflow`), plein écran mobile (`items-stretch`, carte centrée dès `sm:`) ; Entrée = Suivant, focus rendu au bouton ouvrant à la fermeture
+- [x] « Étape n sur N » + filet de progression (un segment par étape visible) ; brouillon `sessionStorage` (`fel-drone:wizard-draft`, mot de passe et honeypot exclus) avec note « Brouillon restauré. » ; récapitulatif à la dernière étape avec bouton « Modifier » par ligne
+- [x] Case consentement obligatoire + lien « Données personnelles » → nouvelle page `/donnees-personnelles` (route, `App.tsx`, `usePageMeta`, dictionnaires FR/EN/AR, `public/sitemap.xml`) ; CGU/CGV absentes : aucun texte fourni (phase 10, gabarits)
+- [x] Succès = référence (8 premiers caractères de l'`id` renvoyé par l'API) ; 404/405/503/réseau = état hors-ligne avec e-mail pré-rempli + WhatsApp (rien n'est envoyé à la place du visiteur) ; 429 et autres = état erreur avec « Retour »
+- [x] Fenêtre « Être rappelé » — `src/components/CallbackModal.tsx` : créneau matin/après-midi (requis), prénom, nom, téléphone, e-mail facultatif, service facultatif, consentement ; `POST /api/quote` avec `type: "callback"` ; entrées sur `/devis` (carte des canaux) et `/contact` (rangée de CTA)
 - [x] API : `type` (quote/callback/support/rental/purchase/training/pilot/job/notify/withdrawal), requis par type côté serveur, champs facultatifs, `clean()` conserve les retours à la ligne, service inconnu refusé, type dans l'e-mail, `GET /api/quote-requests?type=`, anciens envois OK, un test par type — vérifié : `npm run test:api` vert, 19 assertions types/filtres/multiligne
-- [ ] i18n FR/EN/AR complet du wizard ; check-i18n mis à jour
-- [ ] Gates Méthode verts ; commit + push + PROGRESS
+- [x] i18n FR/EN/AR complet du wizard (`296ccc8`) + clé `serviceErr` ajoutée aux trois dictionnaires ; aucun compte du `check-i18n` à modifier (le script ne compte pas les clés du wizard) — `npm run check:i18n` ✓
+- [x] Gates Méthode verts ; commit + push + PROGRESS — `18be3ff` (API + tests), `6e308e6` (dates), `296ccc8` (i18n wizard), `7af1833` (`/donnees-personnelles`), `ccf7a26` (wizard + câblage), `fd242d0` (focus/plein écran)
 
 ## Phase 2 — `/admin`
 
@@ -149,7 +149,8 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | Formulaire devis + secours hors-ligne (existant) | Fait | `QuoteForm.tsx` + fallback e-mail/WhatsApp (B2/C9) |
 | `public/brand-review` hors du site | Fait | `docs/identity-review/` (git mv), middleware vite supprimé, dist vérifié |
 | `src/data/features.ts` | Fait | réponses section 0 + date 2026-12-30 ; `OWNER_SENSOR_INPUTS` en dérive |
-| ProjectWizard + types API | Partiel | API faite et testée (10 types) ; composant + i18n + câblage CTA restants |
+| ProjectWizard + types API | Fait | API 10 types testée (`18be3ff`) ; wizard 8 étapes + modale rappel + `/devis` intégré + CTA câblés (`ccf7a26`, `fd242d0`) ; i18n FR/EN/AR (`296ccc8`) ; étape mot de passe invisible sans clés Supabase |
+| `/donnees-personnelles` | Fait | page factuelle FR/EN/AR + sitemap (`7af1833`) |
 | `/admin` | Manquant → phase 2 | — |
 | Tuiles accueil + menu | Manquant → phase 3 | — |
 | Prestations/secteurs, prices, guide, zones | Manquant → phase 4 | — |
@@ -172,3 +173,15 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | `npm run check:i18n` | ✓ FR/EN/AR complets, RTL, aucun placeholder, un seul n° RC (4/6/3 transparence · 7 besoins · 4 contextes · 8 wilayas) |
 | `npm run build` | ✓ dist/index.html 544,75 kB (gzip 171,81 kB) — poids de référence avant phase 1 |
 | `dist/` sans brand-review | ✓ contenu : 404.html, brand/, favicon.svg, index.html, robots.txt, sitemap.xml |
+
+## Résultat des contrôles — fin de phase 1
+
+| Contrôle | Résultat |
+|---|---|
+| `npm run typecheck` | ✓ |
+| `npm run brand:check` | ✓ 17 fichiers vérifiés, 0 mis à jour |
+| `npm run test:api` | ✓ ALL API TESTS PASSED (dont les 19 assertions de types/filtres/multiligne) |
+| `npm run check:i18n` | ✓ FR/EN/AR complets, RTL, aucun placeholder, un seul n° RC |
+| `npm run build` | ✓ dist/index.html 593,84 kB (gzip 186,43 kB) — contre 544,75 kB (gzip 171,81 kB) en phase 0 : +49 kB bruts pour le wizard, la modale de rappel et `/donnees-personnelles`. À surveiller en phase 12 (le formulaire plat `QuoteForm` reste monté sur l'accueil et `/contact`). |
+
+Non vérifiable sans navigateur dans l'environnement de travail : le rendu réel des 8 étapes sur un téléphone (360 px), le comportement RTL en arabe et le cycle de focus. Ces écrans sont listés dans le rapport final pour vérification par le propriétaire.
