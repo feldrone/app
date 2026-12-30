@@ -39,6 +39,7 @@ export type RouteName =
   | "contact"
   | "about"
   | "data"
+  | "admin"
   | "notFound";
 
 export type RouteMatch = {
@@ -57,6 +58,9 @@ export const PATHS = {
   contact: "/contact",
   about: "/a-propos",
   data: "/donnees-personnelles",
+  /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
+   *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
+  admin: "/admin",
 } as const;
 
 /**
@@ -111,7 +115,12 @@ export function servicePath(slug: string): string {
   return `/services/${slug}`;
 }
 
-/** Every route the sitemap and the SEO layer know about. */
+/**
+ * Every route the sitemap and the SEO layer know about.
+ *
+ * `/admin` is intentionally not here: it is a private register, linked from
+ * nowhere on the site, absent from the sitemap and served with `noindex`.
+ */
 export function allPaths(): string[] {
   return [PATHS.home, PATHS.services, ...publishedServicePages().map((page) => servicePath(page.slug)), PATHS.devis, PATHS.contact, PATHS.about, PATHS.data];
 }
@@ -141,6 +150,7 @@ export function matchRoute(path: string): RouteMatch {
   if (path === PATHS.contact) return { name: "contact", path };
   if (path === PATHS.about) return { name: "about", path };
   if (path === PATHS.data) return { name: "data", path };
+  if (path === PATHS.admin) return { name: "admin", path };
   if (path.startsWith("/services/")) {
     const slug = path.slice("/services/".length);
     if ((SERVICE_PAGE_SLUGS as string[]).includes(slug)) {
