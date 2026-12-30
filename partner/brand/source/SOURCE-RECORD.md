@@ -45,7 +45,7 @@ the project).
 | Path | Role | SHA-256 |
 | --- | --- | --- |
 | `partner/brand/source/partner-logo-evidence-vente-9182739.jpg` | Canonical evidence copy (isolated partner-brand source dir) | `5fdd4da8cb393d2f04a61e45223af699ce40d93dd1b59d6c494eba3f34f224c9` |
-| `public/partner-brand-review/assets/partner-logo-evidence-vente-9182739.jpg` | Serving mirror for the static review page | `5fdd4da8cb393d2f04a61e45223af699ce40d93dd1b59d6c494eba3f34f224c9` |
+| `docs/identity-review/partner-brand-review/assets/partner-logo-evidence-vente-9182739.jpg` | Serving mirror for the static review page | `5fdd4da8cb393d2f04a61e45223af699ce40d93dd1b59d6c494eba3f34f224c9` |
 
 Copy provenance: the exact Pexels CDN asset at `w=500` (same photo ID, same
 source parameters family as the production reference), captured 2026-09-18
@@ -72,7 +72,7 @@ the production source of record.
 
 ## Next step
 
-Human visual review at `/partner-brand-review/` (PR + live preview).
+Human visual review at `docs/identity-review/partner-brand-review/` (PR + live preview).
 Confirmation required: is the DJI mark in the Vente photo the intended
 "partner logo", or does the approved partner logo exist elsewhere (e.g. the
 unfetched hero image or outside the project)? **No Phase 2 work starts

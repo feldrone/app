@@ -21,6 +21,7 @@
  *    can never outlive its section.
  */
 import type { Dictionary, NavLink } from "../i18n/types";
+import { FEATURES } from "./features";
 
 /** True once at least one specification row holds a verified value. */
 export const hasEquipment = (dict: Dictionary): boolean =>
@@ -79,10 +80,10 @@ const GATED_ANCHORS: { hash: string; exists: (dict: Dictionary) => boolean }[] =
  * place.
  */
 export const OWNER_SENSOR_INPUTS = {
-  /** `THERMAL_SENSOR` — owner: no (2026-09-17). Needed by thermography. */
-  thermal: false,
-  /** `MULTISPECTRAL_SENSOR` — owner: no (2026-09-17). Needed by agriculture (NDVI). */
-  multispectral: false,
+  /** `THERMAL_SENSOR` — owner: no (2026-09-17, `features.ts`). Needed by thermography. */
+  thermal: FEATURES.CAMERA_THERMIQUE,
+  /** `MULTISPECTRAL_SENSOR` — owner: no (2026-09-17, `features.ts`). Needed by agriculture (NDVI). */
+  multispectral: FEATURES.CAPTEUR_MULTISPECTRAL,
 } as const;
 
 export type SensorInput = keyof typeof OWNER_SENSOR_INPUTS;

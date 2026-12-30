@@ -3,7 +3,7 @@
  * FEL DRONE — Corporate stamp (cachet) generator — identity Phase 2 (DRAFT).
  *
  * Single geometry source for the review concepts in
- * public/brand-review/stamp/assets/. Mirrors the project convention of
+ * docs/identity-review/stamp/assets/. Mirrors the project convention of
  * scripts/brand-gen.mjs: every stamp SVG is generated, never hand-drawn, and
  * the approved C2 STADIUM-D mark is embedded UNCHANGED (extracted from the
  * generated src/brand/brandmark.ts, which itself is gated by brand:check).
@@ -26,8 +26,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "public/brand-review/stamp/assets");
-const pagePath = join(root, "public/brand-review/stamp/index.html");
+const outDir = join(root, "docs/identity-review/stamp/assets");
+const pagePath = join(root, "docs/identity-review/stamp/index.html");
 
 /* ── Sources of truth (extracted, never retyped) ──────────────────────────── */
 const markTs = readFileSync(join(root, "src/brand/brandmark.ts"), "utf8");
@@ -271,5 +271,5 @@ for (const [name, content] of Object.entries(files)) {
   };
 }
 writeFileSync(join(outDir, "MANIFEST.json"), JSON.stringify(manifest, null, 2) + "\n");
-console.log(`wrote ${Object.keys(files).length} stamp SVGs + MANIFEST.json to public/brand-review/stamp/assets/`);
+console.log(`wrote ${Object.keys(files).length} stamp SVGs + MANIFEST.json to docs/identity-review/stamp/assets/`);
 for (const f of readdirSync(outDir).sort()) console.log("  " + f);

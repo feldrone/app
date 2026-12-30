@@ -19,13 +19,13 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 ## Phase 0 — nettoyage et état des lieux
 
-- [ ] `public/brand-review/` et `public/partner-brand-review/` déplacés vers `docs/identity-review/` (git mv)
-- [ ] Chemins corrigés : `scripts/identity-stamp.mjs`, `generate.py`
-- [ ] Middleware `serve-brand-review` supprimé de `vite.config.ts` (plus de redirection dev `/` → cachet)
-- [ ] `dist/` vérifié sans ces dossiers après build
-- [ ] `npm ci` + contrôles Méthode : résultat de départ noté ci-dessous
-- [ ] Tableau Fait/Partiel/Manquant initial dans ce fichier
-- [ ] `src/data/features.ts` créé (réponses section 0 + date) ; `OWNER_SENSOR_INPUTS` piloté par features.ts
+- [x] `public/brand-review/` et `public/partner-brand-review/` déplacés vers `docs/identity-review/` (git mv)
+- [x] Chemins corrigés : `scripts/identity-stamp.mjs`, `generate.py`
+- [x] Middleware `serve-brand-review` supprimé de `vite.config.ts` (plus de redirection dev `/` → cachet)
+- [x] `dist/` vérifié sans ces dossiers après build
+- [x] `npm ci` + contrôles Méthode : résultat de départ noté ci-dessous
+- [x] Tableau Fait/Partiel/Manquant initial dans ce fichier
+- [x] `src/data/features.ts` créé (réponses section 0 + date) ; `OWNER_SENSOR_INPUTS` piloté par features.ts
 - [ ] Commit + push + PROGRESS mis à jour
 
 ## Phase 1 — assistant de projet `ProjectWizard`
@@ -147,8 +147,8 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | Méthode 8 étapes (existante) | Fait | `src/components/Method.tsx` |
 | FAQ (existante) | Fait | dictionnaires `faq.items` |
 | Formulaire devis + secours hors-ligne (existant) | Fait | `QuoteForm.tsx` + fallback e-mail/WhatsApp (B2/C9) |
-| `public/brand-review` hors du site | Manquant → phase 0 | déplacement prévu vers `docs/identity-review/` |
-| `src/data/features.ts` | Manquant → phase 0 | à créer |
+| `public/brand-review` hors du site | Fait | `docs/identity-review/` (git mv), middleware vite supprimé, dist vérifié |
+| `src/data/features.ts` | Fait | réponses section 0 + date 2026-09-17 ; `OWNER_SENSOR_INPUTS` en dérive |
 | ProjectWizard + types API | Manquant → phase 1 | — |
 | `/admin` | Manquant → phase 2 | — |
 | Tuiles accueil + menu | Manquant → phase 3 | — |
@@ -162,6 +162,13 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | Enveloppe | Fait (rien) | ENVELOPPE vide |
 | A_REMPLIR.md + rapport final arabe | Manquant → phase 12 | — |
 
-## Résultat des contrôles — départ (phase 0, avant modifications)
+## Résultat des contrôles — départ (phase 0, après `npm ci`)
 
-à remplir après `npm ci` + gates.
+| Contrôle | Résultat |
+|---|---|
+| `npm run typecheck` | ✓ (après retrait du middleware : import `fs` devenu inutile, supprimé) |
+| `npm run brand:check` | ✓ 17 fichiers vérifiés, 0 mis à jour |
+| `npm run test:api` | ✓ ALL API TESTS PASSED |
+| `npm run check:i18n` | ✓ FR/EN/AR complets, RTL, aucun placeholder, un seul n° RC (4/6/3 transparence · 7 besoins · 4 contextes · 8 wilayas) |
+| `npm run build` | ✓ dist/index.html 544,75 kB (gzip 171,81 kB) — poids de référence avant phase 1 |
+| `dist/` sans brand-review | ✓ contenu : 404.html, brand/, favicon.svg, index.html, robots.txt, sitemap.xml |

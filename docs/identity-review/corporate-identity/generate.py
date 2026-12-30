@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FEL DRONE — Corporate Identity Review → complete multi-page PDF (A4).
 
-Faithful reproduction of the CURRENT /brand-review/stamp/ preview:
+Faithful reproduction of the CURRENT /docs/identity-review/stamp/ preview:
 all sections (01–07) + cover + invoice/cachet reference (08).
 Vector stamps/mark/lockup; 600 dpi PNGs only for displacement-filtered
 (inked) masters. Embedded TTFs: Lexend 600/700, IBM Plex Sans 400/500/600,
@@ -559,7 +559,7 @@ SPECS = [
     ]),
 ]
 MFR = [
-    ("Master files", "public/brand-review/stamp/assets/*.svg (vector, mono black, 10 viewBox units = 1 mm). Regenerate with node scripts/identity-stamp.mjs. MANIFEST.json carries SHA-256 of every file."),
+    ("Master files", "docs/identity-review/stamp/assets/*.svg (vector, mono black, 10 viewBox units = 1 mm). Regenerate with node scripts/identity-stamp.mjs. MANIFEST.json carries SHA-256 of every file."),
     ("Minimum stroke", "≥ 0.4 mm (Concepts A/B/C all comply; C is designed at 30 mm so its 0.5 mm ring holds)."),
     ("Typography", "Company name/wordmark in Lexend 700 (the approved FEL DRONE wordmark face — never IBM Plex for the name). Legal/data lines (address, RC, wilaya, city) in IBM Plex Sans, the approved body face."),
     ("Minimum text", "Cap height ≥ 1.2 mm (A's RC·wilaya line — only at 45 mm); name/address lines 1.5–4.0 mm. Never below 1.2 mm for any cut size."),
@@ -910,7 +910,7 @@ def build(path, total_pages):
     c.rect(ML, d.y - 106, UW, 106, stroke=0, fill=1)
     c.restoreState()
     yy = d.y - 14
-    yy = para(c, ML + 10, yy, "Not touched: production website, routes, content, API, security, Vercel, GHA, main branch, existing brand assets — this phase adds isolated review files only (scripts/identity-stamp.mjs, public/brand-review/stamp/…, one dev-only Vite middleware). Not part of production navigation.", P4(), 8.0, UW - 22, INK)
+    yy = para(c, ML + 10, yy, "Not touched: production website, routes, content, API, security, Vercel, GHA, main branch, existing brand assets — this phase adds isolated review files only (scripts/identity-stamp.mjs, docs/identity-review/stamp/…, one dev-only Vite middleware). Not part of production navigation.", P4(), 8.0, UW - 22, INK)
     proto = "Review protocol: inspect 01–07 → choose the direction (A / B / C / combination / redirect) → provide the DATA REQUIRED FROM COMPANY (NIF, NIS, optionally AI, Arabic name, decision on capital) → only then does the stamp become final. Nothing here is legally approved or final. PR is the review boundary — not merged."
     # tokenized: words in P5, arrows in the arrow font
     toks = []
@@ -927,7 +927,7 @@ def build(path, total_pages):
 
     # ═══ §08 ═══
     d.section("08", "Invoice Template — Reference (FACTURE)", "cachet & signature zone")
-    d.body("The Phase 2 review also delivers a French invoice template (FACTURE) at /brand-review/invoice/ — real A4 layout, D.E. 05-468 mentions, seller data with controlled « À COMPLÉTER » blanks (NIS, AI), TVA rate left selectable (no hardcoded rate), and a « Cachet et signature du vendeur » zone that references the Concept A stamp as visual reference. Export: public/brand-review/invoice/exports/FEL-DRONE-Facture-Template.pdf. The rendered reference below is the validated PDF page; the stamp it references is Concept A (corrected name: SARL FEL DRONE, Lexend 700 gras).", size=8.4)
+    d.body("The Phase 2 review also delivers a French invoice template (FACTURE) at /docs/identity-review/invoice/ — real A4 layout, D.E. 05-468 mentions, seller data with controlled « À COMPLÉTER » blanks (NIS, AI), TVA rate left selectable (no hardcoded rate), and a « Cachet et signature du vendeur » zone that references the Concept A stamp as visual reference. Export: docs/identity-review/invoice/exports/FEL-DRONE-Facture-Template.pdf. The rendered reference below is the validated PDF page; the stamp it references is Concept A (corrected name: SARL FEL DRONE, Lexend 700 gras).", size=8.4)
     d.ensure(210 * MM)
     iw = 116 * MM
     ih = iw * 1754 / 1241
