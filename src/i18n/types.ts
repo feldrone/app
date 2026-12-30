@@ -261,6 +261,24 @@ export type RoutesCopy = {
     ctaTitle: string;
     ctaBody: string;
   };
+  data: { meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    collectedTitle: string;
+    collected: string[];
+    purposeTitle: string;
+    purpose: string;
+    providersTitle: string;
+    providers: string[];
+    deletionTitle: string;
+    deletion: string;
+    storageTitle: string;
+    storage: string[];
+    lawTitle: string;
+    law: string;
+  };
+
   notFound: { meta: MetaCopy;
     code: string;
     title: string;

@@ -12,6 +12,7 @@ import ServiceDetailPage from "./pages/ServiceDetailPage";
 import DevisPage from "./pages/DevisPage";
 import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
+import DataPage from "./pages/DataPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 /**
@@ -51,6 +52,8 @@ function RouteView() {
       return <ContactPage />;
     case "about":
       return <AboutPage />;
+    case "data":
+      return <DataPage />;
     case "notFound":
     default:
       return <NotFoundPage path={match.path} />;

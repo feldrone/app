@@ -38,6 +38,7 @@ export type RouteName =
   | "devis"
   | "contact"
   | "about"
+  | "data"
   | "notFound";
 
 export type RouteMatch = {
@@ -55,6 +56,7 @@ export const PATHS = {
   devis: "/devis",
   contact: "/contact",
   about: "/a-propos",
+  data: "/donnees-personnelles",
 } as const;
 
 /**
@@ -111,7 +113,7 @@ export function servicePath(slug: string): string {
 
 /** Every route the sitemap and the SEO layer know about. */
 export function allPaths(): string[] {
-  return [PATHS.home, PATHS.services, ...publishedServicePages().map((page) => servicePath(page.slug)), PATHS.devis, PATHS.contact, PATHS.about];
+  return [PATHS.home, PATHS.services, ...publishedServicePages().map((page) => servicePath(page.slug)), PATHS.devis, PATHS.contact, PATHS.about, PATHS.data];
 }
 
 /**
@@ -138,6 +140,7 @@ export function matchRoute(path: string): RouteMatch {
   if (path === PATHS.devis) return { name: "devis", path };
   if (path === PATHS.contact) return { name: "contact", path };
   if (path === PATHS.about) return { name: "about", path };
+  if (path === PATHS.data) return { name: "data", path };
   if (path.startsWith("/services/")) {
     const slug = path.slice("/services/".length);
     if ((SERVICE_PAGE_SLUGS as string[]).includes(slug)) {

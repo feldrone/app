@@ -925,6 +925,37 @@ export const fr: Dictionary = {
         "Décrivez votre zone ou votre besoin : nous répondons avec une proposition d'intervention, puis un devis sur étude.",
     },
 
+    data: {
+      eyebrow: "Société",
+      meta: { title: "Données personnelles — FEL DRONE", description: "Quelles données nous collectons réellement, pourquoi, et comment demander leur suppression. Aucun traceur." },
+      title: "Données personnelles",
+      lede: "Cette page décrit uniquement ce que le site collecte réellement.",
+      collectedTitle: "Données collectées",
+      collected: [
+        "Nom, téléphone et, si vous les indiquez, e-mail et société : transmis par les formulaires de demande.",
+        "Wilaya et lieu de la mission, service ou type de demande, description du projet, tranche de budget choisie.",
+        "Une référence de demande et une date, générées par le serveur à l'enregistrement.",
+      ],
+      purposeTitle: "But",
+      purpose: "Répondre à votre demande, la suivre et vous recontacter si vous le demandez. Aucune autre utilisation.",
+      providersTitle: "Prestataires",
+      providers: [
+        "Vercel — hébergement du site et des fonctions d'API.",
+        "Upstash (Redis) — stockage des demandes, lorsque les clés sont configurées.",
+        "Resend — envoi des e-mails de notification, lorsque les clés sont configurées.",
+        "Supabase — comptes clients, seulement si les clés sont activées.",
+      ],
+      deletionTitle: "Suppression",
+      deletion: "Écrivez à contact.feldrone@gmail.com avec la référence de votre demande : nous supprimons l'enregistrement.",
+      storageTitle: "Ce que garde votre navigateur",
+      storage: [
+        "La langue choisie (stockage local du navigateur).",
+        "Le brouillon du formulaire en cours (stockage de session, vidé à la fermeture de l'onglet).",
+        "Aucun cookie publicitaire, aucun traceur, aucune mesure d'audience.",
+      ],
+      lawTitle: "Loi applicable",
+      law: "Loi n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée par la loi n° 25-11.",
+    },
     notFound: {
       meta: {
         title: "Page introuvable",
