@@ -945,6 +945,7 @@ export const fr: Dictionary = {
       sectorsTitle: "Secteurs",
       pricesTitle: "Tarifs",
       pricesFrom: "À partir de",
+      currency: "DA",
       coverageTitle: "Près de chez vous",
       coverageLede: "Les wilayas dans lesquelles la société intervient.",
       coverageLink: "Voir la couverture",

@@ -273,6 +273,8 @@ export type RoutesCopy = {
     sectorsTitle: string;
     pricesTitle: string;
     pricesFrom: string;
+    /** Currency suffix of a published price line ("DA" / "دج"). */
+    currency: string;
     coverageTitle: string;
     coverageLede: string;
     coverageLink: string;

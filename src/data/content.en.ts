@@ -928,6 +928,7 @@ export const en: Dictionary = {
       sectorsTitle: "Sectors",
       pricesTitle: "Prices",
       pricesFrom: "From",
+      currency: "DA",
       coverageTitle: "Near you",
       coverageLede: "The wilayas where the company operates.",
       coverageLink: "See the coverage",

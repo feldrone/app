@@ -928,6 +928,7 @@ export const ar: Dictionary = {
       sectorsTitle: "القطاعات",
       pricesTitle: "الأسعار",
       pricesFrom: "ابتداءً من",
+      currency: "دج",
       coverageTitle: "قربك",
       coverageLede: "الولايات التي تنشط فيها الشركة.",
       coverageLink: "عرض التغطية",

@@ -16,6 +16,7 @@
  */
 import type { Dictionary } from "../i18n/types";
 import { FEATURES } from "./features";
+import { hasPrices } from "./prices";
 import { PATHS, matchRoute } from "../router/routes";
 
 /**
@@ -53,11 +54,8 @@ export const publishedCertification = (dict: Dictionary) => {
   return item && item.name.trim().length > 0 && item.issuer.trim().length > 0 ? item : null;
 };
 
-/**
- * Phase 4 replaces this with `PRICES.filter((p) => p.value !== null).length > 0`
- * read from `src/data/prices.ts`.
- */
-export const hasPublishedPrices = (): boolean => false;
+/** Derived from `src/data/prices.ts`: true once one entry carries an amount. */
+export const hasPublishedPrices = (): boolean => hasPrices();
 
 /**
  * Phase 6 replaces this with `FLEET.length > 0` read from `src/data/fleet.ts`.
