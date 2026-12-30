@@ -43,6 +43,9 @@ export type RouteName =
   | "guide"
   | "zone"
   | "support"
+  | "location"
+  | "locationDrones"
+  | "locationDrone"
   | "data"
   | "admin"
   | "notFound";
@@ -55,6 +58,8 @@ export type RouteMatch = {
   sectorSlug?: string;
   /** Only set for `name === "zone"` — a covered wilaya. */
   wilayaSlug?: string;
+  /** Only set for `name === "locationDrone"` — a drone of the fleet. */
+  droneId?: string;
   /** The path that was matched (normalised). */
   path: string;
 };
@@ -70,6 +75,7 @@ export const PATHS = {
   guide: "/guide",
   zones: "/zones",
   support: "/support",
+  location: "/location",
   data: "/donnees-personnelles",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
@@ -87,6 +93,8 @@ export const PATHS = {
  * detail pages recompose verified content instead of inventing capabilities.
  */
 import { coverageBySlug, COVERAGE } from "../data/coverage";
+import { FEATURES } from "../data/features";
+import { fleetSlugs } from "../data/fleet";
 import { SECTOR_SLUGS, visibleSector, visibleSectors } from "../data/prestations";
 import { isServicePublished } from "../data/sections";
 
@@ -140,6 +148,11 @@ export function zonePath(slug: string): string {
   return `/zones/${slug}`;
 }
 
+/** Phase 6 — one drone of the rental fleet. */
+export function dronePath(id: string): string {
+  return `/location/${id}`;
+}
+
 /**
  * Every route the sitemap and the SEO layer know about.
  *
@@ -155,6 +168,13 @@ export function allPaths(): string[] {
     ...visibleSectors().map((sector) => prestationPath(sector.slug)),
     PATHS.guide,
     PATHS.support,
+    /* Phase 6 — `/location` exists as soon as LOCATION is answered "oui"; the
+       drone list and the detail pages exist only while the fleet does, so an
+       empty fleet publishes one URL instead of an empty catalogue. */
+    ...(FEATURES.LOCATION ? [PATHS.location] : []),
+    ...(FEATURES.LOCATION && fleetSlugs().length > 0
+      ? [`${PATHS.location}/drones`, ...fleetSlugs().map((id) => dronePath(id))]
+      : []),
     ...COVERAGE.map((zone) => zonePath(zone.slug)),
     PATHS.devis,
     PATHS.contact,
@@ -200,6 +220,20 @@ export function matchRoute(path: string): RouteMatch {
   }
   if (path === PATHS.guide) return { name: "guide", path };
   if (path === PATHS.support) return { name: "support", path };
+  /* Phase 6 — rental. The route exists only while LOCATION is answered "oui";
+     the catalogue and the detail pages only while the fleet has a drone, so an
+     address for a model that is not published answers with `/location`. */
+  if (FEATURES.LOCATION && path === PATHS.location) return { name: "location", path };
+  if (FEATURES.LOCATION && path === `${PATHS.location}/drones`) {
+    if (fleetSlugs().length === 0) return { name: "location", path: PATHS.location };
+    return { name: "locationDrones", path };
+  }
+  if (FEATURES.LOCATION && path.startsWith(`${PATHS.location}/`)) {
+    const id = path.slice(`${PATHS.location}/`.length);
+    if (id === "drones") return { name: "location", path: PATHS.location };
+    if (fleetSlugs().includes(id)) return { name: "locationDrone", droneId: id, path };
+    return { name: "location", path: PATHS.location };
+  }
   if (path.startsWith("/zones/")) {
     const slug = path.slice("/zones/".length);
     if (coverageBySlug(slug)) return { name: "zone", wilayaSlug: slug, path };

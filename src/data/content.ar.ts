@@ -1440,6 +1440,8 @@ export const ar: Dictionary = {
     preorderCta: "اطلب مسبقًا",
     notifyCta: "أخبرني",
     notifyDone: "تم التسجيل — نخبرك حالما يتوفر الطراز.",
+    notifyEmail: "البريد الإلكتروني",
+    notifyEmailInvalid: "صيغة البريد الإلكتروني غير صحيحة.",
     otherModel: "طراز أو ملحق آخر؟ أرسل طلبًا",
     accessoriesTitle: "الملحقات",
     categories: {

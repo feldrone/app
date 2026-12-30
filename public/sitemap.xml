@@ -20,6 +20,11 @@
   a lastmod that always reads "today" is worse than none, because crawlers stop
   trusting it.
 
+  Phase 6 (2026-12-30): `/location` added (LOCATION = oui). `/location/drones`
+  and `/location/[id]` are NOT listed and must not be added by hand while
+  `FLEET` in src/data/fleet.ts is empty: `allPaths()` publishes them the day a
+  drone exists, and until then those addresses answer with `/location`.
+
   Phase 5 (2026-12-30): `/support` added — a public page, reachable from the
   main menu as soon as its route exists (`mainNav()` in src/data/site.ts).
 
@@ -105,6 +110,12 @@
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/location</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://feldrone.vercel.app/zones/el-tarf</loc>

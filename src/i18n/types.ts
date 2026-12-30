@@ -840,6 +840,9 @@ export type Dictionary = {
     preorderCta: string;
     notifyCta: string;
     notifyDone: string;
+    /** Label of the e-mail field in the "notify me" dialog. */
+    notifyEmail: string;
+    notifyEmailInvalid: string;
     otherModel: string;
     accessoriesTitle: string;
     categories: Record<string, string>;

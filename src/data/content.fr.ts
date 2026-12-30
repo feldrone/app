@@ -1459,6 +1459,8 @@ export const fr: Dictionary = {
     preorderCta: "Précommander",
     notifyCta: "Me prévenir",
     notifyDone: "C'est noté — nous vous prévenons dès que le modèle est disponible.",
+    notifyEmail: "Adresse e-mail",
+    notifyEmailInvalid: "Format d'email invalide.",
     otherModel: "Autre modèle ou accessoire ? Envoyer une demande",
     accessoriesTitle: "Accessoires",
     categories: {

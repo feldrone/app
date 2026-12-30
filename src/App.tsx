@@ -18,6 +18,9 @@ import PrestationSectorPage from "./pages/PrestationSectorPage";
 import GuidePage from "./pages/GuidePage";
 import ZonePage from "./pages/ZonePage";
 import SupportPage from "./pages/SupportPage";
+import RentalPage from "./pages/RentalPage";
+import RentalDronesPage from "./pages/RentalDronesPage";
+import RentalDronePage from "./pages/RentalDronePage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -45,9 +48,12 @@ function RouteView() {
     if (match.name === "services" && path !== PATHS.services) navigate(PATHS.services, { replace: true });
   }, [match.name, path, navigate]);
 
-  /* Phase 4 — same rule for a sector whose visible prestations dropped below
-     three: `matchRoute` answers with the catalogue and this replaces the
-     address, so `/prestations/[secteur-masqué]` is neither shared nor indexed. */
+  useEffect(() => {
+    if (match.name === "prestations" && path !== PATHS.prestations) navigate(PATHS.prestations, { replace: true });
+    /* Phase 6 — a drone that is not published, or the catalogue while the fleet
+       is empty, answers with `/location` and the address is replaced. */
+    if (match.name === "location" && path !== PATHS.location) navigate(PATHS.location, { replace: true });
+  }, [match.name, path, navigate]);
 
   switch (match.name) {
     case "home":
@@ -74,6 +80,12 @@ function RouteView() {
       return match.wilayaSlug ? <ZonePage slug={match.wilayaSlug} /> : <NotFoundPage path={match.path} />;
     case "support":
       return <SupportPage />;
+    case "location":
+      return <RentalPage />;
+    case "locationDrones":
+      return <RentalDronesPage />;
+    case "locationDrone":
+      return match.droneId ? <RentalDronePage id={match.droneId} /> : <NotFoundPage path={match.path} />;
     case "data":
       return <DataPage />;
     case "admin":
