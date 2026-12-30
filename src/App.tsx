@@ -21,6 +21,8 @@ import SupportPage from "./pages/SupportPage";
 import RentalPage from "./pages/RentalPage";
 import RentalDronesPage from "./pages/RentalDronesPage";
 import RentalDronePage from "./pages/RentalDronePage";
+import ShopPage from "./pages/ShopPage";
+import ProductPage from "./pages/ProductPage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -53,6 +55,8 @@ function RouteView() {
     /* Phase 6 — a drone that is not published, or the catalogue while the fleet
        is empty, answers with `/location` and the address is replaced. */
     if (match.name === "location" && path !== PATHS.location) navigate(PATHS.location, { replace: true });
+    /* Phase 7 — a product that is not published answers with `/boutique`. */
+    if (match.name === "boutique" && path !== PATHS.boutique) navigate(PATHS.boutique, { replace: true });
   }, [match.name, path, navigate]);
 
   switch (match.name) {
@@ -86,6 +90,10 @@ function RouteView() {
       return <RentalDronesPage />;
     case "locationDrone":
       return match.droneId ? <RentalDronePage id={match.droneId} /> : <NotFoundPage path={match.path} />;
+    case "boutique":
+      return <ShopPage />;
+    case "product":
+      return match.productId ? <ProductPage id={match.productId} /> : <NotFoundPage path={match.path} />;
     case "data":
       return <DataPage />;
     case "admin":

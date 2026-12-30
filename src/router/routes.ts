@@ -46,6 +46,8 @@ export type RouteName =
   | "location"
   | "locationDrones"
   | "locationDrone"
+  | "boutique"
+  | "product"
   | "data"
   | "admin"
   | "notFound";
@@ -60,6 +62,8 @@ export type RouteMatch = {
   wilayaSlug?: string;
   /** Only set for `name === "locationDrone"` — a drone of the fleet. */
   droneId?: string;
+  /** Only set for `name === "product"` — a product of the catalogue. */
+  productId?: string;
   /** The path that was matched (normalised). */
   path: string;
 };
@@ -76,6 +80,7 @@ export const PATHS = {
   zones: "/zones",
   support: "/support",
   location: "/location",
+  boutique: "/boutique",
   data: "/donnees-personnelles",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
@@ -95,6 +100,7 @@ export const PATHS = {
 import { coverageBySlug, COVERAGE } from "../data/coverage";
 import { FEATURES } from "../data/features";
 import { fleetSlugs } from "../data/fleet";
+import { productSlugs } from "../data/products";
 import { SECTOR_SLUGS, visibleSector, visibleSectors } from "../data/prestations";
 import { isServicePublished } from "../data/sections";
 
@@ -153,6 +159,11 @@ export function dronePath(id: string): string {
   return `/location/${id}`;
 }
 
+/** Phase 7 — one product sheet. */
+export function productPath(id: string): string {
+  return `/boutique/${id}`;
+}
+
 /**
  * Every route the sitemap and the SEO layer know about.
  *
@@ -175,6 +186,10 @@ export function allPaths(): string[] {
     ...(FEATURES.LOCATION && fleetSlugs().length > 0
       ? [`${PATHS.location}/drones`, ...fleetSlugs().map((id) => dronePath(id))]
       : []),
+    /* Phase 7 — `/boutique` exists as soon as BOUTIQUE is answered "oui"; the
+       product sheets exist only while the catalogue carries products. */
+    ...(FEATURES.BOUTIQUE ? [PATHS.boutique] : []),
+    ...(FEATURES.BOUTIQUE ? productSlugs().map((id) => productPath(id)) : []),
     ...COVERAGE.map((zone) => zonePath(zone.slug)),
     PATHS.devis,
     PATHS.contact,
@@ -220,6 +235,15 @@ export function matchRoute(path: string): RouteMatch {
   }
   if (path === PATHS.guide) return { name: "guide", path };
   if (path === PATHS.support) return { name: "support", path };
+  /* Phase 7 — the shop. The route exists only while BOUTIQUE is answered "oui";
+     a sheet exists only while the catalogue carries that product, so an address
+     for a product that is not published answers with `/boutique`. */
+  if (FEATURES.BOUTIQUE && path === PATHS.boutique) return { name: "boutique", path };
+  if (FEATURES.BOUTIQUE && path.startsWith(`${PATHS.boutique}/`)) {
+    const id = path.slice(`${PATHS.boutique}/`.length);
+    if (productSlugs().includes(id)) return { name: "product", productId: id, path };
+    return { name: "boutique", path: PATHS.boutique };
+  }
   /* Phase 6 — rental. The route exists only while LOCATION is answered "oui";
      the catalogue and the detail pages only while the fleet has a drone, so an
      address for a model that is not published answers with `/location`. */

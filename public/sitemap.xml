@@ -20,6 +20,11 @@
   a lastmod that always reads "today" is worse than none, because crawlers stop
   trusting it.
 
+  Phase 7 (2026-12-30): `/boutique` added (BOUTIQUE = oui). `/boutique/[id]` is
+  NOT listed and must not be added by hand while `PRODUCTS` in
+  src/data/products.ts is empty: `allPaths()` publishes a sheet the day a product
+  exists, and until then that address answers with `/boutique`.
+
   Phase 6 (2026-12-30): `/location` added (LOCATION = oui). `/location/drones`
   and `/location/[id]` are NOT listed and must not be added by hand while
   `FLEET` in src/data/fleet.ts is empty: `allPaths()` publishes them the day a
@@ -113,6 +118,12 @@
   </url>
   <url>
     <loc>https://feldrone.vercel.app/location</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/boutique</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
