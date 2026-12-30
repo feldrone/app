@@ -723,5 +723,80 @@ export type Dictionary = {
     priceAudiences: Record<string, string>;
   };
 
+
+  /**
+   * Phase 5 — `/support`. Concerns and topics mirror `src/data/support.ts`; a
+   * concern whose capability is inactive (FORMATION = non) is never rendered,
+   * so its strings stay in the dictionary and come back with the capability.
+   */
+  support: {
+    meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    alreadyClient: string;
+    discover: string;
+    concernTitle: string;
+    concerns: { prestation: string; location: string; formation: string };
+    topicTitle: string;
+    topics: {
+      prestation: { "date-mission": string; livrable: string; "reseau-pilotes": string; autre: string };
+      location: { accessoire: string; casse: string; "modifier-location": string; autre: string };
+      formation: {
+        "cours-en-ligne": string;
+        "changer-dates": string;
+        "rappel-instructeur": string;
+        attestation: string;
+        financement: string;
+        "aide-mission": string;
+        "devenir-instructeur": string;
+        autre: string;
+      };
+    };
+    form: {
+      name: string;
+      namePlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      reference: string;
+      referencePlaceholder: string;
+      referenceHint: string;
+      message: string;
+      messagePlaceholder: string;
+      honeypot: string;
+      required: string;
+      submit: string;
+      submitting: string;
+      footnote: string;
+      errors: {
+        nameRequired: string;
+        nameLength: string;
+        phoneRequired: string;
+        phoneInvalid: string;
+        emailRequired: string;
+        emailInvalid: string;
+        referenceLength: string;
+        messageRequired: string;
+        messageShort: string;
+        messageLong: string;
+        rateLimited: string;
+      };
+      successTitle: string;
+      successRef: (reference: string) => string;
+      successBody: string;
+      successAgain: string;
+      errorTitle: string;
+      errorBody: string;
+      offlineTitle: string;
+      offlineBody: (phone: string) => string;
+      offlineEmail: string;
+      mailtoSubject: (topic: string) => string;
+    };
+    faqTitle: string;
+    faqLink: string;
+  };
+
   media: MediaAlts;
 };
