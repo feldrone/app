@@ -279,6 +279,52 @@ export type RoutesCopy = {
     law: string;
   };
 
+  admin: { meta: MetaCopy;
+    title: string;
+    lede: string;
+    tokenLabel: string;
+    tokenHint: string;
+    tokenPlaceholder: string;
+    connect: string;
+    disconnect: string;
+    loading: string;
+    retry: string;
+    unauthorized: string;
+    rateLimited: string;
+    unavailable: string;
+    networkError: string;
+    count: (n: number) => string;
+    empty: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    filterType: string;
+    filterStatus: string;
+    allTypes: string;
+    allStatuses: string;
+    types: {
+      quote: string; callback: string; support: string; rental: string; purchase: string;
+      training: string; pilot: string; job: string; notify: string; withdrawal: string;
+    };
+    statuses: { new: string; in_review: string; scheduled: string; done: string; archived: string };
+    exportCsv: string;
+    exportNote: string;
+    columns: { date: string; type: string; contact: string; need: string; status: string };
+    detailTitle: string;
+    close: string;
+    open: string;
+    statusLabel: string;
+    statusSaved: string;
+    statusError: string;
+    fields: {
+      id: string; createdAt: string; updatedAt: string; type: string; status: string;
+      name: string; phone: string; email: string; company: string; wilaya: string;
+      service: string; message: string; projectName: string; prestation: string; location: string;
+      timing: string; budget: string; clientType: string; taxId: string; slot: string;
+      startDate: string; duration: string; training: string; headcount: string; trainingMode: string;
+      trainingStart: string; reference: string;
+    };
+  };
+
   notFound: { meta: MetaCopy;
     code: string;
     title: string;
