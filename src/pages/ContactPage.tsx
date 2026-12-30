@@ -1,9 +1,9 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, PhoneCall } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import QuoteForm from "../components/QuoteForm";
 import Faq from "../components/Faq";
 import Reveal from "../components/Reveal";
-import { Link } from "../router";
+import { openCallback, openWizard } from "../utils/wizard";
 import { PATHS } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
@@ -106,12 +106,21 @@ export default function ContactPage() {
         tone="paper"
       >
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Link
-            to={PATHS.devis}
+          <button
+            type="button"
+            onClick={() => openWizard()}
             className="inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
           >
             {c.quoteCta}
-          </Link>
+          </button>
+          <button
+            type="button"
+            onClick={() => openCallback()}
+            className="inline-flex items-center gap-2 border border-line-strong px-6 py-3.5 text-[13px] font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-white"
+          >
+            <PhoneCall size={15} aria-hidden="true" />
+            {dict.wizard.callback.title}
+          </button>
           <a
             href={`tel:${company.phoneHref}`}
             className="inline-flex items-center gap-2 border border-line-strong px-6 py-3.5 text-[13px] font-medium tracking-wide text-navy-900 transition-colors hover:border-navy-900 hover:bg-white"

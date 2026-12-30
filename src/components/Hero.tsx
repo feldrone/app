@@ -5,6 +5,7 @@ import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
 import { heroImage } from "../lib/images";
 import { IllustrationTag } from "./IllustrationTag";
+import { openWizard } from "../utils/wizard";
 
 /**
  * Hero — the survey plate.
@@ -89,12 +90,13 @@ export default function Hero() {
           </p>
 
           <div data-i="4" className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center md:mt-10">
-            <Link
-              to={PATHS.devis}
+            <button
+              type="button"
+              onClick={() => openWizard()}
               className="inline-flex w-full min-h-[3.25rem] items-center justify-center bg-navy-900 px-8 py-4 text-[14.5px] font-medium text-white transition-colors duration-200 hover:bg-navy-800 active:translate-y-px sm:w-auto"
             >
               {hero.ctaPrimary}
-            </Link>
+            </button>
             <Link
               to={PATHS.services}
               className="inline-flex w-full min-h-[3.25rem] items-center justify-center border border-navy-900/30 px-8 py-4 text-[14.5px] font-medium text-navy-900 transition-colors duration-200 hover:border-navy-900 hover:bg-white active:translate-y-px sm:w-auto"

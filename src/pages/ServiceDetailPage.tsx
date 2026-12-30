@@ -1,13 +1,13 @@
 import { Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
-import { Link, useRouter } from "../router";
+import { Link } from "../router";
 import { PATHS, publishedServicePages, SERVICE_PAGES, type ServicePageSlug } from "../router/routes";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 import { breadcrumbNode, serviceNode } from "../router/jsonld";
-import { requestQuoteRoute } from "../utils/quote";
+import { openWizard } from "../utils/wizard";
 import { IllustrationTag } from "../components/IllustrationTag";
 
 /**
@@ -21,7 +21,6 @@ import { IllustrationTag } from "../components/IllustrationTag";
  */
 export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
   const dict = useDict();
-  const { navigate } = useRouter();
   const page = SERVICE_PAGES.find((p) => p.slug === slug);
   const copy = dict.routes.service[slug];
   const c = dict.routes.common;
@@ -176,7 +175,7 @@ export default function ServiceDetailPage({ slug }: { slug: ServicePageSlug }) {
                 <div className="mt-7 flex flex-col gap-3">
                   <button
                     type="button"
-                    onClick={() => requestQuoteRoute(primary.apiValue, navigate)}
+                    onClick={() => openWizard(primary.apiValue)}
                     className="inline-flex items-center justify-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
                   >
                     {c.quoteCta}

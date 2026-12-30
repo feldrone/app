@@ -1,6 +1,7 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Mail, MessageCircle, Phone, PhoneCall } from "lucide-react";
 import PageHeader from "../components/PageHeader";
-import QuoteForm from "../components/QuoteForm";
+import ProjectWizard from "../components/ProjectWizard";
 import Reveal from "../components/Reveal";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
@@ -8,6 +9,8 @@ import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 import { breadcrumbNode } from "../router/jsonld";
+import { PENDING_SERVICE_KEY } from "../utils/quote";
+import { openCallback } from "../utils/wizard";
 
 /**
  * `/devis` — the quote route.
@@ -36,6 +39,21 @@ export default function DevisPage() {
     ],
   });
 
+  /* Phase 1 — the page embeds the project wizard instead of the flat form, so
+     there is one request journey everywhere. A service page that still hands
+     over its canonical `apiValue` through sessionStorage pre-selects step 1. */
+  const [pendingService, setPendingService] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    try {
+      const value = window.sessionStorage.getItem(PENDING_SERVICE_KEY);
+      if (!value) return;
+      window.sessionStorage.removeItem(PENDING_SERVICE_KEY);
+      setPendingService(value);
+    } catch {
+      /* storage unavailable — the visitor picks the service on step 1 */
+    }
+  }, []);
+
   const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
     ct.whatsappMessage("", ""),
   )}`;
@@ -62,7 +80,7 @@ export default function DevisPage() {
                 {t.title}
               </h2>
               <Reveal>
-                <QuoteForm />
+                <ProjectWizard inline open initialService={pendingService} />
               </Reveal>
             </div>
 
@@ -74,6 +92,18 @@ export default function DevisPage() {
                   </h2>
                   <p className="mt-4 text-[13.5px] leading-relaxed text-ink-soft">{t.asideBody}</p>
                   <div className="mt-7 flex flex-col gap-3">
+                    {/* Phase 1 — the callback request is a `type: "callback"`
+                        record in the same register, with a morning/afternoon
+                        slot. It sits with the direct channels because that is
+                        what it is: another way to be reached. */}
+                    <button
+                      type="button"
+                      onClick={() => openCallback()}
+                      className="inline-flex items-center justify-center gap-2 border border-navy-900 bg-navy-900 px-5 py-3 text-[13px] font-medium text-white transition-colors hover:bg-navy-800"
+                    >
+                      <PhoneCall size={15} aria-hidden="true" />
+                      {dict.wizard.callback.title}
+                    </button>
                     <a
                       href={`tel:${company.phoneHref}`}
                       className="inline-flex items-center justify-center gap-2 border border-line-strong px-5 py-3 text-[13px] font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"

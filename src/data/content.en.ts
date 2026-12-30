@@ -966,7 +966,7 @@ export const en: Dictionary = {
     t6: "Your email",
     t7: "Choose a password",
     t8: "Your details",
-    serviceLabel: "Service",
+    serviceLabel: "Service", serviceErr: "Choose a service.",
     projectNamePh: "e.g. Block B survey",
     projectNameErr: "Project name required (256 characters max).",
     place: "Precise location",

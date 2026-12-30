@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { openWizard } from "../utils/wizard";
 import { Link, useRouter } from "../router";
 import { PATHS, publishedServicePages, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
@@ -290,13 +291,18 @@ export default function Header() {
         <div className="lg:hidden">
           <LanguageSwitcher variant="sheet" onSelect={() => setOpen(false)} className="mb-4" />
         </div>
-        <Link
-          to={PATHS.devis}
-          onClick={() => setOpen(false)}
-          className="flex items-center justify-center gap-2 bg-navy-900 px-5 py-4.5 text-[15px] font-medium tracking-wide text-white transition-colors hover:bg-navy-800"
+        {/* Phase 1 — the CTA opens the project wizard where the visitor is,
+            instead of sending them to another page first. */}
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            openWizard();
+          }}
+          className="flex w-full items-center justify-center gap-2 bg-navy-900 px-5 py-4.5 text-[15px] font-medium tracking-wide text-white transition-colors hover:bg-navy-800"
         >
           {dict.nav.cta}
-        </Link>
+        </button>
       </div>
     </div>
   );
@@ -355,12 +361,13 @@ export default function Header() {
 
           <div className="hidden items-center gap-3 xl:flex">
             <LanguageSwitcher />
-            <Link
-              to={PATHS.devis}
+            <button
+              type="button"
+              onClick={() => openWizard()}
               className="inline-flex items-center gap-2 whitespace-nowrap bg-navy-900 px-4 py-2.5 text-[12.5px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px 2xl:px-5 2xl:text-[13px]"
             >
               {dict.nav.cta}
-            </Link>
+            </button>
           </div>
 
           {/* Below xl the rail (9 links + selector + CTA) does not fit, so nav and

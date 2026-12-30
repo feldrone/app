@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Compass, RotateCcw } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { Link, useRouter } from "../router";
+import { Link } from "../router";
 import { PATHS, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import {
@@ -14,7 +14,7 @@ import {
   type FinderContextId,
   type FinderNeedId,
 } from "../data/finder";
-import { requestQuoteRoute } from "../utils/quote";
+import { openWizard } from "../utils/wizard";
 import { cn } from "../utils/cn";
 
 /**
@@ -44,7 +44,6 @@ import { cn } from "../utils/cn";
  */
 export default function ServiceFinder() {
   const dict = useDict();
-  const { navigate } = useRouter();
   const t = dict.finder;
 
   const [need, setNeed] = useState<FinderNeedId | null>(null);
@@ -190,7 +189,7 @@ export default function ServiceFinder() {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <button
                     type="button"
-                    onClick={() => requestQuoteRoute(apiValue, navigate)}
+                    onClick={() => openWizard(apiValue)}
                     className="inline-flex min-h-12 items-center justify-center gap-2 bg-navy-900 px-7 py-3.5 text-[13.5px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
                   >
                     {dict.routes.common.quoteCta}

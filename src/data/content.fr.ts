@@ -983,7 +983,7 @@ export const fr: Dictionary = {
     t6: "Votre email",
     t7: "Choisissez un mot de passe",
     t8: "Vos informations",
-    serviceLabel: "Service",
+    serviceLabel: "Service", serviceErr: "Choisissez un service.",
     projectNamePh: "Ex. Relevé de la cité B",
     projectNameErr: "Nom de projet requis (256 caractères maximum).",
     place: "Lieu précis",

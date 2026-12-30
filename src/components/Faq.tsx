@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
 import { useDict } from "../i18n";
-import { requestQuote } from "../utils/quote";
+import { openWizard } from "../utils/wizard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { cn } from "../utils/cn";
@@ -40,7 +40,7 @@ export default function Faq() {
             <Reveal>
               <button
                 type="button"
-                onClick={() => requestQuote("Autre")}
+                onClick={() => openWizard()}
                 className="mt-7 inline-flex items-center gap-2 border border-line-strong px-5 py-3 md:mt-10 text-[13px] font-medium tracking-wide text-navy-900 transition-[border-color,background-color,transform] duration-200 hover:border-navy-900 hover:bg-paper active:translate-y-px"
               >
                 {t.askCta}

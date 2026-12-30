@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { useDict, type Dictionary } from "../i18n";
 import { Link } from "../router";
 import { routeForLegacyService } from "../router/routes";
-import { requestQuote } from "../utils/quote";
+import { openWizard } from "../utils/wizard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { cn } from "../utils/cn";
@@ -191,7 +191,7 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
           )}
           <button
             type="button"
-            onClick={() => requestQuote(service.apiValue)}
+            onClick={() => openWizard(service.apiValue)}
             className={cn(
               "inline-flex min-h-11 items-center justify-center px-5 text-[12.5px] font-medium transition-colors duration-200 active:translate-y-px",
               lead

@@ -1,6 +1,5 @@
 import { PhoneCall } from "lucide-react";
-import { useRouter } from "../router";
-import { PATHS } from "../router/routes";
+import { openWizard } from "../utils/wizard";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
 import { cn } from "../utils/cn";
@@ -38,20 +37,10 @@ import { cn } from "../utils/cn";
  */
 export default function MobileActionDock() {
   const dict = useDict();
-  const { path, navigate } = useRouter();
-
-  const formIsHere = path === PATHS.devis || path === PATHS.contact;
-
-  const goToForm = () => {
-    if (!formIsHere) {
-      navigate(PATHS.devis);
-      return;
-    }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById("quote-form")
-      ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  };
+  /* Phase 1 — the dock no longer navigates or hunts for an in-page form: the
+     request journey is a dialog mounted once at shell level, so the button
+     behaves the same on every route, including `/devis` itself. */
+  const goToForm = () => openWizard();
 
   return (
     <nav

@@ -1,0 +1,999 @@
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
+} from "react";
+import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, Loader2, Mail, MessageCircle, X } from "lucide-react";
+import { company } from "../data/company";
+import { FEATURES, isBudgetId } from "../data/features";
+import { publishedServices } from "../data/sections";
+import { useDict, type Dictionary } from "../i18n";
+import { ACCOUNTS_ENABLED } from "../lib/accounts";
+import { Link } from "../router";
+import { PATHS } from "../router/routes";
+import { cn } from "../utils/cn";
+
+/**
+ * `ProjectWizard` — the guided project request.
+ *
+ * One component, two mounts:
+ *   · as a dialog, opened from any "Demander un devis" in the site (the host
+ *     lives in `WizardHost`, mounted once at shell level);
+ *   · inline on `/devis`, where the page embeds the same steps instead of a
+ *     separate form, so there is exactly one request journey to maintain.
+ *
+ * Contract with the API (`POST /api/quote`, see `lib/quote-core.mjs`):
+ * `type: "quote"` plus the base fields the endpoint has always required
+ * (name, phone, wilaya, service, message ≥ 15) and the wizard's structured
+ * extras (projectName, location, timing, budget, clientType, taxId). Budget
+ * comes from the owner's closed list in `src/data/features.ts`; the honeypot
+ * field `website` still ships, and the success state still shows the reference
+ * the server returned. When the request cannot be stored — no API here (404 /
+ * 405), no durable store (503), a timeout — nothing is claimed as sent: the
+ * visitor gets the direct e-mail and WhatsApp channels instead.
+ *
+ * The password step exists but stays invisible until the Supabase variables are
+ * set (`src/lib/accounts.ts`): section 0 answers COMPTES_CLIENTS "oui", and the
+ * spec activates it when the keys exist. A password is never posted to the
+ * quote endpoint and never written to the draft.
+ */
+
+const API_ENDPOINT = "/api/quote";
+/** Session-scoped draft: cleared with the tab, never a cookie, never synced. */
+const DRAFT_KEY = "fel-drone:wizard-draft";
+const DESC_MAX = 2000;
+
+type StepId = "project" | "place" | "timing" | "description" | "budget" | "email" | "password" | "info";
+
+type Values = {
+  service: string;
+  projectName: string;
+  place: string;
+  timing: string;
+  description: string;
+  budget: string;
+  email: string;
+  password: string;
+  clientType: "particulier" | "entreprise";
+  company: string;
+  taxId: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  wilaya: string;
+  consent: boolean;
+  website: string;
+};
+
+const EMPTY: Values = {
+  service: "",
+  projectName: "",
+  place: "",
+  timing: "",
+  description: "",
+  budget: "",
+  email: "",
+  password: "",
+  clientType: "particulier",
+  company: "",
+  taxId: "",
+  firstName: "",
+  lastName: "",
+  phone: "",
+  wilaya: "",
+  consent: false,
+  website: "",
+};
+
+type Errors = Partial<Record<keyof Values, string>>;
+type Status = "idle" | "submitting" | "success" | "error" | "offline";
+
+/** The steps a visitor actually sees: password only with client accounts on. */
+const stepIds = (): StepId[] =>
+  ACCOUNTS_ENABLED
+    ? ["project", "place", "timing", "description", "budget", "email", "password", "info"]
+    : ["project", "place", "timing", "description", "budget", "email", "info"];
+
+const titleOf = (id: StepId, t: Dictionary["wizard"]) =>
+  ({ project: t.t1, place: t.t2, timing: t.t3, description: t.t4, budget: t.t5, email: t.t6, password: t.t7, info: t.t8 })[id];
+
+const budgetLabel = (id: string, t: Dictionary["wizard"]) =>
+  id === "moins-30k"
+    ? t.budgets.moins30k
+    : id === "30k-60k"
+      ? t.budgets.k30_60
+      : id === "60k-150k"
+        ? t.budgets.k60_150
+        : id === "plus-150k"
+          ? t.budgets.plus150k
+          : id === "inconnu"
+            ? t.budgets.unknown
+            : "";
+
+const digits = (v: string) => (v.match(/\d/g) ?? []).length;
+
+/** Client-side mirror of `validateQuote()` — same limits, same closed lists. */
+function validateStep(id: StepId, v: Values, t: Dictionary["wizard"]): Errors {
+  const e: Errors = {};
+  const projectName = v.projectName.trim();
+  const place = v.place.trim();
+  const timing = v.timing.trim();
+  const description = v.description.trim();
+  const email = v.email.trim();
+  const firstName = v.firstName.trim();
+  const lastName = v.lastName.trim();
+  const phone = v.phone.trim();
+
+  if (id === "project") {
+    if (!v.service) e.service = t.serviceErr;
+    if (projectName.length < 2 || projectName.length > 256) e.projectName = t.projectNameErr;
+  }
+  if (id === "place" && place.length > 512) e.place = t.placeErr;
+  if (id === "timing" && (timing.length < 2 || timing.length > 256)) e.timing = t.timingErr;
+  if (id === "description" && (description.length < 15 || description.length > DESC_MAX)) e.description = t.descErr;
+  if (id === "budget" && !isBudgetId(v.budget)) e.budget = t.budgetErr;
+  if (id === "email") {
+    if (!email) e.email = t.emailRequired;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) e.email = t.emailErr;
+  }
+  if (id === "password" && v.password.length < 8) e.password = t.passwordErr;
+  if (id === "info") {
+    if (!firstName || firstName.length > 80 || !lastName || lastName.length > 80) {
+      e.firstName = t.nameErr;
+      e.lastName = t.nameErr;
+    }
+    if (!/^[+0-9][0-9 ().+/–-]{5,19}$/.test(phone) || digits(phone) < 8 || digits(phone) > 15) e.phone = t.phoneErr;
+    if (v.wilaya.trim().length < 2) e.wilaya = t.wilayaErr;
+    if (v.clientType === "entreprise" && v.company.trim().length < 2) e.company = t.companyErr;
+    if (!v.consent) e.consent = t.consentError;
+  }
+  return e;
+}
+
+export default function ProjectWizard({
+  open,
+  onClose,
+  initialService,
+  inline = false,
+}: {
+  /** Dialog mount: whether the panel is shown. Ignored when `inline`. */
+  open: boolean;
+  onClose?: () => void;
+  /** Canonical French `apiValue`, pre-selected when the visitor came from a service. */
+  initialService?: string;
+  /** Render the steps inside the page (`/devis`) instead of a dialog. */
+  inline?: boolean;
+}) {
+  const dict = useDict();
+  const t = dict.wizard;
+  const ct = dict.contact;
+  const uid = useId();
+  const idOf = (name: string) => `${uid}-wiz-${name}`;
+
+  const services = useMemo(() => publishedServices(dict), [dict]);
+  const steps = useMemo(stepIds, []);
+  const [index, setIndex] = useState(0);
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const [reference, setReference] = useState<string | null>(null);
+  const [draftNote, setDraftNote] = useState(false);
+
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const openerRef = useRef<Element | null>(null);
+  const stepId = steps[Math.min(index, steps.length - 1)];
+  const shown = inline || open;
+
+  /* -- draft ---------------------------------------------------------- */
+  /** Restore the session draft once per opening; keep the service that the
+   *  caller pre-selected, because it is the visitor's current intent. */
+  useEffect(() => {
+    if (!shown) return;
+    let restored: Partial<Values> | null = null;
+    try {
+      const raw = window.sessionStorage.getItem(DRAFT_KEY);
+      if (raw) restored = JSON.parse(raw) as Partial<Values>;
+    } catch {
+      restored = null;
+    }
+    const service = initialService ?? "";
+    if (restored && Object.keys(restored).length > 0) {
+      // A password and the honeypot are never read back from storage.
+      const safe: Partial<Values> = { ...restored, password: "", website: "" };
+      setValues({ ...EMPTY, ...safe, service: service || safe.service || "" });
+      setDraftNote(true);
+    } else {
+      setValues({ ...EMPTY, service });
+      setDraftNote(false);
+    }
+    setIndex(0);
+    setErrors({});
+    setStatus("idle");
+    setReference(null);
+    openerRef.current = document.activeElement;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, initialService]);
+
+  /** Save the draft (without the password) while the visitor types. */
+  useEffect(() => {
+    if (!shown || status === "success") return;
+    try {
+      const rest: Partial<Values> = { ...values, password: "", website: "" };
+      const filled = Object.entries(rest).some(
+        ([k, v]) => (k === "consent" || k === "clientType" ? false : String(v ?? "").trim() !== ""),
+      );
+      if (filled) window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(rest));
+    } catch {
+      /* private mode or storage full — the wizard keeps working without a draft */
+    }
+  }, [values, shown, status]);
+
+  /* -- dialog behaviour ---------------------------------------------- */
+  useEffect(() => {
+    if (inline || !open) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") onClose?.();
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open, inline, onClose]);
+
+  /** Focus the first control of the panel whenever the step changes. */
+  useEffect(() => {
+    if (!shown) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(
+      () => {
+        const el = panelRef.current?.querySelector<HTMLElement>(
+          "input:not([type='hidden']):not([tabindex='-1']), select, textarea",
+        );
+        el?.focus({ preventScroll: true });
+      },
+      reduce ? 0 : 120,
+    );
+    return () => window.clearTimeout(timer);
+  }, [index, shown, status]);
+
+  /* -- actions -------------------------------------------------------- */
+  const set = (name: keyof Values) => (ev: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const target = ev.target as HTMLInputElement;
+    const next = target.type === "checkbox" ? target.checked : target.value;
+    setValues((v) => ({ ...v, [name]: next }) as Values);
+    setErrors((e) => ({ ...e, [name]: undefined }));
+  };
+
+  const goNext = () => {
+    const found = validateStep(stepId, values, t);
+    if (Object.keys(found).length > 0) {
+      setErrors(found);
+      return;
+    }
+    setErrors({});
+    setIndex((i) => Math.min(i + 1, steps.length - 1));
+  };
+
+  const goBack = () => {
+    setErrors({});
+    setIndex((i) => Math.max(i - 1, 0));
+  };
+
+  const jumpTo = useCallback(
+    (id: StepId) => {
+      const at = steps.indexOf(id);
+      if (at >= 0) {
+        setErrors({});
+        setIndex(at);
+      }
+    },
+    [steps],
+  );
+
+  /** The maintenance flow asks where the drone is, and what is wrong with it. */
+  const isMaintenance = values.service === "Maintenance & diagnostic drone";
+
+  const payload = () => ({
+    type: "quote",
+    name: `${values.firstName.trim()} ${values.lastName.trim()}`.trim(),
+    phone: values.phone.trim(),
+    email: values.email.trim() || null,
+    company: values.clientType === "entreprise" ? values.company.trim() || null : null,
+    wilaya: values.wilaya.trim(),
+    service: values.service,
+    message: values.description.trim(),
+    projectName: values.projectName.trim(),
+    location: values.place.trim() || null,
+    timing: values.timing.trim(),
+    budget: values.budget,
+    clientType: values.clientType,
+    taxId: values.taxId.trim() || null,
+    website: values.website,
+  });
+
+  const fallbackMail = () => {
+    const lines = [
+      `${t.t1} : ${values.projectName.trim()}`,
+      `${t.serviceLabel} : ${values.service}`,
+      `${isMaintenance ? t.placeMaint : t.place} : ${values.place.trim()}`,
+      `${t.t3} : ${values.timing.trim()}`,
+      `${t.t5} : ${budgetLabel(values.budget, t)}`,
+      `${t.t4} : ${values.description.trim()}`,
+      `${ct.form.wilaya} : ${values.wilaya.trim()}`,
+      `${t.phone} : ${values.phone.trim()}`,
+    ].filter((line) => !line.endsWith(": "));
+    return `mailto:${company.email}?subject=${encodeURIComponent(`${t.title} — ${values.projectName.trim()}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  };
+
+  const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(
+    ct.whatsappMessage(values.service, values.wilaya.trim()),
+  )}`;
+
+  const submit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    const found = validateStep(stepId, values, t);
+    if (Object.keys(found).length > 0) {
+      setErrors(found);
+      return;
+    }
+    setStatus("submitting");
+    try {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 12000);
+      const res = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload()),
+        signal: controller.signal,
+      });
+      window.clearTimeout(timer);
+
+      if (res.ok) {
+        const data = (await res.json().catch(() => null)) as { id?: string } | null;
+        setReference(data?.id ? data.id.slice(0, 8).toUpperCase() : null);
+        setStatus("success");
+        try {
+          window.sessionStorage.removeItem(DRAFT_KEY);
+        } catch {
+          /* nothing to clear */
+        }
+      } else if (res.status === 429) {
+        setStatus("error");
+      } else if (res.status === 404 || res.status === 405 || res.status === 503) {
+        // No API on this host, or no durable store behind it: nothing was kept,
+        // so the honest answer is the direct-contact fallback.
+        setStatus("offline");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("offline");
+    }
+  };
+
+  const close = () => {
+    onClose?.();
+    if (!inline && openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true });
+  };
+
+  const serviceOptions = services.map((s) => ({ value: s.apiValue, label: s.title }));
+  const total = steps.length;
+
+  /* -- panels --------------------------------------------------------- */
+  const stepBody = () => {
+    if (status === "success") {
+      return (
+        <div className="py-4">
+          <CheckCircle2 size={26} aria-hidden="true" className="text-signal-700" />
+          {reference ? <p className="mt-4 text-[14px] text-ink">{t.successRef(reference)}</p> : null}
+          <p className="mt-3 text-[13px] leading-6 text-mute">{ct.form.reassure}</p>
+        </div>
+      );
+    }
+
+    if (status === "error" || status === "offline") {
+      return (
+        <div className="py-4">
+          <AlertCircle size={26} aria-hidden="true" className="text-error" />
+          <p className="mt-4 text-[14px] leading-7 text-ink-soft">{t.errorBody}</p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={fallbackMail()}
+              className="inline-flex items-center justify-center gap-2 border border-navy-900 bg-navy-900 px-5 py-3 text-[13px] font-medium text-white transition-colors hover:bg-navy-800"
+            >
+              <Mail size={15} aria-hidden="true" /> {t.fallbackEmail}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-line-strong px-5 py-3 text-[13px] font-medium text-navy-900 transition-colors hover:border-navy-900"
+            >
+              <MessageCircle size={15} aria-hidden="true" /> {t.fallbackWhatsapp}
+            </a>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <button type="button" onClick={() => setStatus("idle")} className="text-[13px] font-medium text-navy-900 underline underline-offset-4">
+              {t.submit}
+            </button>
+            <button type="button" onClick={goBack} className="text-[13px] text-mute underline underline-offset-4">
+              {t.back}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    const err = (name: keyof Values) => errors[name];
+
+    if (stepId === "project") {
+      return (
+        <div className="space-y-7">
+          <SelectField
+            id={idOf("service")}
+            label={t.serviceLabel}
+            required
+            value={values.service}
+            error={err("service")}
+            onChange={set("service")}
+            placeholder={t.serviceLabel}
+            options={serviceOptions}
+          />
+          <TextField
+            id={idOf("projectName")}
+            label={t.t1}
+            required
+            value={values.projectName}
+            error={err("projectName")}
+            onChange={set("projectName")}
+            placeholder={t.projectNamePh}
+            maxLength={256}
+            autoComplete="off"
+          />
+        </div>
+      );
+    }
+
+    if (stepId === "place") {
+      return (
+        <TextField
+          id={idOf("place")}
+          label={isMaintenance ? t.placeMaint : t.place}
+          value={values.place}
+          error={err("place")}
+          onChange={set("place")}
+          placeholder={t.placePh}
+          maxLength={512}
+          autoComplete="street-address"
+          hint={t.counter(values.place.trim().length, 512)}
+        />
+      );
+    }
+
+    if (stepId === "timing") {
+      return (
+        <TextField
+          id={idOf("timing")}
+          label={t.t3}
+          required
+          value={values.timing}
+          error={err("timing")}
+          onChange={set("timing")}
+          placeholder={t.timingPh}
+          maxLength={256}
+          autoComplete="off"
+        />
+      );
+    }
+
+    if (stepId === "description") {
+      return (
+        <AreaField
+          id={idOf("description")}
+          label={isMaintenance ? t.descMaint : t.t4}
+          required
+          value={values.description}
+          error={err("description")}
+          onChange={set("description")}
+          placeholder={t.descPh}
+          maxLength={DESC_MAX}
+          hint={t.counter(values.description.trim().length, DESC_MAX)}
+        />
+      );
+    }
+
+    if (stepId === "budget") {
+      return (
+        <fieldset>
+          <legend className="mb-3 block text-[13px] font-medium text-navy-900">
+            {t.t5} <span className="text-signal-700" aria-hidden="true">*</span>
+          </legend>
+          <div className="grid gap-2.5">
+            {FEATURES.BUDGETS.map((id) => (
+              <label
+                key={id}
+                className={cn(
+                  "flex cursor-pointer items-center gap-3 border px-4 py-3.5 text-[14px] transition-colors",
+                  values.budget === id ? "border-navy-900 bg-white" : "border-line-strong hover:border-navy-900/40",
+                )}
+              >
+                <input
+                  type="radio"
+                  name={idOf("budget")}
+                  value={id}
+                  checked={values.budget === id}
+                  onChange={set("budget")}
+                  className="size-4 accent-navy-900"
+                />
+                <span className="text-ink">{budgetLabel(id, t)}</span>
+              </label>
+            ))}
+          </div>
+          {err("budget") ? <FieldError id={idOf("budget-error")}>{err("budget")}</FieldError> : null}
+        </fieldset>
+      );
+    }
+
+    if (stepId === "email") {
+      return (
+        <TextField
+          id={idOf("email")}
+          label={t.t6}
+          type="email"
+          required
+          value={values.email}
+          error={err("email")}
+          onChange={set("email")}
+          placeholder={t.emailPh}
+          maxLength={120}
+          autoComplete="email"
+          inputMode="email"
+        />
+      );
+    }
+
+    if (stepId === "password") {
+      return (
+        <TextField
+          id={idOf("password")}
+          label={t.password}
+          type="password"
+          required
+          value={values.password}
+          error={err("password")}
+          onChange={set("password")}
+          hint={t.passwordHint}
+          autoComplete="new-password"
+        />
+      );
+    }
+
+    // step "info" — identity, coverage, recap and consent.
+    const recap = [
+      { label: t.serviceLabel, value: values.service, step: "project" as StepId },
+      { label: t.t1, value: values.projectName.trim(), step: "project" as StepId },
+      { label: isMaintenance ? t.placeMaint : t.place, value: values.place.trim(), step: "place" as StepId },
+      { label: t.t3, value: values.timing.trim(), step: "timing" as StepId },
+      { label: t.t4, value: values.description.trim(), step: "description" as StepId },
+      { label: t.t5, value: budgetLabel(values.budget, t), step: "budget" as StepId },
+      { label: t.t6, value: values.email.trim(), step: "email" as StepId },
+    ].filter((row) => row.value.length > 0);
+
+    return (
+      <div className="space-y-7">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <TextField
+            id={idOf("firstName")}
+            label={t.firstName}
+            required
+            value={values.firstName}
+            error={err("firstName")}
+            onChange={set("firstName")}
+            maxLength={80}
+            autoComplete="given-name"
+          />
+          <TextField
+            id={idOf("lastName")}
+            label={t.lastName}
+            required
+            value={values.lastName}
+            error={err("lastName")}
+            onChange={set("lastName")}
+            maxLength={80}
+            autoComplete="family-name"
+          />
+        </div>
+        <TextField
+          id={idOf("phone")}
+          label={t.phone}
+          type="tel"
+          required
+          value={values.phone}
+          error={err("phone")}
+          onChange={set("phone")}
+          placeholder={t.phonePh}
+          maxLength={32}
+          autoComplete="tel"
+          inputMode="tel"
+        />
+        <SelectField
+          id={idOf("wilaya")}
+          label={ct.form.wilaya}
+          required
+          value={values.wilaya}
+          error={err("wilaya")}
+          onChange={set("wilaya")}
+          placeholder={ct.form.wilayaPlaceholder}
+          options={FEATURES.WILAYAS.map((w) => ({ value: w, label: w }))}
+        />
+        <fieldset>
+          <legend className="mb-3 block text-[13px] font-medium text-navy-900">{t.clientType}</legend>
+          <div className="flex flex-wrap gap-2.5">
+            {(["particulier", "entreprise"] as const).map((kind) => (
+              <label
+                key={kind}
+                className={cn(
+                  "flex cursor-pointer items-center gap-2.5 border px-4 py-3 text-[14px] transition-colors",
+                  values.clientType === kind ? "border-navy-900 bg-white" : "border-line-strong hover:border-navy-900/40",
+                )}
+              >
+                <input type="radio" name={idOf("clientType")} value={kind} checked={values.clientType === kind} onChange={set("clientType")} className="size-4" />
+                <span className="text-ink">{kind === "entreprise" ? t.entreprise : t.particulier}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {values.clientType === "entreprise" ? (
+          <div className="grid gap-6 sm:grid-cols-2">
+            <TextField
+              id={idOf("company")}
+              label={t.company}
+              required
+              value={values.company}
+              error={err("company")}
+              onChange={set("company")}
+              placeholder={t.companyPh}
+              maxLength={120}
+              autoComplete="organization"
+            />
+            <TextField
+              id={idOf("taxId")}
+              label={t.taxId}
+              value={values.taxId}
+              onChange={set("taxId")}
+              placeholder={t.taxIdPh}
+              maxLength={40}
+              autoComplete="off"
+            />
+          </div>
+        ) : null}
+
+        {recap.length > 0 ? (
+          <div className="border border-line-strong bg-white">
+            <p className="border-b border-line px-4 py-3 text-[12px] font-semibold tracking-[0.14em] text-mute uppercase">
+              {t.recapTitle}
+            </p>
+            <dl className="divide-y divide-line">
+              {recap.map((row) => (
+                <div key={row.label} className="flex items-start gap-3 px-4 py-3">
+                  <dt className="w-[38%] shrink-0 text-[12.5px] text-mute">{row.label}</dt>
+                  <dd className="min-w-0 flex-1 text-[13px] break-words text-ink">{row.value}</dd>
+                  <button
+                    type="button"
+                    onClick={() => jumpTo(row.step)}
+                    className="shrink-0 text-[12px] font-medium text-navy-900 underline underline-offset-4"
+                  >
+                    {t.recapEdit}
+                  </button>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : null}
+
+        <div>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              id={idOf("consent")}
+              type="checkbox"
+              checked={values.consent}
+              onChange={set("consent")}
+              aria-required="true"
+              aria-invalid={err("consent") ? true : undefined}
+              className="mt-0.5 size-4 shrink-0"
+            />
+            <span className="text-[13px] leading-6 text-ink-soft">
+              {t.consent}{" "}
+              <Link to={PATHS.data} onClick={inline ? undefined : close} className="font-medium text-navy-900 underline underline-offset-4">
+                {t.consentLink}
+              </Link>
+            </span>
+          </label>
+          {err("consent") ? <FieldError id={idOf("consent-error")}>{err("consent")}</FieldError> : null}
+        </div>
+
+        {/* Honeypot: same field name the API has always ignored. */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor={idOf("website")}>{ct.form.honeypot}</label>
+          <input id={idOf("website")} name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} />
+        </div>
+      </div>
+    );
+  };
+
+  const isLast = index === steps.length - 1;
+
+  const panel = (
+    <div
+      ref={panelRef}
+      className={cn(
+        "flex w-full flex-col bg-paper",
+        inline ? "border border-line-strong" : "max-h-[92dvh] border border-line-strong shadow-[0_24px_60px_-24px_rgba(14,31,48,0.45)]",
+      )}
+    >
+      <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
+        <div className="min-w-0">
+          <p className="text-[11.5px] font-semibold tracking-[0.16em] text-mute uppercase">
+            {status === "success" || status === "error" || status === "offline" ? t.title : t.step(index + 1, total)}
+          </p>
+          <h2 id={idOf("title")} className="mt-1.5 font-display text-[19px] leading-tight font-semibold text-ink sm:text-[22px]">
+            {status === "success"
+              ? t.successTitle
+              : status === "error" || status === "offline"
+                ? t.errorTitle
+                : titleOf(stepId, t)}
+          </h2>
+        </div>
+        {inline ? null : (
+          <button
+            type="button"
+            onClick={close}
+            aria-label={t.close}
+            className="-me-1 shrink-0 border border-transparent p-2 text-mute transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {/* Step rail — one segment per visible step, no numbering to re-flow when
+          the password step is hidden. */}
+      {status === "idle" || status === "submitting" ? (
+        <div className="flex gap-1 px-5 pt-4 sm:px-7" aria-hidden="true">
+          {steps.map((id, i) => (
+            <span key={id} className={cn("h-0.5 flex-1", i <= index ? "bg-navy-900" : "bg-line-strong")} />
+          ))}
+        </div>
+      ) : null}
+
+      <form
+        onSubmit={status === "idle" ? (isLast ? submit : (ev) => { ev.preventDefault(); goNext(); }) : undefined}
+        className="flex min-h-0 flex-1 flex-col"
+      >
+        <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7", inline ? "" : "sm:max-h-[52dvh]")}>
+          {draftNote && status === "idle" ? <p className="mb-5 text-[12px] text-mute">{t.draftNote}</p> : null}
+          {stepBody()}
+        </div>
+
+        {status === "success" ? (
+          inline ? null : (
+            <div className="border-t border-line px-5 py-4 sm:px-7">
+              <button
+                type="button"
+                onClick={close}
+                className="w-full border border-navy-900 bg-navy-900 px-5 py-3.5 text-[13.5px] font-medium text-white transition-colors hover:bg-navy-800 sm:w-auto"
+              >
+                {t.successClose}
+              </button>
+            </div>
+          )
+        ) : status === "idle" || status === "submitting" ? (
+          <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-7">
+            <button
+              type="button"
+              onClick={index === 0 ? close : goBack}
+              disabled={status === "submitting"}
+              className="inline-flex items-center gap-1.5 px-1 py-2 text-[13px] font-medium text-mute transition-colors hover:text-ink disabled:opacity-50"
+            >
+              <ChevronLeft size={16} aria-hidden="true" className="rtl:rotate-180" />
+              {index === 0 ? t.cancel : t.back}
+            </button>
+            {isLast ? (
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="inline-flex items-center gap-2 border border-navy-900 bg-navy-900 px-5 py-3 text-[13.5px] font-medium text-white transition-colors hover:bg-navy-800 disabled:opacity-60"
+              >
+                {status === "submitting" ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+                {t.submit}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={goNext}
+                className="inline-flex items-center gap-2 border border-navy-900 bg-navy-900 px-5 py-3 text-[13.5px] font-medium text-white transition-colors hover:bg-navy-800"
+              >
+                {t.next}
+                <ChevronRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+              </button>
+            )}
+          </div>
+        ) : null}
+      </form>
+    </div>
+  );
+
+  if (inline) return <div className="w-full">{panel}</div>;
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
+      <div className="absolute inset-0 bg-navy-900/60" onClick={close} aria-hidden="true" />
+      <div role="dialog" aria-modal="true" aria-labelledby={idOf("title")} className="relative w-full sm:max-w-[600px]">
+        {panel}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Field primitives — the same underline rhythm as `QuoteForm`.        */
+/* ------------------------------------------------------------------ */
+
+function FieldError({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p id={id} role="alert" className="mt-2 flex items-center gap-1.5 text-[12.5px] text-error">
+      <AlertCircle size={14} aria-hidden="true" /> {children}
+    </p>
+  );
+}
+
+function Label({ htmlFor, children, required }: { htmlFor: string; children: ReactNode; required?: boolean }) {
+  return (
+    <label htmlFor={htmlFor} className="mb-2 block text-[13px] font-medium text-navy-900">
+      {children} {required ? <span className="text-signal-700" aria-hidden="true">*</span> : null}
+    </label>
+  );
+}
+
+type ChangeHandler = (ev: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+
+function TextField({
+  id,
+  label,
+  error,
+  hint,
+  required,
+  onChange,
+  ...rest
+}: { id: string; label: string; error?: string; hint?: string; required?: boolean; onChange: ChangeHandler } & Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "onChange"
+>) {
+  return (
+    <div>
+      <Label htmlFor={id} required={required}>
+        {label}
+      </Label>
+      <input
+        id={id}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        onChange={onChange}
+        {...rest}
+        className={cn(
+          "w-full border-0 border-b bg-transparent px-0.5 py-3 text-[14px] text-ink outline-none transition-colors placeholder:text-mute focus:border-navy-900",
+          error ? "border-error" : "border-line-strong",
+        )}
+      />
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : hint ? <p className="mt-2 text-[11.5px] text-mute">{hint}</p> : null}
+    </div>
+  );
+}
+
+function AreaField({
+  id,
+  label,
+  error,
+  hint,
+  required,
+  onChange,
+  ...rest
+}: { id: string; label: string; error?: string; hint?: string; required?: boolean; onChange: ChangeHandler } & Omit<
+  TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "onChange"
+>) {
+  return (
+    <div>
+      <Label htmlFor={id} required={required}>
+        {label}
+      </Label>
+      <textarea
+        id={id}
+        rows={5}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        onChange={onChange}
+        {...rest}
+        className={cn(
+          "w-full resize-y border bg-white px-3.5 py-3 text-[14px] leading-7 text-ink outline-none transition-colors placeholder:text-mute focus:border-navy-900",
+          error ? "border-error" : "border-line-strong",
+        )}
+      />
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : hint ? <p className="mt-2 text-[11.5px] text-mute">{hint}</p> : null}
+    </div>
+  );
+}
+
+function SelectField({
+  id,
+  label,
+  error,
+  required,
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  required?: boolean;
+  value: string;
+  onChange: ChangeHandler;
+  options: { value: string; label: string }[];
+  placeholder: string;
+}) {
+  return (
+    <div>
+      <Label htmlFor={id} required={required}>
+        {label}
+      </Label>
+      <div className="relative">
+        <select
+          id={id}
+          value={value}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          onChange={onChange}
+          className={cn(
+            "w-full appearance-none border bg-white px-3.5 py-3 pe-10 text-[14px] text-ink outline-none transition-colors focus:border-navy-900",
+            error ? "border-error" : "border-line-strong",
+            value ? "" : "text-mute",
+          )}
+        >
+          <option value="">{placeholder}</option>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDownIcon />
+      </div>
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : null}
+    </div>
+  );
+}
+
+function ChevronDownIcon() {
+  return (
+    <span className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-mute" aria-hidden="true">
+      <ChevronRight size={16} className="rotate-90 rtl:-rotate-90" />
+    </span>
+  );
+}

@@ -966,7 +966,7 @@ export const ar: Dictionary = {
     t6: "بريدك الإلكتروني",
     t7: "اختر كلمة مرور",
     t8: "معلوماتك",
-    serviceLabel: "الخدمة",
+    serviceLabel: "الخدمة", serviceErr: "اختر خدمة.",
     projectNamePh: "مثال: مسح الحي ب",
     projectNameErr: "اسم المشروع مطلوب (256 حرفًا كحد أقصى).",
     place: "المكان بدقة",

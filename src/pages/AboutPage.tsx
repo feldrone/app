@@ -1,5 +1,6 @@
 import { Building2, ScrollText } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import { openWizard } from "../utils/wizard";
 import Reveal from "../components/Reveal";
 import Safety from "../components/Safety";
 import Expertise from "../components/Expertise";
@@ -179,12 +180,13 @@ export default function AboutPage() {
                 <p className="mt-5 max-w-2xl text-[14.5px] leading-relaxed text-ink-soft">{t.ctaBody}</p>
               </div>
               <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
-                <Link
-                  to={PATHS.devis}
+                <button
+                  type="button"
+                  onClick={() => openWizard()}
                   className="inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
                 >
                   {c.quoteCta}
-                </Link>
+                </button>
                 <Link
                   to={PATHS.services}
                   className="inline-flex items-center gap-2 border border-line-strong px-6 py-3.5 text-[13px] font-medium tracking-wide text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"

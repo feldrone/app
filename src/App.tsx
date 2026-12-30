@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import LegalNotice from "./components/LegalNotice";
 import Footer from "./components/Footer";
 import MobileActionDock from "./components/MobileActionDock";
+import WizardHost from "./components/WizardHost";
 import HomePage from "./pages/HomePage";
 import ServicesIndexPage from "./pages/ServicesIndexPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
@@ -75,6 +76,10 @@ function Shell() {
           (z-30 < z-40 < z-50), so opening the menu covers it instead of
           stacking two quote buttons. Desktop is untouched (`lg:hidden`). */}
       <MobileActionDock />
+      {/* Phase 1 — one host for the request dialogs: every "Demander un devis"
+          in the site dispatches `fel:wizard` (utils/wizard.ts) and this opens
+          the project wizard or the callback modal above everything else. */}
+      <WizardHost />
     </div>
   );
 }

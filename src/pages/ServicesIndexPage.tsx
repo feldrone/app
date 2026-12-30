@@ -1,12 +1,12 @@
 import PageHeader from "../components/PageHeader";
 import ServiceFinder from "../components/ServiceFinder";
 import Reveal from "../components/Reveal";
-import { Link, useRouter } from "../router";
+import { Link } from "../router";
 import { publishedServicePages, PATHS } from "../router/routes";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 import { breadcrumbNode, serviceListNode } from "../router/jsonld";
-import { requestQuoteRoute } from "../utils/quote";
+import { openWizard } from "../utils/wizard";
 import { cn } from "../utils/cn";
 import { IllustrationTag } from "../components/IllustrationTag";
 
@@ -19,7 +19,6 @@ import { IllustrationTag } from "../components/IllustrationTag";
  */
 export default function ServicesIndexPage() {
   const dict = useDict();
-  const { navigate } = useRouter();
   const t = dict.routes.services;
   const c = dict.routes.common;
   /* C6 — only the services the company can actually perform are catalogued;
@@ -140,7 +139,7 @@ export default function ServicesIndexPage() {
                     </Link>
                     <button
                       type="button"
-                      onClick={() => requestQuoteRoute(entry.apiValue, navigate)}
+                      onClick={() => openWizard(entry.apiValue)}
                       className={cn(
                         "inline-flex items-center gap-2 px-4 py-2 text-[12px] font-medium tracking-wide transition-colors",
                         entry.primary
@@ -181,7 +180,7 @@ export default function ServicesIndexPage() {
               <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
                 <button
                   type="button"
-                  onClick={() => navigate(PATHS.devis)}
+                  onClick={() => openWizard()}
                   className="inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
                 >
                   {c.quoteCta}

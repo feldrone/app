@@ -530,7 +530,7 @@ export type Dictionary = {
     step: (n: number, total: number) => string;
     next: string; back: string; cancel: string; submit: string;
     t1: string; t2: string; t3: string; t4: string; t5: string; t6: string; t7: string; t8: string;
-    serviceLabel: string;
+    serviceLabel: string; serviceErr: string;
     projectNamePh: string; projectNameErr: string;
     place: string; placePh: string; placeErr: string; placeMaint: string;
     timingPh: string; timingErr: string;
