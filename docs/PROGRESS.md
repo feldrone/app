@@ -74,10 +74,10 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 ## Phase 5 — support
 
-- [ ] `/support` : « Je suis déjà client » (scroll formulaire) + « Je découvre vos services » (assistant)
-- [ ] « Votre demande concerne » : Prestation / Location / Formation (selon section 0), sujets listés par branche
-- [ ] Formulaire nom, téléphone, e-mail, référence facultative, message → `type: support` ; lien FAQ
-- [ ] Gates ; commit + push + PROGRESS
+- [x] `/support` (`src/pages/SupportPage.tsx`) : « Je suis déjà client » fait défiler jusqu'au formulaire (`scrollIntoView`), « Je découvre vos services » ouvre l'assistant ; tuiles compactes en tête de page (exigence phase 3)
+- [x] « Votre demande concerne » (`src/data/support.ts`) : Prestation (toujours), Location (LOCATION = oui), Formation (FORMATION = non → invisible, ses 8 sujets restent dans les données) ; sujets par branche : prestation 4, location 4, formation 8 — vérifié par sonde : 2 branches visibles aujourd'hui ; la branche et son premier sujet sont sélectionnés d'office
+- [x] Formulaire nom, téléphone, e-mail, référence facultative, message → `POST /api/quote` avec `type: "support"` ; le couple branche + sujet part dans le champ libre existant `prestation` en libellé canonique français (« Location — Casse ou remplacement »), donc aucune modification d'API ni de colonne ; mêmes règles que le serveur (validation locale identique), honeypot `website`, états succès (référence courte) / erreur / hors ligne (e-mail pré-rempli + WhatsApp + téléphone, « rien n'a été envoyé ») ; lien vers la FAQ (`/contact#faq`) ; essai en direct : POST valide → `{ok:true,id}`, sans e-mail → 400 `email requis`, lecture admin → enregistrement complet avec `prestation` et `reference`
+- [x] Gates ; commit + push + PROGRESS — `14244d7` (données + dictionnaires), `649050c` (page, route, sitemap 17 URL) ; typecheck ✓, check:i18n ✓, brand:check ✓, test:api ✓ ALL PASSED, build ✓ 710,75 kB (gzip 214,58 kB) ; `/support` apparaît désormais seul dans le menu principal (`mainNav()`)
 
 ## Phase 6 — location
 
@@ -154,7 +154,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | `/admin` | Fait | registre privé : jeton Bearer, filtres type/statut, recherche, détail, PATCH statut, CSV neutralisé ; absent du sitemap, noindex (`bd9d1b5`) |
 | Tuiles accueil + menu | Fait | tuiles/barre/offres/preuves sociales (`8aeb54f`) ; menu dérivé du routeur (`3ef146e`) ; tuiles compactes prêtes, à monter sur les pages des phases 4–7 |
 | Prestations/secteurs, prices, guide, zones | Fait | `/prestations` + 3 secteurs publiés (3 masqués → `/services`), `/guide`, `/zones/el-tarf`, 10 entrées de prix vides, catalogue industrie prêt (`41c59a2`, `561b94c`) |
-| `/support` | Manquant → phase 5 | — |
+| `/support` | Fait | 2 branches visibles (Formation masquée), 8 + 4 + 4 sujets, formulaire `type: support` testé en direct, lien FAQ (`649050c`) |
 | Location (fleet vide) | Manquant → phase 6 | — |
 | Boutique (products vide) | Manquant → phase 7 | — |
 | `/reglementation`, `/formation` (invisible) | Manquant → phase 8 | — |
