@@ -39,12 +39,16 @@ import { publishedServices } from "../data/sections";
  * `routeForLegacyService`, and all seven photographs with their alt text and
  * intrinsic dimensions.
  */
-export default function Services() {
+export default function Services({ compact = false }: { compact?: boolean }) {
   const dict = useDict();
   const t = dict.services;
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-paper py-14 md:py-28 lg:py-36">
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className={cn("bg-paper", compact ? "py-12 lg:py-16" : "py-14 md:py-28 lg:py-36")}
+    >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         {/* Header band, then a full-width index.
             The index was first set beside the heading in an 8-of-12 column, and
@@ -57,7 +61,12 @@ export default function Services() {
             ("no price shown, no model or sensor invented, entries marked À
             compléter signal missing information"). That is a reviewer's note,
             not copy for a visitor, so the band is heading-only now. */}
-        <div className="grid grid-cols-1 gap-x-12 gap-y-8 border-b border-line pb-10 lg:grid-cols-12 lg:pb-12">
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-x-12 gap-y-8 border-b border-line lg:grid-cols-12",
+            compact ? "pb-8" : "pb-10 lg:pb-12",
+          )}
+        >
           <div className="lg:col-span-7">
             <SectionHeading
               id="services-heading"
@@ -71,7 +80,7 @@ export default function Services() {
         <Reveal>
           <div className="mt-2">
             {publishedServices(dict).map((service) => (
-              <ServiceRow key={service.slug} service={service} />
+              <ServiceRow key={service.slug} service={service} compact={compact} />
             ))}
           </div>
         </Reveal>
@@ -80,7 +89,21 @@ export default function Services() {
   );
 }
 
-function ServiceRow({ service }: { service: Dictionary["services"]["list"][number] }) {
+function ServiceRow({
+  service,
+  compact = false,
+}: {
+  service: Dictionary["services"]["list"][number];
+  /**
+   * Phase 3 — the landing page gained three bands (intent tiles, trust bar,
+   * offers), and the mobile home was already the longest page of the site. The
+   * index keeps every pole, its reference, its title, its coverage line and its
+   * two actions, but drops the photograph, the bullet list and the unfoldable
+   * method: those live on `/services` and on each service page, so nothing is
+   * removed from the site — only from the phone's first screen.
+   */
+  compact?: boolean;
+}) {
   const dict = useDict();
   const t = dict.services;
   const [open, setOpen] = useState(false);
@@ -90,7 +113,12 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
 
   return (
     <article className={cn("group index-row", lead && "index-row--lead")}>
-      <div className="grid grid-cols-1 gap-4 py-5 md:gap-5 md:py-7 lg:grid-cols-[3rem_10.5rem_minmax(0,1fr)_auto] lg:items-start lg:gap-7 lg:py-8">
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-4 md:gap-5 lg:items-start lg:gap-7",
+          compact ? "py-4 md:py-5 lg:grid-cols-[3rem_minmax(0,1fr)_auto]" : "py-5 md:py-7 lg:grid-cols-[3rem_10.5rem_minmax(0,1fr)_auto] lg:py-8",
+        )}
+      >
         {/* Catalogue reference — the dictionary's own number, used as a pointer.
             Order is explicit at every width: on a phone the photograph leads and
             the reference then labels the text block; from lg the four columns run
@@ -99,7 +127,12 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
           <span dir="ltr">{service.index}</span>
         </p>
 
-        <div className="relative order-1 hidden aspect-[16/9] w-full overflow-hidden bg-navy-900 md:block lg:order-2 lg:aspect-[4/3] lg:w-full">
+        <div
+          className={cn(
+            "relative order-1 hidden aspect-[16/9] w-full overflow-hidden bg-navy-900 lg:order-2 lg:aspect-[4/3] lg:w-full",
+            compact ? "" : "md:block",
+          )}
+        >
           <img
             src={service.image.src}
             srcSet={service.image.srcSet}
@@ -125,7 +158,11 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
             {service.intro}
           </p>
 
-          <ul className="mt-3 space-y-1 md:mt-4 md:space-y-1.5" aria-label={t.coverageLabel(service.title)}>
+          <ul
+            className={cn("mt-3 space-y-1 md:mt-4 md:space-y-1.5", compact && "hidden")}
+            aria-label={t.coverageLabel(service.title)}
+            aria-hidden={compact || undefined}
+          >
             {service.points.map((point) => (
               <li
                 key={point}
@@ -142,7 +179,10 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="mt-3.5 hidden min-h-9 w-fit items-center gap-2 border-b border-transparent py-1 text-[12px] font-semibold text-navy-700 transition-colors hover:border-navy-700 hover:text-navy-900 md:inline-flex md:mt-5"
+            className={cn(
+              "mt-3.5 hidden min-h-9 w-fit items-center gap-2 border-b border-transparent py-1 text-[12px] font-semibold text-navy-700 transition-colors hover:border-navy-700 hover:text-navy-900 md:mt-5",
+              compact ? "" : "md:inline-flex",
+            )}
           >
             {t.stepsToggle}
             <ChevronDown
@@ -153,9 +193,10 @@ function ServiceRow({ service }: { service: Dictionary["services"]["list"][numbe
           </button>
           <div
             id={panelId}
+            hidden={compact || undefined}
             className={cn(
               "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
-              open ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              open && !compact ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
             )}
           >
             <ol className="overflow-hidden" role="list">

@@ -1,4 +1,10 @@
 import Hero from "../components/Hero";
+import AnnouncementBanner from "../components/AnnouncementBanner";
+import IntentTiles from "../components/IntentTiles";
+import TrustBar from "../components/TrustBar";
+import Offers from "../components/Offers";
+import ClientLogos from "../components/ClientLogos";
+import Reviews from "../components/Reviews";
 import Services from "../components/Services";
 import Method from "../components/Method";
 import Demonstration from "../components/Demonstration";
@@ -41,7 +47,21 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Services />
+      {/* Phase 3 — under the opening: the closable announcement (only with a
+          supplied sentence), the intent tiles, the trust bar, the two offers,
+          then the client logos and the reviews, both of which render nothing
+          until the owner supplies them. */}
+      <AnnouncementBanner />
+      <IntentTiles />
+      <TrustBar />
+      <Offers />
+      <ClientLogos />
+      <Reviews />
+      {/* Phase 3 — compacted: the landing page keeps every pole with its
+          reference, title, coverage line and actions; the photograph, the
+          bullet list and the unfoldable method stay on `/services` and on each
+          service page, so the phone's home does not grow by three bands. */}
+      <Services compact />
       <Method />
       <Demonstration />
       <Equipment />
