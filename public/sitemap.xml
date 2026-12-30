@@ -20,6 +20,9 @@
   a lastmod that always reads "today" is worse than none, because crawlers stop
   trusting it.
 
+  Phase 5 (2026-12-30): `/support` added — a public page, reachable from the
+  main menu as soon as its route exists (`mainNav()` in src/data/site.ts).
+
   Phase 4 (2026-12-30): six URLs added — `/prestations` and the three sectors
   that publish at least three prestations (construction-btp, mines-carrieres,
   immobilier), `/guide`, and `/zones/el-tarf`. The other three sectors
@@ -93,6 +96,12 @@
   </url>
   <url>
     <loc>https://feldrone.vercel.app/guide</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/support</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

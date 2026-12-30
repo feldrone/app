@@ -42,6 +42,7 @@ export type RouteName =
   | "prestation"
   | "guide"
   | "zone"
+  | "support"
   | "data"
   | "admin"
   | "notFound";
@@ -68,6 +69,7 @@ export const PATHS = {
   prestations: "/prestations",
   guide: "/guide",
   zones: "/zones",
+  support: "/support",
   data: "/donnees-personnelles",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
@@ -152,6 +154,7 @@ export function allPaths(): string[] {
     PATHS.prestations,
     ...visibleSectors().map((sector) => prestationPath(sector.slug)),
     PATHS.guide,
+    PATHS.support,
     ...COVERAGE.map((zone) => zonePath(zone.slug)),
     PATHS.devis,
     PATHS.contact,
@@ -196,6 +199,7 @@ export function matchRoute(path: string): RouteMatch {
     }
   }
   if (path === PATHS.guide) return { name: "guide", path };
+  if (path === PATHS.support) return { name: "support", path };
   if (path.startsWith("/zones/")) {
     const slug = path.slice("/zones/".length);
     if (coverageBySlug(slug)) return { name: "zone", wilayaSlug: slug, path };

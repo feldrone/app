@@ -17,6 +17,7 @@ import PrestationsPage from "./pages/PrestationsPage";
 import PrestationSectorPage from "./pages/PrestationSectorPage";
 import GuidePage from "./pages/GuidePage";
 import ZonePage from "./pages/ZonePage";
+import SupportPage from "./pages/SupportPage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -71,6 +72,8 @@ function RouteView() {
       return <GuidePage />;
     case "zone":
       return match.wilayaSlug ? <ZonePage slug={match.wilayaSlug} /> : <NotFoundPage path={match.path} />;
+    case "support":
+      return <SupportPage />;
     case "data":
       return <DataPage />;
     case "admin":
