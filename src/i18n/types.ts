@@ -921,5 +921,73 @@ export type Dictionary = {
     drones: Record<string, { name: string; tagline: string; presentation: string; faq: Record<string, string> }>;
   };
 
+  /**
+   * Phase 7 — the shop (`/boutique`). `products` is keyed by `Product.id` and
+   * stays empty while the catalogue is empty; the label maps already carry the
+   * wording for the ids the owner has not used yet, so adding a product is data
+   * entry in one file.
+   */
+  shop: {
+    meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    legalNote: string;
+    categoriesTitle: string;
+    categories: { drones: string; accessoires: string; pieces: string };
+    availability: { in_stock: string; on_request: string; unavailable: string };
+    priceLabel: string;
+    featuredTitle: string;
+    sheetCta: string;
+    askCta: string;
+    noBasket: string;
+    emptyTitle: string;
+    emptyBody: string;
+    specsTitle: string;
+    specLabels: Record<string, string>;
+    otherProducts: string;
+    sheetMeta: (name: string) => string;
+    request: {
+      title: string;
+      lede: string;
+      productLabel: string;
+      productAdvice: string;
+      name: string;
+      namePlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      message: string;
+      messagePlaceholder: string;
+      honeypot: string;
+      required: string;
+      submit: string;
+      submitting: string;
+      footnote: string;
+      errors: {
+        nameRequired: string;
+        nameLength: string;
+        phoneRequired: string;
+        phoneInvalid: string;
+        emailInvalid: string;
+        messageLong: string;
+        rateLimited: string;
+      };
+      successTitle: string;
+      successRef: (reference: string) => string;
+      successBody: string;
+      successAgain: string;
+      errorTitle: string;
+      errorBody: string;
+      offlineTitle: string;
+      offlineBody: (phone: string) => string;
+      offlineEmail: string;
+      mailtoSubject: string;
+    };
+    /** Per-product copy, keyed by `Product.id`. Empty while the catalogue is. */
+    products: Record<string, { name: string; description: string }>;
+  };
+
   media: MediaAlts;
 };
