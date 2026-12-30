@@ -950,6 +950,7 @@ export const fr: Dictionary = {
       coverageTitle: "Près de chez vous",
       coverageLede: "Les wilayas dans lesquelles la société intervient.",
       coverageLink: "Voir la couverture",
+      other: "Autre",
     },
     prestation: {
       metaDescription: (sector) => `Prestations par drone pour ${sector} : livrables et demande de devis.`,

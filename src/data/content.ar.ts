@@ -933,6 +933,7 @@ export const ar: Dictionary = {
       coverageTitle: "قربك",
       coverageLede: "الولايات التي تنشط فيها الشركة.",
       coverageLink: "عرض التغطية",
+      other: "أمر آخر",
     },
     prestation: {
       metaDescription: (sector) => `خدمات بالطائرة المسيّرة لـ${sector}: المخرجات وطلب عرض سعر.`,

@@ -933,6 +933,7 @@ export const en: Dictionary = {
       coverageTitle: "Near you",
       coverageLede: "The wilayas where the company operates.",
       coverageLink: "See the coverage",
+      other: "Something else",
     },
     prestation: {
       metaDescription: (sector) => `Drone services for ${sector}: deliverables and quote request.`,

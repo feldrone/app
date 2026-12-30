@@ -278,6 +278,8 @@ export type RoutesCopy = {
     coverageTitle: string;
     coverageLede: string;
     coverageLink: string;
+    /** Phase 4 — "Autre" is not a sector: it opens the project wizard. */
+    other: string;
   };
   prestation: {
     metaDescription: (sector: string) => string;

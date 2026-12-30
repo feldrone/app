@@ -126,6 +126,15 @@ export default function PrestationSectorPage({ slug }: { slug: string }) {
                 </li>
               );
             })}
+            <li>
+              <button
+                type="button"
+                onClick={() => openWizard()}
+                className="inline-flex min-h-11 items-center gap-2 border border-line-strong px-4 py-2.5 text-[12.5px] font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"
+              >
+                {dict.routes.prestations.other}
+              </button>
+            </li>
           </ul>
         </div>
       </nav>

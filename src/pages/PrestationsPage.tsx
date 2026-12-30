@@ -97,6 +97,27 @@ export default function PrestationsPage() {
                   </li>
                 );
               })}
+              {/* "Autre" is not a sector: it opens the project wizard, where
+                  step 1 lists the services that can be performed. */}
+              <li className="bg-white">
+                <article className="flex h-full flex-col p-7 transition-colors duration-300 hover:bg-paper lg:p-8">
+                  <span className="index-row__n font-display text-[13px] font-semibold">
+                    {String(sectors.length + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-5 font-display text-[1.2rem] leading-snug font-medium tracking-tight text-navy-900">
+                    {t.other}
+                  </h3>
+                  <div className="mt-auto pt-7">
+                    <button
+                      type="button"
+                      onClick={() => openWizard()}
+                      className="inline-flex min-h-11 items-center bg-navy-900 px-5 py-2.5 text-[12.5px] font-medium text-white transition-colors hover:bg-navy-800 active:translate-y-px"
+                    >
+                      {c.quoteCta}
+                    </button>
+                  </div>
+                </article>
+              </li>
             </ul>
           </Reveal>
         </div>
