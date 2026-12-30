@@ -8,6 +8,7 @@ import {
   type ChangeEvent,
   type FormEvent,
   type InputHTMLAttributes,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
   type TextareaHTMLAttributes,
 } from "react";
@@ -50,6 +51,10 @@ const API_ENDPOINT = "/api/quote";
 /** Session-scoped draft: cleared with the tab, never a cookie, never synced. */
 const DRAFT_KEY = "fel-drone:wizard-draft";
 const DESC_MAX = 2000;
+
+/** Every control a keyboard can reach, in DOM order. */
+const FOCUSABLE =
+  "a[href], button:not([disabled]), input:not([disabled]):not([tabindex='-1']), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 type StepId = "project" | "place" | "timing" | "description" | "budget" | "email" | "password" | "info";
 
@@ -379,6 +384,30 @@ export default function ProjectWizard({
       }
     } catch {
       setStatus("offline");
+    }
+  };
+
+  /** Tab cycling stays inside the panel while the dialog is open. */
+  const trapFocus = (ev: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (inline || ev.key !== "Tab") return;
+    const nodes = Array.from(panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
+      (el) => el.offsetParent !== null,
+    );
+    if (nodes.length === 0) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    if (!active || !panelRef.current?.contains(active)) {
+      ev.preventDefault();
+      first.focus();
+      return;
+    }
+    if (ev.shiftKey && active === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && active === last) {
+      ev.preventDefault();
+      first.focus();
     }
   };
 
@@ -737,9 +766,12 @@ export default function ProjectWizard({
   const panel = (
     <div
       ref={panelRef}
+      onKeyDown={trapFocus}
       className={cn(
         "flex w-full flex-col bg-paper",
-        inline ? "border border-line-strong" : "max-h-[92dvh] border border-line-strong shadow-[0_24px_60px_-24px_rgba(14,31,48,0.45)]",
+        inline
+          ? "border border-line-strong"
+          : "h-full border border-line-strong shadow-[0_24px_60px_-24px_rgba(14,31,48,0.45)] sm:h-auto sm:max-h-[92dvh]",
       )}
     >
       <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
@@ -781,7 +813,7 @@ export default function ProjectWizard({
         onSubmit={status === "idle" ? (isLast ? submit : (ev) => { ev.preventDefault(); goNext(); }) : undefined}
         className="flex min-h-0 flex-1 flex-col"
       >
-        <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7", inline ? "" : "sm:max-h-[52dvh]")}>
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7">
           {draftNote && status === "idle" ? <p className="mb-5 text-[12px] text-mute">{t.draftNote}</p> : null}
           {stepBody()}
         </div>
@@ -838,9 +870,14 @@ export default function ProjectWizard({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-navy-900/60" onClick={close} aria-hidden="true" />
-      <div role="dialog" aria-modal="true" aria-labelledby={idOf("title")} className="relative w-full sm:max-w-[600px]">
+    <div className="fixed inset-0 z-[100] flex items-stretch justify-center sm:items-center sm:p-6">
+      <div className="absolute inset-0 bg-navy-900/60 sm:hidden" onClick={close} aria-hidden="true" />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={idOf("title")}
+        className="relative flex w-full flex-col sm:max-w-[600px]"
+      >
         {panel}
       </div>
     </div>

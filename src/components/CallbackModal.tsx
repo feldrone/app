@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Mail, MessageCircle, X } from "lucide-react";
 import { company } from "../data/company";
 import { publishedServices } from "../data/sections";
@@ -19,6 +19,10 @@ import { cn } from "../utils/cn";
  */
 
 const API_ENDPOINT = "/api/quote";
+/** Every control a keyboard can reach, in DOM order. */
+const FOCUSABLE =
+  "a[href], button:not([disabled]), input:not([disabled]):not([tabindex='-1']), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+
 const SLOTS = ["matin", "apres-midi"] as const;
 type Slot = (typeof SLOTS)[number];
 
@@ -118,6 +122,30 @@ export default function CallbackModal({
     return e;
   };
 
+  /** Tab cycling stays inside the panel while the dialog is open. */
+  const trapFocus = (ev: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (ev.key !== "Tab") return;
+    const nodes = Array.from(panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
+      (el) => el.offsetParent !== null,
+    );
+    if (nodes.length === 0) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    if (!active || !panelRef.current?.contains(active)) {
+      ev.preventDefault();
+      first.focus();
+      return;
+    }
+    if (ev.shiftKey && active === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && active === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  };
+
   const close = () => {
     onClose();
     if (openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true });
@@ -179,14 +207,15 @@ export default function CallbackModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-navy-900/60" onClick={close} aria-hidden="true" />
+    <div className="fixed inset-0 z-[100] flex items-stretch justify-center sm:items-center sm:p-6">
+      <div className="absolute inset-0 bg-navy-900/60 sm:hidden" onClick={close} aria-hidden="true" />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={idOf("title")}
         ref={panelRef}
-        className="relative flex w-full flex-col bg-paper border border-line-strong shadow-[0_24px_60px_-24px_rgba(14,31,48,0.45)] sm:max-w-[460px]"
+        onKeyDown={trapFocus}
+        className="relative flex w-full flex-col overflow-y-auto bg-paper border border-line-strong shadow-[0_24px_60px_-24px_rgba(14,31,48,0.45)] sm:h-auto sm:max-h-[92dvh] sm:max-w-[460px]"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <h2 id={idOf("title")} className="font-display text-[19px] leading-tight font-semibold text-ink">
