@@ -529,6 +529,7 @@ export const fr: Dictionary = {
     eyebrow: "Transparence",
     title: "Ce que nous publions — et ce que nous refusons d'affirmer.",
     lede: "Aucun avis client, aucune note, aucun logo, aucune statistique et aucun prix ne sont affichés tant qu'ils ne reposent pas sur une base vérifiable. À la place : les faits contrôlables — identité légale, activités déclarées, coordonnées réelles, méthode publiée.",
+    ledePartial: "Des références sont publiées ci-dessous ; tout le reste demeure absent tant qu'il ne repose pas sur une base vérifiable. Les faits contrôlables restent publiés : identité légale, activités déclarées, coordonnées réelles, méthode publiée.",
     factsTitle: "Faits vérifiables",
     publishTitle: "Publié, parce que vérifiable",
     publish: [
@@ -538,14 +539,14 @@ export const fr: Dictionary = {
       "Méthode en huit étapes et déroulé détaillé de chaque prestation",
     ],
     refuseTitle: "Non publié, faute de base vérifiable",
-    refuse: [
-      "Avis clients et notes — aucune collecte publiée à ce jour",
-      "Logos de clients ou de partenaires — aucun accord d'utilisation",
-      "Statistiques, volumes, ancienneté ou taux de réussite",
-      "Prix affichés — la tarification dépend de la mission étudiée",
-      "Caractéristiques de la flotte et des capteurs — aucun modèle, autonomie ou précision publié sans donnée vérifiée",
-      "Certifications ou agréments qui n'ont pas été délivrés à la société",
-    ],
+    refuse: {
+      reviews: "Avis clients et notes — aucune collecte publiée à ce jour",
+      logos: "Logos de clients ou de partenaires — aucun accord d'utilisation",
+      stats: "Statistiques, volumes, ancienneté ou taux de réussite",
+      prices: "Prix affichés — la tarification dépend de la mission étudiée",
+      fleet: "Caractéristiques de la flotte et des capteurs — aucun modèle, autonomie ou précision publié sans donnée vérifiée",
+      certifications: "Certifications ou agréments qui n'ont pas été délivrés à la société",
+    },
     afterTitle: "Après la mission",
     after: [
       "Remise des livrables convenus au devis",
@@ -1080,6 +1081,78 @@ export const fr: Dictionary = {
     draftNote: "Brouillon restauré.",
     callback: { title: "Être rappelé", slot: "Créneau", matin: "Matin", apresMidi: "Après-midi", service: "Service (facultatif)", submit: "Demander un rappel", success: "Rappel demandé.", slotErr: "Choisissez un créneau." },
   },
+  /* Phase 3 — preuve sociale et annonces fournies par la société. Tout est
+     null ou vide tant que le propriétaire n'a rien donné : `src/data/site.ts`
+     dérive ce qui peut s'afficher, un tableau vide supprime le bloc entier. */
+  site: {
+    announcement: null,
+    announcementClose: "Fermer l'annonce",
+    logosTitle: "Clients",
+    logos: [],
+    reviewsTitle: "Avis",
+    reviews: [],
+    googleRating: null,
+    certification: null,
+  },
+
+  /* Phase 3 — « Que voulez-vous faire ? ». Chaque tuile ouvre l'assistant ou
+     mène à une page réellement active ; les lignes reprennent des faits déjà
+     publiés (activités déclarées, atelier de maintenance, catalogue). */
+  intent: {
+    title: "Que voulez-vous faire ?",
+    aria: "Choisir une démarche",
+    tiles: {
+      service: { title: "Faire réaliser une prestation", line: "Topographie, suivi de chantier, maintenance — demande en quelques étapes." },
+      rental: { title: "Louer un drone", line: "Location d'aéronefs télépilotés, activité déclarée." },
+      purchase: { title: "Acheter du matériel", line: "Drones et accessoires, commande sur demande." },
+      maintenance: { title: "Faire réparer ou entretenir mon drone", line: "Diagnostic, réparation et étalonnage à l'atelier." },
+      training: { title: "Me former", line: "Formation au pilotage de drone." },
+    },
+    call: "Téléphone",
+    write: "Écrivez-nous",
+  },
+
+  /* Phase 3 — barre de confiance : uniquement des faits déjà publiés ailleurs
+     sur le site (mentions légales, méthode, « après la mission », coordonnées),
+     sans répéter l'ouverture (siège à El Tarf, vols supervisés, huit étapes). */
+  trust: {
+    aria: "Repères",
+    items: [
+      { term: "Société enregistrée", value: "SARL — activités déclarées au registre de commerce" },
+      { term: "Devis avant mission", value: "Le prix dépend de la mission, des livrables et des contraintes d'accès" },
+      { term: "Après la mission", value: "Remise des livrables convenus au devis et archivage des données" },
+      { term: "Coordonnées publiées", value: "Ligne téléphonique, e-mail et WhatsApp réels" },
+    ],
+    ratingLabel: "Note Google",
+    ratingCount: (n) => `${n} avis`,
+    certificationLabel: "Certification",
+  },
+
+  /* Phase 3 — les deux offres nommées par le propriétaire. `service` est
+     l'`apiValue` canonique que l'assistant pré-sélectionne à l'étape 1 :
+     photos / modèle 3D / plans = photogrammétrie, inspection / volumes = suivi
+     de chantier. Le visiteur peut changer de service à cette même étape. */
+  offers: {
+    title: "Offres",
+    aria: "Deux offres détaillées",
+    expressCta: "Devis express",
+    callbackCta: "Être rappelé",
+    items: [
+      {
+        id: "batiment",
+        title: "Inspection de bâtiment",
+        deliverables: ["Photos", "Modèle 3D", "Plans"],
+        service: "Topographie & photogrammétrie",
+      },
+      {
+        id: "terrain",
+        title: "Suivi de terrain",
+        deliverables: ["Inspection", "Mesure de volumes"],
+        service: "Suivi & inspection de chantier",
+      },
+    ],
+  },
+
   media: {
     caption: "Photo d'illustration",
     hero: img(heroImage),

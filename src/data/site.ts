@@ -1,0 +1,89 @@
+/**
+ * FEL DRONE — what the site is allowed to show about itself (phase 3).
+ *
+ * Same contract as `sections.ts`: the dictionaries and the owner's data own the
+ * wording and the values, this module owns the decision, and the decision is
+ * always **derived from the data** — never from a flag somebody has to remember
+ * to flip. An empty array or a null removes the block, its title, its nav entry
+ * and its line in the transparency band, in that order. Nothing is left behind
+ * to render empty, and no placeholder is ever published.
+ *
+ * Two of the derivations are still stubs on purpose: prices arrive with
+ * `src/data/prices.ts` (phase 4) and the fleet with `src/data/fleet.ts`
+ * (phase 6). Until those files hold a real value, the transparency band keeps
+ * stating that no price and no fleet specification is displayed — which is
+ * true, and stops being true by itself the day the data is filled in.
+ */
+import type { Dictionary } from "../i18n/types";
+import { matchRoute } from "../router/routes";
+
+/**
+ * A page is "live" when the router resolves its path to a real view. This is
+ * what keeps the rule "a link appears only if its page is active" mechanical:
+ * the day `/location`, `/boutique`, `/support`, `/prestations` or `/formation`
+ * are added to `src/router/routes.ts`, every tile and menu entry that points at
+ * them appears with them — no second list to keep in sync.
+ */
+export const isRouteLive = (path: string): boolean => matchRoute(path).name !== "notFound";
+
+/** The closable announcement band: one non-empty sentence, or no band at all. */
+export const publishedAnnouncement = (dict: Dictionary) => {
+  const item = dict.site.announcement;
+  return item && item.text.trim().length > 0 ? item : null;
+};
+
+/** Client logos: a name and a real file, or nothing. */
+export const publishedLogos = (dict: Dictionary) =>
+  dict.site.logos.filter((logo) => logo.name.trim().length > 0 && logo.src.trim().length > 0);
+
+/** Reviews: an author and a text, or nothing. A rating alone is not a review. */
+export const publishedReviews = (dict: Dictionary) =>
+  dict.site.reviews.filter((review) => review.author.trim().length > 0 && review.text.trim().length > 0);
+
+/** Google rating slot — value, count and the live source it links to. */
+export const publishedRating = (dict: Dictionary) => {
+  const rating = dict.site.googleRating;
+  return rating && rating.url.trim().length > 0 ? rating : null;
+};
+
+/** Certification slot — a name and who issued it. */
+export const publishedCertification = (dict: Dictionary) => {
+  const item = dict.site.certification;
+  return item && item.name.trim().length > 0 && item.issuer.trim().length > 0 ? item : null;
+};
+
+/**
+ * Phase 4 replaces this with `PRICES.filter((p) => p.value !== null).length > 0`
+ * read from `src/data/prices.ts`.
+ */
+export const hasPublishedPrices = (): boolean => false;
+
+/**
+ * Phase 6 replaces this with `FLEET.length > 0` read from `src/data/fleet.ts`.
+ */
+export const hasPublishedFleet = (): boolean => false;
+
+/** The categories of proof that are still absent, keyed as the dictionary is. */
+export type AbsentProof = {
+  reviews: boolean;
+  logos: boolean;
+  stats: boolean;
+  prices: boolean;
+  fleet: boolean;
+  certifications: boolean;
+};
+
+export const absentProof = (dict: Dictionary): AbsentProof => ({
+  reviews: publishedReviews(dict).length === 0 && publishedRating(dict) === null,
+  logos: publishedLogos(dict).length === 0,
+  // No statistics are collected anywhere: volumes, years in activity and
+  // success rates have no data source at all, so the line always stands.
+  stats: true,
+  prices: !hasPublishedPrices(),
+  fleet: !hasPublishedFleet(),
+  certifications: publishedCertification(dict) === null,
+});
+
+/** True as soon as one category of proof is published somewhere on the site. */
+export const hasAnyProof = (dict: Dictionary): boolean =>
+  Object.values(absentProof(dict)).some((absent) => !absent);

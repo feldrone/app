@@ -3,6 +3,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
+import { absentProof, hasAnyProof, type AbsentProof } from "../data/site";
 
 /**
  * Transparency band (V13 — competitive upgrade; V14 — art direction).
@@ -48,10 +49,19 @@ import { useDict } from "../i18n";
  * keeps the page's paper/white alternation intact and puts the credibility
  * statement immediately before the conversion zone.
  */
+/* Phase 3 — the refusal list is derived, not static: each line stands only
+ * while the corresponding data is absent (`src/data/site.ts`). The day the
+ * owner supplies reviews, logos, a price list, a fleet or a certification, that
+ * line disappears on its own and the lede switches to `ledePartial`, so the
+ * band can never claim an absence that the site no longer shows. */
+const REFUSE_ORDER: (keyof AbsentProof)[] = ["reviews", "logos", "stats", "prices", "fleet", "certifications"];
+
 export default function Credentials() {
   const dict = useDict();
   const t = dict.credentials;
   const legal = dict.legal;
+  const absent = absentProof(dict);
+  const refused = REFUSE_ORDER.filter((key) => absent[key]).map((key) => t.refuse[key]);
 
   const activities =
     legal.activitiesList.length > 1
@@ -104,7 +114,7 @@ export default function Credentials() {
           id="credentials-heading"
           eyebrow={t.eyebrow}
           title={t.title}
-          lede={t.lede}
+          lede={hasAnyProof(dict) ? t.ledePartial : t.lede}
           className="mb-10 md:mb-14 lg:mb-20"
         />
 
@@ -154,13 +164,13 @@ export default function Credentials() {
                   </ul>
                 </div>
 
-                <div>
+                <div hidden={refused.length === 0}>
                   <h3 className="flex items-center gap-2.5 font-display text-[14px] font-semibold tracking-[-0.01em] text-navy-900">
                     <EyeOff size={15} className="text-mute" aria-hidden="true" />
                     {t.refuseTitle}
                   </h3>
                   <ul className="mt-4 space-y-2.5 md:mt-5 md:space-y-3.5" role="list">
-                    {t.refuse.map((line) => (
+                    {refused.map((line) => (
                       <li
                         key={line}
                         className="flex items-start gap-3 text-[13.5px] leading-relaxed text-mute"

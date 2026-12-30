@@ -111,11 +111,16 @@ export type CredentialsCopy = {
   eyebrow: string;
   title: string;
   lede: string;
+  /** Phase 3 — the sentence used once some social proof exists: the band stops
+   *  claiming that nothing is displayed, and says what is still absent. */
+  ledePartial: string;
   factsTitle: string;
   publishTitle: string;
   publish: string[];
   refuseTitle: string;
-  refuse: string[];
+  /** Phase 3 — one key per category of absent proof, so a line can be dropped
+   *  as soon as the owner supplies that data (`src/data/site.ts` derives it). */
+  refuse: { reviews: string; logos: string; stats: string; prices: string; fleet: string; certifications: string };
   afterTitle: string;
   after: string[];
   legalCta: string;
@@ -597,6 +602,58 @@ export type Dictionary = {
     errorTitle: string; errorBody: string; fallbackEmail: string; fallbackWhatsapp: string;
     draftNote: string;
     callback: { title: string; slot: string; matin: string; apresMidi: string; service: string; submit: string; success: string; slotErr: string };
+  };
+
+  /**
+   * Phase 3 — company-supplied proof and announcements. Every value is null or
+   * empty until the owner supplies it; `src/data/site.ts` derives what may be
+   * rendered, so an empty array means "no block at all", never a placeholder.
+   */
+  site: {
+    announcement: { text: string; href: string | null } | null;
+    announcementClose: string;
+    logosTitle: string;
+    logos: { name: string; src: string; alt: string; url: string | null }[];
+    reviewsTitle: string;
+    reviews: { author: string; source: string; rating: number | null; text: string; date: string | null }[];
+    googleRating: { value: number; count: number; url: string } | null;
+    certification: { name: string; issuer: string; url: string | null } | null;
+  };
+
+  /** Phase 3 — "Que voulez-vous faire ?": the tiles under the hero. Each tile
+   *  either opens the project wizard or leads to a page that is live. */
+  intent: {
+    title: string;
+    aria: string;
+    tiles: {
+      service: { title: string; line: string };
+      rental: { title: string; line: string };
+      purchase: { title: string; line: string };
+      maintenance: { title: string; line: string };
+      training: { title: string; line: string };
+    };
+    call: string;
+    write: string;
+  };
+
+  /** Phase 3 — the trust bar: facts already published elsewhere on the site,
+   *  without repeating the hero (seat, supervised flights, eight-step method). */
+  trust: {
+    aria: string;
+    items: { term: string; value: string }[];
+    ratingLabel: string;
+    ratingCount: (n: number) => string;
+    certificationLabel: string;
+  };
+
+  /** Phase 3 — the two packaged offers. `service` is the canonical French
+   *  `apiValue` the wizard pre-selects, so the API contract never changes. */
+  offers: {
+    title: string;
+    aria: string;
+    expressCta: string;
+    callbackCta: string;
+    items: { id: string; title: string; deliverables: string[]; service: string }[];
   };
 
   media: MediaAlts;

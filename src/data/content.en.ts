@@ -514,6 +514,7 @@ export const en: Dictionary = {
     eyebrow: "Transparency",
     title: "What we publish — and what we refuse to claim.",
     lede: "No customer review, no rating, no logo, no statistic and no price is displayed unless it rests on a verifiable basis. Instead: the facts that can be checked — legal identity, declared activities, real contact details, published method.",
+    ledePartial: "Some references are published below; everything else stays absent until it rests on a verifiable basis. The checkable facts remain published: legal identity, declared activities, real contact details, published method.",
     factsTitle: "Verifiable facts",
     publishTitle: "Published, because it can be verified",
     publish: [
@@ -523,14 +524,14 @@ export const en: Dictionary = {
       "The eight-step method and the detailed workflow of every service",
     ],
     refuseTitle: "Not published, for lack of a verifiable basis",
-    refuse: [
-      "Customer reviews and ratings — no published collection to date",
-      "Customer or partner logos — no usage agreement",
-      "Statistics, volumes, years in activity or success rates",
-      "Displayed prices — pricing depends on the mission studied",
-      "Fleet and sensor specifications — no model, flight time or accuracy published without verified data",
-      "Certifications or approvals that have not been issued to the company",
-    ],
+    refuse: {
+      reviews: "Customer reviews and ratings — no published collection to date",
+      logos: "Customer or partner logos — no usage agreement",
+      stats: "Statistics, volumes, years in activity or success rates",
+      prices: "Displayed prices — pricing depends on the mission studied",
+      fleet: "Fleet and sensor specifications — no model, flight time or accuracy published without verified data",
+      certifications: "Certifications or approvals that have not been issued to the company",
+    },
     afterTitle: "After the mission",
     after: [
       "Hand-over of the deliverables agreed in the quotation",
@@ -1063,6 +1064,78 @@ export const en: Dictionary = {
     draftNote: "Draft restored.",
     callback: { title: "Request a call", slot: "Time window", matin: "Morning", apresMidi: "Afternoon", service: "Service (optional)", submit: "Request a call", success: "Call requested.", slotErr: "Choose a time window." },
   },
+  /* Phase 3 — company-supplied social proof and announcements. Everything is
+     null or empty until the owner provides it: `src/data/site.ts` derives what
+     may render, and an empty array removes the whole block. */
+  site: {
+    announcement: null,
+    announcementClose: "Close the announcement",
+    logosTitle: "Clients",
+    logos: [],
+    reviewsTitle: "Reviews",
+    reviews: [],
+    googleRating: null,
+    certification: null,
+  },
+
+  /* Phase 3 — "What do you need?". Each tile opens the wizard or leads to a
+     page that is really live; the one-liners restate published facts (declared
+     activities, the maintenance workshop, the catalogue). */
+  intent: {
+    title: "What do you need?",
+    aria: "Choose a path",
+    tiles: {
+      service: { title: "Have a service carried out", line: "Surveying, site monitoring, maintenance — a request in a few steps." },
+      rental: { title: "Rent a drone", line: "Remotely piloted aircraft rental, a declared activity." },
+      purchase: { title: "Buy equipment", line: "Drones and accessories, order on request." },
+      maintenance: { title: "Have my drone repaired or serviced", line: "Diagnosis, repair and calibration in the workshop." },
+      training: { title: "Get trained", line: "Drone piloting training." },
+    },
+    call: "Phone",
+    write: "Write to us",
+  },
+
+  /* Phase 3 — trust bar: facts already published elsewhere on the site (legal
+     notice, method, "after the mission", contact details), without repeating
+     the opening (seat in El Tarf, supervised flights, eight steps). */
+  trust: {
+    aria: "Markers",
+    items: [
+      { term: "Registered company", value: "LLC — activities declared to the commercial register" },
+      { term: "Quote before the mission", value: "The price depends on the mission, the deliverables and the access constraints" },
+      { term: "After the mission", value: "Hand-over of the deliverables agreed in the quote, and archiving of the data" },
+      { term: "Published contact details", value: "Real phone line, e-mail and WhatsApp" },
+    ],
+    ratingLabel: "Google rating",
+    ratingCount: (n) => `${n} review${n > 1 ? "s" : ""}`,
+    certificationLabel: "Certification",
+  },
+
+  /* Phase 3 — the two offers named by the owner. `service` is the canonical
+     `apiValue` the wizard pre-selects on step 1: photos / 3D model / plans =
+     photogrammetry, inspection / volumes = site monitoring. The visitor can
+     still change the service on that same step. */
+  offers: {
+    title: "Offers",
+    aria: "Two detailed offers",
+    expressCta: "Express quote",
+    callbackCta: "Be called back",
+    items: [
+      {
+        id: "batiment",
+        title: "Building inspection",
+        deliverables: ["Photos", "3D model", "Plans"],
+        service: "Topographie & photogrammétrie",
+      },
+      {
+        id: "terrain",
+        title: "Field monitoring",
+        deliverables: ["Inspection", "Volume measurement"],
+        service: "Suivi & inspection de chantier",
+      },
+    ],
+  },
+
   media: {
     caption: "Illustrative photo",
     hero: "Field technician preparing a drone for take-off beside a utility truck, outdoors",

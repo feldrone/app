@@ -228,7 +228,10 @@ const shape = (loc) => {
        the one note per context) and the wilaya quick-fill suggestions. Their
        IDs are language-independent, so they are compared as values below. */
     credPublish: d.credentials.publish.length,
-    credRefuse: d.credentials.refuse.length,
+    /* Phase 3 — `refuse` became an object keyed by category (reviews, logos,
+       stats, prices, fleet, certifications) so a line disappears as soon as the
+       owner supplies that data. The count is unchanged: still six categories. */
+    credRefuse: Object.keys(d.credentials.refuse).length,
     credAfter: d.credentials.after.length,
     finderNeeds: d.finder.needs.length,
     finderContexts: d.finder.contexts.length,
@@ -273,7 +276,7 @@ if (base.team !== 3) fail(`team members: ${base.team} (expected 3)`);
    joined `refuse`, which is exactly the list of what is not published for lack
    of a verifiable basis. 5/5 → 4/6. */
 if (base.credPublish !== 4) fail(`credentials.publish: ${base.credPublish} (expected 4 since C2)`);
-if (base.credRefuse !== 6) fail(`credentials.refuse: ${base.credRefuse} (expected 6 since C2)`);
+if (base.credRefuse !== 6) fail(`credentials.refuse: ${base.credRefuse} (expected 6 categories since C2, object since phase 3)`);
 if (base.credAfter !== 3) fail(`credentials.after: ${base.credAfter} (expected 3)`);
 if (base.finderNeeds !== 7) fail(`finder needs: ${base.finderNeeds} (expected 7)`);
 if (base.finderContexts !== 4) fail(`finder contexts: ${base.finderContexts} (expected 4)`);
