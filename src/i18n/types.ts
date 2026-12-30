@@ -798,5 +798,125 @@ export type Dictionary = {
     faqLink: string;
   };
 
+  /**
+   * Phase 6 — rental (`/location`). Every label map is keyed by an id declared
+   * in `src/data/fleet.ts`; the maps carry the wording for ids the owner has not
+   * used yet, which costs nothing and keeps the fleet a pure data-entry task.
+   * `drones` is empty until a real drone exists.
+   */
+  rental: {
+    meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    legalNote: string;
+    supervision: string;
+    chooseDrone: string;
+    fromPrice: (amount: string, currency: string) => string;
+    featuredTitle: string;
+    advantagesTitle: string;
+    bestTitle: string;
+    seeAll: string;
+    howTitle: string;
+    steps: Record<string, { title: string; body: string }>;
+    testimonialTitle: string;
+    compareTitle: string;
+    compareRent: string;
+    compareBuy: string;
+    comparison: Record<string, { label: string; rent: string; buy: string }>;
+    emptyFleetTitle: string;
+    emptyFleetBody: string;
+    dronesMeta: MetaCopy;
+    dronesTitle: string;
+    dronesLede: string;
+    badges: Record<string, string>;
+    priceLabel: string;
+    depositLabel: string;
+    categoryLabel: string;
+    insuranceIncluded: string;
+    insuranceNotIncluded: string;
+    perDay: string;
+    preorderTitle: string;
+    preorderCta: string;
+    notifyCta: string;
+    notifyDone: string;
+    otherModel: string;
+    accessoriesTitle: string;
+    categories: Record<string, string>;
+    packItems: Record<string, string>;
+    advantages: Record<string, string>;
+    plans: Record<string, string>;
+    damageLines: Record<string, string>;
+    faqQuestions: Record<string, string>;
+    packTitle: string;
+    presentationTitle: string;
+    includedTitle: string;
+    plansTitle: string;
+    specsTitle: string;
+    specLabels: Record<string, string>;
+    damageTitle: string;
+    damageCovered: string;
+    damageNotCovered: string;
+    damageCost: string;
+    optionalAccessories: string;
+    faqTitle: string;
+    otherRentals: string;
+    detailCta: string;
+    booking: {
+      title: string;
+      lede: string;
+      droneLabel: string;
+      droneAdvice: string;
+      startDate: string;
+      durationLabel: string;
+      durations: Record<string, string>;
+      accessoriesLabel: string;
+      wilaya: string;
+      wilayaPlaceholder: string;
+      name: string;
+      namePlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      message: string;
+      messagePlaceholder: string;
+      consent: string;
+      conditions: string;
+      honeypot: string;
+      required: string;
+      submit: string;
+      submitting: string;
+      footnote: string;
+      errors: {
+        nameRequired: string;
+        nameLength: string;
+        phoneRequired: string;
+        phoneInvalid: string;
+        emailInvalid: string;
+        startDateRequired: string;
+        durationRequired: string;
+        wilayaRequired: string;
+        wilayaLength: string;
+        consentRequired: string;
+        conditionsRequired: string;
+        messageLong: string;
+        rateLimited: string;
+      };
+      successTitle: string;
+      successRef: (reference: string) => string;
+      successBody: string;
+      successAgain: string;
+      errorTitle: string;
+      errorBody: string;
+      offlineTitle: string;
+      offlineBody: (phone: string) => string;
+      offlineEmail: string;
+      mailtoSubject: string;
+    };
+    /** Per-drone copy, keyed by `Drone.id`. Empty while the fleet is empty. */
+    drones: Record<string, { name: string; tagline: string; presentation: string; faq: Record<string, string> }>;
+  };
+
   media: MediaAlts;
 };
