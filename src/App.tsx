@@ -13,6 +13,10 @@ import ServiceDetailPage from "./pages/ServiceDetailPage";
 import DevisPage from "./pages/DevisPage";
 import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
+import PrestationsPage from "./pages/PrestationsPage";
+import PrestationSectorPage from "./pages/PrestationSectorPage";
+import GuidePage from "./pages/GuidePage";
+import ZonePage from "./pages/ZonePage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -40,6 +44,10 @@ function RouteView() {
     if (match.name === "services" && path !== PATHS.services) navigate(PATHS.services, { replace: true });
   }, [match.name, path, navigate]);
 
+  /* Phase 4 — same rule for a sector whose visible prestations dropped below
+     three: `matchRoute` answers with the catalogue and this replaces the
+     address, so `/prestations/[secteur-masqué]` is neither shared nor indexed. */
+
   switch (match.name) {
     case "home":
       return <HomePage />;
@@ -54,6 +62,15 @@ function RouteView() {
       return <ContactPage />;
     case "about":
       return <AboutPage />;
+    case "prestations":
+      return <PrestationsPage />;
+    case "prestation":
+      // `sectorSlug` is guaranteed by matchRoute for a visible sector.
+      return match.sectorSlug ? <PrestationSectorPage slug={match.sectorSlug} /> : <NotFoundPage path={match.path} />;
+    case "guide":
+      return <GuidePage />;
+    case "zone":
+      return match.wilayaSlug ? <ZonePage slug={match.wilayaSlug} /> : <NotFoundPage path={match.path} />;
     case "data":
       return <DataPage />;
     case "admin":

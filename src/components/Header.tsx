@@ -9,6 +9,8 @@ import { PATHS, publishedServicePages, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import { cn } from "../utils/cn";
 import { mainNav } from "../data/site";
+import { visibleSectors } from "../data/prestations";
+import { prestationPath } from "../router/routes";
 
 /**
  * Corporate header: fixed rail with a stable height (--header-h), quiet
@@ -98,7 +100,14 @@ export default function Header() {
   const navActive = (href: string) => href !== PATHS.home && isActive(href);
   const navCurrent = (href: string): "page" | undefined => (navActive(href) ? "page" : undefined);
 
-  /* C6 — the dropdown offers only the services that can be performed. */
+  /* Phase 4 — the dropdown carries the catalogue the "Prestations" entry now
+     points at: the visible sectors first (a sector hidden for lack of three
+     published prestations never appears), then the service pages that already
+     existed. C6 still holds: only what the company can perform is offered. */
+  const sectorItems = visibleSectors().map((sector) => ({
+    to: prestationPath(sector.slug),
+    label: dict.prestations.sectors[sector.slug].name,
+  }));
   const serviceItems = publishedServicePages().map((page) => ({
     to: servicePath(page.slug),
     label: dict.routes.service[page.slug].label,
@@ -136,11 +145,24 @@ export default function Header() {
           servicesOpen ? "block" : "hidden",
         )}
       >
-        {serviceItems.map((item, i) => (
+        {sectorItems.map((item, i) => (
           <li key={item.to} className={cn(i > 0 && "border-t border-line/70")}>
             <Link
               to={item.to}
               className="block px-5 py-3 text-[13px] leading-snug text-ink transition-colors hover:bg-paper hover:text-navy-900"
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+        {sectorItems.length > 0 && serviceItems.length > 0 ? (
+          <li className="border-t border-line" aria-hidden="true" />
+        ) : null}
+        {serviceItems.map((item) => (
+          <li key={item.to}>
+            <Link
+              to={item.to}
+              className="block px-5 py-3 text-[12.5px] leading-snug text-ink-soft transition-colors hover:bg-paper hover:text-navy-900"
             >
               {item.label}
             </Link>
@@ -192,6 +214,17 @@ export default function Header() {
             </Link>
             {link.key === "prestations" && (
               <ul className="border-b border-line bg-paper/60">
+                {sectorItems.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      onClick={() => setOpen(false)}
+                      className="block px-4 py-3 text-[14px] text-ink transition-colors hover:text-navy-900"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
                 {serviceItems.map((item) => (
                   <li key={item.to}>
                     <Link

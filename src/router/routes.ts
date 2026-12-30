@@ -38,6 +38,10 @@ export type RouteName =
   | "devis"
   | "contact"
   | "about"
+  | "prestations"
+  | "prestation"
+  | "guide"
+  | "zone"
   | "data"
   | "admin"
   | "notFound";
@@ -46,6 +50,10 @@ export type RouteMatch = {
   name: RouteName;
   /** Only set for `name === "service"` — the six service detail pages. */
   serviceSlug?: ServicePageSlug;
+  /** Only set for `name === "prestation"` — a visible sector of the catalogue. */
+  sectorSlug?: string;
+  /** Only set for `name === "zone"` — a covered wilaya. */
+  wilayaSlug?: string;
   /** The path that was matched (normalised). */
   path: string;
 };
@@ -57,6 +65,9 @@ export const PATHS = {
   devis: "/devis",
   contact: "/contact",
   about: "/a-propos",
+  prestations: "/prestations",
+  guide: "/guide",
+  zones: "/zones",
   data: "/donnees-personnelles",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
@@ -73,6 +84,8 @@ export const PATHS = {
  * already-translated content the page reuses. Nothing new is claimed: the
  * detail pages recompose verified content instead of inventing capabilities.
  */
+import { coverageBySlug, COVERAGE } from "../data/coverage";
+import { SECTOR_SLUGS, visibleSector, visibleSectors } from "../data/prestations";
 import { isServicePublished } from "../data/sections";
 
 export type ServicePageSlug =
@@ -115,6 +128,16 @@ export function servicePath(slug: string): string {
   return `/services/${slug}`;
 }
 
+/** Phase 4 — one sector of the prestation catalogue. */
+export function prestationPath(slug: string): string {
+  return `/prestations/${slug}`;
+}
+
+/** Phase 4 — one covered wilaya. */
+export function zonePath(slug: string): string {
+  return `/zones/${slug}`;
+}
+
 /**
  * Every route the sitemap and the SEO layer know about.
  *
@@ -122,7 +145,19 @@ export function servicePath(slug: string): string {
  * nowhere on the site, absent from the sitemap and served with `noindex`.
  */
 export function allPaths(): string[] {
-  return [PATHS.home, PATHS.services, ...publishedServicePages().map((page) => servicePath(page.slug)), PATHS.devis, PATHS.contact, PATHS.about, PATHS.data];
+  return [
+    PATHS.home,
+    PATHS.services,
+    ...publishedServicePages().map((page) => servicePath(page.slug)),
+    PATHS.prestations,
+    ...visibleSectors().map((sector) => prestationPath(sector.slug)),
+    PATHS.guide,
+    ...COVERAGE.map((zone) => zonePath(zone.slug)),
+    PATHS.devis,
+    PATHS.contact,
+    PATHS.about,
+    PATHS.data,
+  ];
 }
 
 /**
@@ -149,6 +184,22 @@ export function matchRoute(path: string): RouteMatch {
   if (path === PATHS.devis) return { name: "devis", path };
   if (path === PATHS.contact) return { name: "contact", path };
   if (path === PATHS.about) return { name: "about", path };
+  if (path === PATHS.prestations) return { name: "prestations", path };
+  if (path.startsWith("/prestations/")) {
+    const slug = path.slice("/prestations/".length);
+    /* Phase 4 — a declared sector with fewer than three visible prestations is
+       not published: its address answers with the catalogue instead, exactly
+       like a withdrawn service, so the URL is neither shared nor indexed. */
+    if (SECTOR_SLUGS.includes(slug)) {
+      if (!visibleSector(slug)) return { name: "services", path: PATHS.services };
+      return { name: "prestation", sectorSlug: slug, path };
+    }
+  }
+  if (path === PATHS.guide) return { name: "guide", path };
+  if (path.startsWith("/zones/")) {
+    const slug = path.slice("/zones/".length);
+    if (coverageBySlug(slug)) return { name: "zone", wilayaSlug: slug, path };
+  }
   if (path === PATHS.data) return { name: "data", path };
   if (path === PATHS.admin) return { name: "admin", path };
   if (path.startsWith("/services/")) {

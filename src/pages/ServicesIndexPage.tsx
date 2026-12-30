@@ -1,5 +1,7 @@
 import PageHeader from "../components/PageHeader";
 import ServiceFinder from "../components/ServiceFinder";
+import IndustryCatalogue from "../components/IndustryCatalogue";
+import IntentTiles from "../components/IntentTiles";
 import Reveal from "../components/Reveal";
 import { Link } from "../router";
 import { publishedServicePages, PATHS } from "../router/routes";
@@ -72,6 +74,12 @@ export default function ServicesIndexPage() {
     <>
       <PageHeader eyebrow={t.eyebrow} title={t.title} lede={t.lede} crumbs={[{ label: t.title }]}>
         <p className="mt-7 border-s-2 border-signal-600 ps-4 text-[13.5px] leading-relaxed text-mute">{t.note}</p>
+        {/* Phase 3 — the compact tiles at the head of the catalogue, so the
+            other intents (renting, buying, maintenance, training) stay one tap
+            away from here too. */}
+        <div className="mt-8">
+          <IntentTiles variant="compact" />
+        </div>
       </PageHeader>
 
       <section aria-labelledby="services-index-heading" className="bg-paper py-20 lg:py-28">
@@ -196,6 +204,10 @@ export default function ServicesIndexPage() {
           </div>
         </div>
       </section>
+
+      {/* Phase 4 — the industry catalogue fed by the same data file. Empty
+          today (capability I is off), so it renders nothing at all. */}
+      <IndustryCatalogue />
     </>
   );
 }

@@ -238,3 +238,46 @@ export const industryItems = (): PrestationItem[] =>
   (SECTORS.find((sector) => sector.slug === "industrie-logistique")?.categories[0]?.items ?? []).filter(
     isPrestationVisible,
   );
+
+/* ------------------------------------------------------------------ */
+/* Guide (phase 4) — mission types, kept honest by the catalogue       */
+/* ------------------------------------------------------------------ */
+
+export type GuideType = {
+  /** Key of `dict.routes.guide.types`. */
+  id: string;
+  /** Prestation ids that serve this type; the type is shown only while at
+   *  least one of them is active. */
+  items: string[];
+};
+
+export const GUIDE_TYPES: GuideType[] = [
+  { id: "entreprise", items: ["av-films-entreprise", "chantier-suivi", "ind-inspection-technique"] },
+  { id: "institutionnel", items: ["av-communication-institutionnelle"] },
+  { id: "immobilier", items: ["immo-plan-toiture", "immo-mesure-surfaces", "immo-inspection-toiture", "immo-photos-aeriennes", "immo-video-bien"] },
+  { id: "evenements", items: ["av-evenements"] },
+  { id: "mariage", items: ["av-mariages"] },
+  { id: "tourisme", items: ["av-tourisme"] },
+  { id: "agriculture", items: ["agri-cartographie-ndvi", "agri-suivi-cultures", "agri-cartographie-parcelles"] },
+];
+
+const ITEM_BY_ID: Map<string, PrestationItem> = new Map(
+  SECTORS.flatMap((sector) => sector.categories.flatMap((category) => category.items)).map((item) => [item.id, item]),
+);
+
+export type VisibleGuideType = GuideType & { visible: PrestationItem[] };
+
+/** The mission types that have at least one active prestation, with those
+ *  prestations — the grid never shows a type the catalogue cannot serve. */
+export function visibleGuideTypes(): VisibleGuideType[] {
+  return GUIDE_TYPES.map((type) => ({
+    ...type,
+    visible: type.items.flatMap((id) => {
+      const item = ITEM_BY_ID.get(id);
+      return item && isPrestationVisible(item) ? [item] : [];
+    }),
+  })).filter((type) => type.visible.length > 0);
+}
+
+/** The canonical service a prestation opens the wizard with. */
+export const serviceOf = (item: PrestationItem): string => CAPABILITY_SERVICE[item.requires];

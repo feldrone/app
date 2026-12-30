@@ -245,7 +245,9 @@ const base = shape("fr");
 const base2 = {
   wilayaValues: dicts.fr.contact.form.wilayaQuick.suggestions.map((s) => s.value).join("|"),
 };
-if (base.nav !== 9) fail(`nav links: ${base.nav} (expected 9)`);
+/* Phase 3–4 — the rail reads `mainNav()` (derived from the route table), so
+   `nav.links` is now the footer's sitemap list and grew by `/guide`. */
+if (base.nav !== 10) fail(`nav links: ${base.nav} (expected 10 since phase 4)`);
 if (base.services !== 7 || base.primary !== 3) fail(`services: ${base.services} with ${base.primary} primary (expected 7 / 3)`);
 if (base.steps !== 8) fail(`method steps: ${base.steps} (expected 8)`);
 /* A2 — the certified-pilot row stays out until the owner supplies the

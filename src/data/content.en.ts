@@ -200,6 +200,7 @@ export const en: Dictionary = {
       { href: "/a-propos", label: "About" },
       { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
+      { href: "/guide", label: "Guide" },
     ],
     /* Phase 3 — the main menu. An entry appears only when its page is live
        (`mainNav()` in src/data/site.ts); the other current entries (section
