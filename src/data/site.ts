@@ -17,6 +17,7 @@
 import type { Dictionary } from "../i18n/types";
 import { FEATURES } from "./features";
 import { hasPrices } from "./prices";
+import { hasFleet } from "./fleet";
 import { PATHS, matchRoute } from "../router/routes";
 
 /**
@@ -57,10 +58,9 @@ export const publishedCertification = (dict: Dictionary) => {
 /** Derived from `src/data/prices.ts`: true once one entry carries an amount. */
 export const hasPublishedPrices = (): boolean => hasPrices();
 
-/**
- * Phase 6 replaces this with `FLEET.length > 0` read from `src/data/fleet.ts`.
- */
-export const hasPublishedFleet = (): boolean => false;
+/** Derived from `src/data/fleet.ts`: true once the company has a drone to rent.
+ *  The example fleet is development-only and never counts. */
+export const hasPublishedFleet = (): boolean => hasFleet();
 
 /** The categories of proof that are still absent, keyed as the dictionary is. */
 export type AbsentProof = {
