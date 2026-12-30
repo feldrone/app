@@ -645,6 +645,18 @@ try {
   const byType = await fetch(BASE + "/api/quote-requests?type=callback", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
   const byTypeJson = await byType.json();
   check("GET /api/quote-requests?type=callback filters the register", byType.status === 200 && byTypeJson.count >= 1 && byTypeJson.requests.every((r) => r.type === "callback"), `count=${byTypeJson.count}`);
+  /* Phase 2 — `limit` must not starve a filter: the register is filtered first,
+     then truncated, so ?limit=1&type=callback still answers with the callback. */
+  const limitThenFilter = await fetch(BASE + "/api/quote-requests?limit=1&type=callback", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
+  const limitThenFilterJson = await limitThenFilter.json();
+  check(
+    "GET /api/quote-requests?limit=1&type=callback filters before truncating",
+    limitThenFilter.status === 200 && limitThenFilterJson.count === 1 && limitThenFilterJson.requests[0].type === "callback",
+    `count=${limitThenFilterJson.count}`,
+  );
+  const badLimit = await fetch(BASE + "/api/quote-requests?limit=abc", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
+  const badLimitJson = await badLimit.json();
+  check("GET /api/quote-requests?limit=abc falls back to the default page", badLimit.status === 200 && badLimitJson.ok === true && badLimitJson.count >= 1, `count=${badLimitJson.count}`);
   const multiline = await fetch(BASE + "/api/quote-requests?type=quote", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } });
   const multilineJson = await multiline.json();
   check("description keeps its line breaks end to end", multilineJson.requests.some((r) => r.type === "quote" && /Devis pour un lever/.test(r.message ?? "")), "register read");
