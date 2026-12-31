@@ -1117,6 +1117,8 @@ export type Dictionary = {
     confirmPasswordLabel: string;
     passwordMismatch: string;
     forgot: string;
+    /** Sign-up succeeded but Supabase asks for an e-mail confirmation first. */
+    signUpSent: (email: string) => string;
     whatFor: string;
     whatForItems: string[];
     requestsTitle: string;

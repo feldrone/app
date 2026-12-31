@@ -50,6 +50,10 @@ export type RouteName =
   | "product"
   | "regulation"
   | "training"
+  | "login"
+  | "forgot"
+  | "reset"
+  | "account"
   | "data"
   | "admin"
   | "notFound";
@@ -70,6 +74,12 @@ export type RouteMatch = {
   path: string;
 };
 
+/**
+ * The four account addresses, as a list so `matchRoute` can refuse all of them
+ * in one line while the Supabase variables are missing.
+ */
+const ACCOUNT_PATHS = ["/connexion", "/mot-de-passe-oublie", "/nouveau-mot-de-passe", "/mon-espace"];
+
 /** Top-level routes. Order matters only for readability. */
 export const PATHS = {
   home: "/",
@@ -87,6 +97,13 @@ export const PATHS = {
      whatever the company's answers are. `/formation` follows FORMATION. */
   regulation: "/reglementation",
   formation: "/formation",
+  /* Phase 9 — client accounts. Published only while the Supabase variables
+     exist (`ACCOUNTS_ENABLED`); otherwise none of these addresses is in
+     `allPaths()`, the sitemap or the header, and each one answers with `/`. */
+  login: "/connexion",
+  forgot: "/mot-de-passe-oublie",
+  reset: "/nouveau-mot-de-passe",
+  account: "/mon-espace",
   data: "/donnees-personnelles",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
@@ -109,6 +126,7 @@ import { fleetSlugs } from "../data/fleet";
 import { productSlugs } from "../data/products";
 import { SECTOR_SLUGS, visibleSector, visibleSectors } from "../data/prestations";
 import { isServicePublished } from "../data/sections";
+import { ACCOUNTS_ENABLED } from "../lib/accounts";
 
 export type ServicePageSlug =
   | "topographie"
@@ -200,6 +218,8 @@ export function allPaths(): string[] {
        only while the capability is on. */
     PATHS.regulation,
     ...(FEATURES.FORMATION ? [PATHS.formation] : []),
+    /* Phase 9 — the account routes exist only with the Supabase keys. */
+    ...(ACCOUNTS_ENABLED ? [PATHS.login, PATHS.forgot, PATHS.reset, PATHS.account] : []),
     ...COVERAGE.map((zone) => zonePath(zone.slug)),
     PATHS.devis,
     PATHS.contact,
@@ -271,6 +291,13 @@ export function matchRoute(path: string): RouteMatch {
   /* Phase 8 — the framework is published whatever the answers are; the training
      page exists only while FORMATION is answered "oui", so a withdrawn address
      answers with `/` and is replaced in the browser. */
+  /* Phase 9 — without the Supabase variables there is no account surface at
+     all: each address answers with `/` and is replaced in the browser. */
+  if (!ACCOUNTS_ENABLED && ACCOUNT_PATHS.includes(path)) return { name: "home", path: PATHS.home };
+  if (path === PATHS.login) return { name: "login", path };
+  if (path === PATHS.forgot) return { name: "forgot", path };
+  if (path === PATHS.reset) return { name: "reset", path };
+  if (path === PATHS.account) return { name: "account", path };
   if (path === PATHS.regulation) return { name: "regulation", path };
   /* While FORMATION is answered "non", `/formation` answers with `/` and the
      address is replaced — the same treatment as a withdrawn sector or model. */

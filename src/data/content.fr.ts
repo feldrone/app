@@ -1895,6 +1895,7 @@ export const fr: Dictionary = {
     confirmPasswordLabel: "Confirmer le mot de passe",
     passwordMismatch: "Les deux mots de passe ne correspondent pas.",
     forgot: "Mot de passe oublié ?",
+    signUpSent: (email) => `Un e-mail de confirmation vient d'être envoyé à ${email}. Confirmez-le pour pouvoir vous connecter.`,
     whatFor: "À quoi sert le compte",
     whatForItems: [
       "Vos demandes, avec leur référence et leur statut",

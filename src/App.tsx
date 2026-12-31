@@ -25,6 +25,10 @@ import ShopPage from "./pages/ShopPage";
 import ProductPage from "./pages/ProductPage";
 import RegulationPage from "./pages/RegulationPage";
 import TrainingPage from "./pages/TrainingPage";
+import ConnexionPage from "./pages/ConnexionPage";
+import MotDePasseOubliePage from "./pages/MotDePasseOubliePage";
+import NouveauMotDePassePage from "./pages/NouveauMotDePassePage";
+import MonEspacePage from "./pages/MonEspacePage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -53,6 +57,10 @@ function RouteView() {
   }, [match.name, path, navigate]);
 
   useEffect(() => {
+    /* Phase 9 — while the Supabase variables are missing, `/connexion`,
+       `/mot-de-passe-oublie`, `/nouveau-mot-de-passe` and `/mon-espace` answer
+       with `/`: the address is replaced so it cannot be shared or indexed. */
+    if (match.name === "home" && path !== PATHS.home) navigate(PATHS.home, { replace: true });
     if (match.name === "prestations" && path !== PATHS.prestations) navigate(PATHS.prestations, { replace: true });
     /* Phase 6 — a drone that is not published, or the catalogue while the fleet
        is empty, answers with `/location` and the address is replaced. */
@@ -102,6 +110,16 @@ function RouteView() {
       return <RegulationPage />;
     case "training":
       return <TrainingPage />;
+    /* Phase 9 — the account routes exist only with the Supabase variables; the
+       addresses answer with `/` otherwise (see `matchRoute`). */
+    case "login":
+      return <ConnexionPage />;
+    case "forgot":
+      return <MotDePasseOubliePage />;
+    case "reset":
+      return <NouveauMotDePassePage />;
+    case "account":
+      return <MonEspacePage />;
     case "data":
       return <DataPage />;
     case "admin":

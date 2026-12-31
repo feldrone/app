@@ -12,8 +12,14 @@
  * Nothing here is a secret: the anon key is public by design and Supabase row
  * level security is what protects the data (see `docs/BACKEND.md`).
  */
-const url = String(import.meta.env.VITE_SUPABASE_URL ?? "").trim();
-const anonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY ?? "").trim();
+/* `import.meta.env` only exists inside Vite. The route table is also read by
+   node scripts (sitemap probe, page sync), so the environment is picked up
+   defensively: outside a Vite build there are no variables, therefore no
+   accounts — which is the honest answer rather than a crash. */
+const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
+
+const url = String(viteEnv.VITE_SUPABASE_URL ?? "").trim();
+const anonKey = String(viteEnv.VITE_SUPABASE_ANON_KEY ?? "").trim();
 
 /** True only when both Supabase variables are present and non-empty. */
 export const ACCOUNTS_ENABLED = url.length > 0 && anonKey.length > 0;

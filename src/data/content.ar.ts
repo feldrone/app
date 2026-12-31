@@ -1873,6 +1873,7 @@ export const ar: Dictionary = {
     confirmPasswordLabel: "تأكيد كلمة المرور",
     passwordMismatch: "كلمتا المرور غير متطابقتين.",
     forgot: "نسيت كلمة المرور؟",
+    signUpSent: (email) => `أُرسل بريد تأكيد إلى ${email}. أكّده لتتمكن من تسجيل الدخول.`,
     whatFor: "فائدة الحساب",
     whatForItems: [
       "طلباتك مع مرجعها وحالتها",

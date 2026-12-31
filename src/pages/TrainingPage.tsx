@@ -33,7 +33,7 @@ import {
 
 function FieldError({ children }: { children: string }) {
   return (
-    <p className="mt-1.5 text-[12.5px] text-danger-600" role="alert">
+    <p className="mt-1.5 text-[12.5px] text-error" role="alert">
       {children}
     </p>
   );
@@ -190,7 +190,7 @@ function TrainingAssistant() {
     return (
       <div className="border border-line bg-white p-7 lg:p-9" role="status">
         <p className="flex items-center gap-3 font-display text-[1.15rem] font-medium tracking-tight text-navy-900">
-          <Check size={18} className="text-leaf-600" aria-hidden="true" />
+          <Check size={18} className="text-success" aria-hidden="true" />
           {w.successTitle}
         </p>
         {reference ? <p className="mt-3 text-[13px] text-ink">{w.successRef(reference)}</p> : null}
@@ -222,12 +222,12 @@ function TrainingAssistant() {
           <li key={n} className="flex flex-1 items-center gap-2">
             <span
               className={`flex size-7 shrink-0 items-center justify-center border text-[12px] font-semibold ${
-                n === step ? "border-navy-900 bg-navy-900 text-white" : n < step ? "border-leaf-600 text-leaf-600" : "border-line text-mute"
+                n === step ? "border-navy-900 bg-navy-900 text-white" : n < step ? "border-success text-success" : "border-line text-mute"
               }`}
             >
               {n < step ? <Check size={13} aria-hidden="true" /> : n}
             </span>
-            {n < 5 ? <span className={`h-px flex-1 ${n < step ? "bg-leaf-600/40" : "bg-line"}`} /> : null}
+            {n < 5 ? <span className={`h-px flex-1 ${n < step ? "bg-success/40" : "bg-line"}`} /> : null}
           </li>
         ))}
       </ol>
@@ -699,7 +699,7 @@ export default function TrainingPage() {
                         <ul className="mt-3 space-y-1.5" role="list">
                           {extras.map((entry) => (
                             <li key={entry} className="flex gap-2 text-[12.5px] leading-relaxed text-ink-soft">
-                              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-leaf-500" aria-hidden="true" />
+                              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-success" aria-hidden="true" />
                               {entry}
                             </li>
                           ))}

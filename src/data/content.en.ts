@@ -1875,6 +1875,7 @@ export const en: Dictionary = {
     confirmPasswordLabel: "Confirm the password",
     passwordMismatch: "The two passwords do not match.",
     forgot: "Forgotten password?",
+    signUpSent: (email) => `A confirmation e-mail has just been sent to ${email}. Confirm it to be able to sign in.`,
     whatFor: "What the account is for",
     whatForItems: [
       "Your requests, with their reference and status",

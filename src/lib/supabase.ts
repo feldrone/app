@@ -363,5 +363,49 @@ export async function fetchMyRequests(): Promise<MyRequestsResult> {
   return { ok: true, count: body.count ?? body.requests.length, requests: body.requests };
 }
 
+/**
+ * Adopt the session Supabase hands back on a recovery link.
+ *
+ * Two flows exist, and the site must work with whichever the project uses:
+ *   · implicit — the link carries `#access_token=…&refresh_token=…`
+ *   · PKCE     — the link carries `#code=…`, exchanged for tokens here
+ * The token is never trusted on sight: it is checked against
+ * `GET /auth/v1/user`, which is what tells us who the visitor is.
+ */
+export async function adoptRecoveryHash(hash: string): Promise<AuthResult<true>> {
+  if (!ACCOUNTS_ENABLED || !hash) return { ok: false, failure: "invalid-session" };
+  const params = new URLSearchParams(hash.replace(/^#/, ""));
+
+  const code = params.get("code");
+  if (code) {
+    const result = await call<TokenResponse>("token?grant_type=pkce", {
+      method: "POST",
+      body: JSON.stringify({ auth_code: code }),
+    });
+    if (!result.ok) return result;
+    const session = toSession(result.value);
+    if (!session) return { ok: false, failure: "invalid-session" };
+    persist(session);
+    return { ok: true, value: true };
+  }
+
+  const accessToken = params.get("access_token") ?? "";
+  const refreshToken = params.get("refresh_token") ?? "";
+  if (!accessToken) return { ok: false, failure: "invalid-session" };
+
+  const who = await call<{ id?: string; email?: string }>("user", { method: "GET" }, accessToken);
+  if (!who.ok) return who;
+  const id = typeof who.value.id === "string" ? who.value.id : "";
+  if (!id) return { ok: false, failure: "invalid-session" };
+
+  persist({
+    accessToken,
+    refreshToken,
+    expiresAt: Date.now() + 3600_000,
+    user: { id, email: who.value.email ?? "" },
+  });
+  return { ok: true, value: true };
+}
+
 /** Minimum password length the interface enforces, as the spec states it. */
 export const MIN_PASSWORD_LENGTH = 8;

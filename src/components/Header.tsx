@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, LogIn, Menu, User, X } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { openWizard } from "../utils/wizard";
@@ -11,6 +11,8 @@ import { cn } from "../utils/cn";
 import { mainNav } from "../data/site";
 import { visibleSectors } from "../data/prestations";
 import { prestationPath } from "../router/routes";
+import { ACCOUNTS_ENABLED } from "../lib/accounts";
+import { signOut, useSession } from "../lib/supabase";
 
 /**
  * Corporate header: fixed rail with a stable height (--header-h), quiet
@@ -42,6 +44,10 @@ export default function Header() {
      does not exist, and it appears by itself the day its route is added. The
      anchored entries (méthode, démonstration, équipement, expertise, sécurité,
      FAQ, contact) keep working from the footer's sitemap. */
+  /* Phase 9 — the account entry point. It exists only while the Supabase
+     variables are set (`ACCOUNTS_ENABLED`); otherwise the header shows no
+     « Se connecter » at all and every assistant still works anonymously. */
+  const session = useSession();
   const navLinks = mainNav(dict);
   const prestationsHref = navLinks.find((link) => link.key === "prestations")?.href ?? PATHS.services;
   const { path, isActive } = useRouter();
@@ -259,6 +265,40 @@ export default function Header() {
         >
           {dict.nav.cta}
         </button>
+        {/* Phase 9 — the account door, in the sheet too, and only with the keys. */}
+        {ACCOUNTS_ENABLED ? (
+          session ? (
+            <div className="mt-3 flex flex-col gap-2">
+              <Link
+                to={PATHS.account}
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center justify-center gap-2 border border-line-strong px-5 py-3.5 text-[14px] font-medium text-ink transition-colors hover:border-navy-900"
+              >
+                <User size={15} aria-hidden="true" />
+                {dict.accounts.mySpace}
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  void signOut();
+                }}
+                className="flex w-full items-center justify-center px-5 py-2 text-[13px] font-medium text-mute transition-colors hover:text-navy-900"
+              >
+                {dict.accounts.signOut}
+              </button>
+            </div>
+          ) : (
+            <Link
+              to={PATHS.login}
+              onClick={() => setOpen(false)}
+              className="mt-3 flex w-full items-center justify-center gap-2 border border-line-strong px-5 py-3.5 text-[14px] font-medium text-ink transition-colors hover:border-navy-900"
+            >
+              <LogIn size={15} aria-hidden="true" />
+              {dict.accounts.signIn}
+            </Link>
+          )
+        ) : null}
       </div>
     </div>
   );
@@ -313,6 +353,31 @@ export default function Header() {
           </nav>
 
           <div className="hidden items-center gap-3 xl:flex">
+            {ACCOUNTS_ENABLED ? (
+              session ? (
+                <Link
+                  to={PATHS.account}
+                  className={cn(
+                    "inline-flex items-center gap-2 px-2 py-2.5 text-[12.5px] font-medium tracking-wide transition-colors",
+                    path === PATHS.account ? "text-navy-900" : "text-ink-soft hover:text-navy-900",
+                  )}
+                >
+                  <User size={15} aria-hidden="true" />
+                  {dict.accounts.mySpace}
+                </Link>
+              ) : (
+                <Link
+                  to={PATHS.login}
+                  className={cn(
+                    "inline-flex items-center gap-2 px-2 py-2.5 text-[12.5px] font-medium tracking-wide transition-colors",
+                    path === PATHS.login ? "text-navy-900" : "text-ink-soft hover:text-navy-900",
+                  )}
+                >
+                  <LogIn size={15} aria-hidden="true" />
+                  {dict.accounts.signIn}
+                </Link>
+              )
+            ) : null}
             <LanguageSwitcher />
             <button
               type="button"
