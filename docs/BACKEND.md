@@ -12,6 +12,7 @@ this API instead of a mailto.
 | POST   | `/api/quote`         | ✅     | Submit a service request (the contact form)     |
 | GET    | `/api/quote-requests`| 🔒     | List requests (`?status=new&limit=100`)         |
 | PATCH  | `/api/quote-requests`| 🔒     | Update one request: `{ id, status }`            |
+| GET    | `/api/my-requests`   | 👤     | The signed-in client's own requests (phase 9)   |
 
 Admin routes require `Authorization: Bearer $ADMIN_TOKEN` — **Bearer-only**:
 query-string tokens (e.g. `?token=`) are not an authentication method. The
@@ -21,6 +22,51 @@ failures from one IP are budgeted (10 per 15 minutes → 429, cleared on
 success). That token is the **only** secret the API ever needs for private
 reads — it is designed so a future private dashboard (Next.js, Retool,
 anything) is just a client of these two routes.
+
+## Client accounts (phase 9)
+
+`GET /api/my-requests` is guarded by the visitor's own **Supabase access
+token** — not by `ADMIN_TOKEN`. The token is verified by asking Supabase
+(`GET {SUPABASE_URL}/auth/v1/user` with `apikey` + `Authorization`), and the
+answer is filtered on the user id Supabase returns:
+
+```
+client → GET /api/my-requests  (Authorization: Bearer <access token>)
+           ├─ SUPABASE_URL / SUPABASE_ANON_KEY missing → 503 (accounts off)
+           ├─ no Bearer token, or ?token= in the query → 401
+           ├─ Supabase refuses the token              → 401 (budgeted: 10 / 15 min → 429)
+           ├─ Supabase unreachable or 5xx             → 503 (nobody is logged out by an outage)
+           └─ verified → 200 { ok, count, requests[] }  — only records whose
+                         stored userId equals the token's user id
+```
+
+`count` is the number of records returned, as on the admin surface. Each record
+is reduced to what a client needs — `reference` (the same eight characters the
+register shows), `createdAt`, `type`, `status`, plus `service` / `prestation` /
+`training` / `startDate` / `duration` / `wilaya` when present. Name, phone,
+e-mail and company are **not** echoed back.
+
+**`POST /api/quote` with a valid token stores `userId`.** The value is derived
+from the token only: a `userId` in the request body is never read
+(`validateQuote` drops unknown fields), so a visitor cannot attach a request to
+someone else's account. An invalid token never costs the visitor their request —
+it is stored without an account link and the reason is logged:
+
+| Log line | Meaning |
+| -------- | ------- |
+| `warn: intake: Authorization token not accepted (<reason>) — request stored without an account link` | the token was refused; the request is safe |
+| `warn: intake: Authorization header ignored — Supabase is not configured on this API` | the site sent a token but the API has no keys |
+| `warn: [supabase-auth] CONFIG: SUPABASE_SERVICE_ROLE_KEY is set but never used …` | remove that variable; it bypasses RLS and is never read |
+
+Variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (API) and `VITE_SUPABASE_URL`,
+`VITE_SUPABASE_ANON_KEY` (site). The anon key is public by design; row level
+security is what protects the data. **`SUPABASE_SERVICE_ROLE_KEY` must not be
+set anywhere.** CORS preflight on both routes allows `Authorization`, and the
+site's CSP `connect-src` allows `https://*.supabase.co`.
+
+`npm run test:api` boots a **simulated Supabase** and asserts all of the above,
+including the one that matters most: a second user does not see the first
+user's requests.
 
 ## Request lifecycle
 
@@ -113,6 +159,7 @@ announced is the same loss as a lead dropped, so it must be visible:
    - `RESEND_API_KEY`, `EMAIL_FROM`, `NOTIFY_TO=contact.feldrone@gmail.com`
    - `ADMIN_TOKEN` (generate: `openssl rand -hex 24`)
    - `SITE_ORIGIN=https://feldrone.vercel.app,https://feldrone.github.io` (comma list, CORS allow-list — same-origin calls need no entry)
+   - Client accounts (optional, phase 9): `SUPABASE_URL`, `SUPABASE_ANON_KEY` **and** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. Without all four the account surface stays hidden and the forms work anonymously. Never add `SUPABASE_SERVICE_ROLE_KEY`.
 3. Optional `RATE_LIMIT_PER_MINUTE` / `RATE_LIMIT_PER_DAY` overrides.
 4. Redeploy. No secret is committed; `.env*` is git-ignored (`.env.example` documents the contract).
 

@@ -155,7 +155,17 @@ validation + sanitisation, per-IP rate limiting, a honeypot, persistent
 records (Upstash Redis when configured, in-memory for dev) and best-effort
 email notification to the company via Resend. A private, token-guarded
 `GET/PATCH /api/quote-requests` powers triage today and a future admin
-dashboard later.
+dashboard later, and `GET /api/my-requests` (phase 9) lets a signed-in client
+read their own requests — the token is verified by Supabase and the answer is
+filtered on the user id it carries.
+
+**Client accounts** run on Supabase Auth over its REST API and need four
+variables: `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (site) and
+`SUPABASE_URL` + `SUPABASE_ANON_KEY` (API). While they are missing there is no
+« Se connecter », none of `/connexion`, `/mot-de-passe-oublie`,
+`/nouveau-mot-de-passe` or `/mon-espace` is published, the wizard's account step
+is hidden — and every assistant still works without an account.
+`SUPABASE_SERVICE_ROLE_KEY` is never read and must never be set.
 
 ```bash
 npm run dev      # site — vite proxies /api to the local API
