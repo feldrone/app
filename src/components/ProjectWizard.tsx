@@ -47,7 +47,8 @@ import { cn } from "../utils/cn";
  * quote endpoint and never written to the draft.
  */
 
-const API_ENDPOINT = "/api/quote";
+/** One endpoint for every request type — the register stays in one place. */
+export const API_ENDPOINT = "/api/quote";
 /** Session-scoped draft: cleared with the tab, never a cookie, never synced. */
 const DRAFT_KEY = "fel-drone:wizard-draft";
 const DESC_MAX = 2000;

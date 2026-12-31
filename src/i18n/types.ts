@@ -1034,12 +1034,17 @@ export type Dictionary = {
     quoteCta: string;
     callbackCta: string;
     extrasTitle: string;
-    extras: string[];
+    /** Keys used by `TrainingCourse.extras` — an id with no data is never shown. */
+    extras: Record<string, string>;
+    /** Keys used by `TrainingCourse.prerequisites`. */
+    prerequisites: Record<string, string>;
+    /** The body comes from `TRAINING_FUNDING` (data): no band without a value. */
     fundingTitle: string;
-    fundingBody: string;
     citiesTitle: string;
     faqTitle: string;
-    faq: { q: string; a: string }[];
+    /** Keyed by the ids listed in `TRAINING_FAQ` — a question without an answer
+     *  is not asked. */
+    faq: Record<string, { q: string; a: string }>;
     noAuthorisationHelp: string;
     emptyTitle: string;
     emptyBody: string;
@@ -1050,6 +1055,7 @@ export type Dictionary = {
       courseErr: string;
       headcountLabel: string;
       headcounts: { un: string; deux: string; trois: string; plus: string };
+      headcountErr: string;
       namesLabel: string;
       namesPlaceholder: string;
       namesOptional: string;
@@ -1064,6 +1070,11 @@ export type Dictionary = {
       startWeekLabel: string;
       startWeekPlaceholder: string;
       startErr: string;
+      contactTitle: string;
+      emailLabel: string;
+      /** Short nouns for the recap rows — the questions above are too long. */
+      recapLabels: { course: string; headcount: string; names: string; mode: string; wilaya: string; start: string };
+      againLabel: string;
       next: string;
       back: string;
       submit: string;
