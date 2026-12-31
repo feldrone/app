@@ -113,12 +113,12 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 ## Phase 10 — pied de page, autres pages, juridique
 
-- [ ] Pied de page 4 colonnes ; réseaux/avis/garantie seulement avec données
-- [ ] `/rejoindre` (type pilot) ; `/recrutement` (`src/data/jobs.ts` + candidature spontanée type job)
-- [ ] `/blog` construit, absent menu+sitemap tant que vide, aucun article inventé
-- [ ] « Données personnelles » factuelle (loi 18-07 modifiée 25-11) + « Cookies » réelle, pas de bandeau sans traceur
-- [ ] `src/data/legal/` gabarits CGU/CGV/conditions location/retrait (`withdrawal`), invisibles sans texte, aucune clause rédigée
-- [ ] Gates ; commit + push + PROGRESS
+- [x] Pied de page 4 colonnes ; réseaux/avis/garantie seulement avec données (`ee5bc79`)
+- [x] `/rejoindre` (type pilot) ; `/recrutement` (`src/data/jobs.ts` + candidature spontanée type job) (`73840b9`)
+- [x] `/blog` construit, absent menu+sitemap tant que vide, aucun article inventé (`c02dd99`, `73840b9`)
+- [x] « Données personnelles » factuelle (loi 18-07 modifiée 25-11) + « Cookies » réelle, pas de bandeau sans traceur (`73840b9`)
+- [x] `src/data/legal/` gabarits CGU/CGV/conditions location/retrait (`withdrawal`), invisibles sans texte, aucune clause rédigée (`138e68a`, `73840b9`)
+- [x] Gates ; commit + push + PROGRESS — typecheck ✓ · check:i18n ✓ · brand:check 17/0 ✓ · test:api ALL PASSED ✓ · build ✓ · sitemap == `allPaths()` (23 URL) ✓
 
 ## Phase 11 — enveloppe
 
@@ -159,7 +159,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | Boutique (catalogue vide) | Fait | `/boutique` = « Dites-nous ce que vous cherchez » + formulaire `type: purchase` testé ; fiches produits construites et vides ; ni panier ni paiement (`4487ca9`) |
 | `/reglementation`, `/formation` (invisible) | Fait | `/reglementation` publié en permanence (3 faits + joradp.dz, lien pied de page, sitemap) ; `/formation` construite et vide : catalogue, assistant 5 étapes testé en direct, blocs conditionnels, `/formation` répond `/` (`3379083`) |
 | Comptes Supabase, `/mon-espace` | Fait | API, client et 4 pages construits et **invisibles sans les clés** : `allPaths()` reste à 20, les 4 adresses répondent `/`, aucun « Se connecter » ; 34 assertions avec Supabase simulé, dont l'isolement entre utilisateurs (`f59fdc8`, `1d36c4a`) |
-| Pages juridiques, blog, rejoindre, recrutement | Manquant → phase 10 | gabarits vides |
+| Pages juridiques, blog, rejoindre, recrutement | Fait | `/rejoindre` (pilot), `/recrutement` (job + état vide), `/cookies` (inventaire réel, pas de bandeau), gabarits CGU/CGV/conditions/retrait invisibles sans texte ni PDF, `/blog` inatteignable sans article ; pied de page 4 colonnes dérivé des données ; sitemap 23 URL (`c02dd99`, `73840b9`, `ee5bc79`) |
 | Enveloppe | Fait (rien) | ENVELOPPE vide |
 | A_REMPLIR.md + rapport final arabe | Manquant → phase 12 | — |
 
