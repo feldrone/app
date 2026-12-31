@@ -206,6 +206,7 @@ export const ar: Dictionary = {
       { href: "/contact#faq", label: "أسئلة شائعة" },
       { href: "/contact", label: "اتصل بنا" },
       { href: "/guide", label: "دليل" },
+      { href: "/reglementation", label: "التنظيم" },
     ],
     /* المرحلة 3 — القائمة الرئيسية. لا يظهر الرابط إلا إذا كانت صفحته قائمة
        (`mainNav()` في src/data/site.ts)؛ وتبقى الروابط الأخرى (أقسام الصفحة،

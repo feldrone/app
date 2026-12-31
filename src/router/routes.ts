@@ -272,7 +272,9 @@ export function matchRoute(path: string): RouteMatch {
      page exists only while FORMATION is answered "oui", so a withdrawn address
      answers with `/` and is replaced in the browser. */
   if (path === PATHS.regulation) return { name: "regulation", path };
-  if (FEATURES.FORMATION && path === PATHS.formation) return { name: "training", path };
+  /* While FORMATION is answered "non", `/formation` answers with `/` and the
+     address is replaced — the same treatment as a withdrawn sector or model. */
+  if (path === PATHS.formation) return FEATURES.FORMATION ? { name: "training", path } : { name: "home", path: PATHS.home };
   if (path.startsWith("/zones/")) {
     const slug = path.slice("/zones/".length);
     if (coverageBySlug(slug)) return { name: "zone", wilayaSlug: slug, path };

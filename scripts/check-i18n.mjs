@@ -247,7 +247,7 @@ const base2 = {
 };
 /* Phase 3–4 — the rail reads `mainNav()` (derived from the route table), so
    `nav.links` is now the footer's sitemap list and grew by `/guide`. */
-if (base.nav !== 10) fail(`nav links: ${base.nav} (expected 10 since phase 4)`);
+if (base.nav !== 11) fail(`nav links: ${base.nav} (expected 11 since phase 8 — /reglementation joined the footer sitemap)`);
 if (base.services !== 7 || base.primary !== 3) fail(`services: ${base.services} with ${base.primary} primary (expected 7 / 3)`);
 if (base.steps !== 8) fail(`method steps: ${base.steps} (expected 8)`);
 /* A2 — the certified-pilot row stays out until the owner supplies the

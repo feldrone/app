@@ -215,6 +215,7 @@ export const fr: Dictionary = {
       { href: "/contact#faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
       { href: "/guide", label: "Guide" },
+      { href: "/reglementation", label: "Réglementation" },
     ],
     /* Phase 3 — le menu principal. Une entrée n'apparaît que si sa page est
        active (`mainNav()` dans src/data/site.ts) ; les autres entrées actuelles

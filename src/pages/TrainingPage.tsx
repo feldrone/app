@@ -156,8 +156,10 @@ function TrainingAssistant() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "training",
-          /* Canonical French values, whatever the interface language. */
-          service: "Formation",
+          /* Canonical French values, whatever the interface language. `service`
+             is deliberately absent: "Formation" is not one of the closed
+             SERVICES values the register triages on, and `lib/quote-core.mjs`
+             already labels the record's own row "Formation". */
           training: selected?.label ?? values.training,
           headcount: values.headcount ? API_HEADCOUNT_FR[values.headcount as Headcount] : "",
           trainingMode: values.mode,
