@@ -50,6 +50,12 @@ export type RouteName =
   | "product"
   | "regulation"
   | "training"
+  | "join"
+  | "jobs"
+  | "blog"
+  | "post"
+  | "cookies"
+  | "legal"
   | "login"
   | "forgot"
   | "reset"
@@ -70,9 +76,27 @@ export type RouteMatch = {
   droneId?: string;
   /** Only set for `name === "product"` — a product of the catalogue. */
   productId?: string;
+  /** Only set for `name === "post"` — an article of the blog. */
+  postId?: string;
+  /** Only set for `name === "legal"` — a published legal document. */
+  legalId?: string;
   /** The path that was matched (normalised). */
   path: string;
 };
+
+/**
+ * The four legal documents, at the root. Each one is published only when the
+ * owner supplied its text (or a PDF) — see `src/data/legal/documents.ts`. Until
+ * then the address answers with `/` and is replaced, so no clause the company
+ * did not write is ever reachable.
+ */
+const LEGAL_SLUGS = ["cgu", "cgv", "conditions-location", "renonciation"];
+
+/** The address of one published legal document. */
+export const legalPath = (slug: string) => `/${slug}`;
+
+/** The address of one article. */
+export const postPath = (id: string) => `/blog/${id}`;
 
 /**
  * The four account addresses, as a list so `matchRoute` can refuse all of them
@@ -100,6 +124,12 @@ export const PATHS = {
   /* Phase 9 — client accounts. Published only while the Supabase variables
      exist (`ACCOUNTS_ENABLED`); otherwise none of these addresses is in
      `allPaths()`, the sitemap or the header, and each one answers with `/`. */
+  /* Phase 10 — the pages that carry no invented content. `/blog` and the four
+     legal documents exist only once their data does (see `matchRoute`). */
+  join: "/rejoindre",
+  jobs: "/recrutement",
+  blog: "/blog",
+  cookies: "/cookies",
   login: "/connexion",
   forgot: "/mot-de-passe-oublie",
   reset: "/nouveau-mot-de-passe",
@@ -127,6 +157,8 @@ import { productSlugs } from "../data/products";
 import { SECTOR_SLUGS, visibleSector, visibleSectors } from "../data/prestations";
 import { isServicePublished } from "../data/sections";
 import { ACCOUNTS_ENABLED } from "../lib/accounts";
+import { hasPosts, postById, postSlugs } from "../data/blog";
+import { legalDocumentBySlug, legalSlugs } from "../data/legal/documents";
 
 export type ServicePageSlug =
   | "topographie"
@@ -218,6 +250,13 @@ export function allPaths(): string[] {
        only while the capability is on. */
     PATHS.regulation,
     ...(FEATURES.FORMATION ? [PATHS.formation] : []),
+    /* Phase 10 — `/rejoindre`, `/recrutement` and `/cookies` are always
+       published; the blog and a legal document exist only with their data. */
+    PATHS.join,
+    PATHS.jobs,
+    PATHS.cookies,
+    ...(hasPosts() ? [PATHS.blog, ...postSlugs().map((id) => postPath(id))] : []),
+    ...legalSlugs().map((slug) => legalPath(slug)),
     /* Phase 9 — the account routes exist only with the Supabase keys. */
     ...(ACCOUNTS_ENABLED ? [PATHS.login, PATHS.forgot, PATHS.reset, PATHS.account] : []),
     ...COVERAGE.map((zone) => zonePath(zone.slug)),
@@ -291,6 +330,26 @@ export function matchRoute(path: string): RouteMatch {
   /* Phase 8 — the framework is published whatever the answers are; the training
      page exists only while FORMATION is answered "oui", so a withdrawn address
      answers with `/` and is replaced in the browser. */
+  /* Phase 10 — the pilot network, the careers page and the storage inventory are
+     always published: they state facts and collect a message, nothing invented. */
+  if (path === PATHS.join) return { name: "join", path };
+  if (path === PATHS.jobs) return { name: "jobs", path };
+  if (path === PATHS.cookies) return { name: "cookies", path };
+  /* The blog exists only once an article is written; an article exists only once
+     it is in the list — neither address is shared or indexed before that. */
+  if (path === PATHS.blog) return hasPosts() ? { name: "blog", path } : { name: "home", path: PATHS.home };
+  if (path.startsWith(`${PATHS.blog}/`)) {
+    if (!hasPosts()) return { name: "home", path: PATHS.home };
+    const id = path.slice(`${PATHS.blog}/`.length);
+    if (postById(id)) return { name: "post", postId: id, path };
+    return { name: "blog", path: PATHS.blog };
+  }
+  /* A legal document is published only with the owner's own text; while it is
+     missing the address answers with `/` rather than showing a template. */
+  if (LEGAL_SLUGS.includes(path.slice(1))) {
+    const document = legalDocumentBySlug(path.slice(1));
+    return document ? { name: "legal", legalId: document.id, path } : { name: "home", path: PATHS.home };
+  }
   /* Phase 9 — without the Supabase variables there is no account surface at
      all: each address answers with `/` and is replaced in the browser. */
   if (!ACCOUNTS_ENABLED && ACCOUNT_PATHS.includes(path)) return { name: "home", path: PATHS.home };
