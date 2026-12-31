@@ -88,6 +88,39 @@ export const hasAnyProof = (dict: Dictionary): boolean =>
   Object.values(absentProof(dict)).some((absent) => !absent);
 
 /* ------------------------------------------------------------------ */
+/* Phase 10 — footer furniture that needs its own data                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Social networks. Empty today: the site shows no icon it cannot back, because
+ * an icon is a claim that the account exists and is the company's. A label is a
+ * proper name ("LinkedIn", "Instagram"), so it is data rather than a dictionary
+ * entry — nothing about it changes between the three languages.
+ */
+export type SocialLink = { id: string; label: string; href: string };
+
+export const SOCIAL_LINKS: SocialLink[] = [];
+
+/**
+ * A link to the company's reviews — Google, Facebook, a sector directory. Null
+ * today: `publishedReviews()` is empty and `publishedRating()` is null, so there
+ * is nothing to link to. The label is translated (`dict.footer.reviewLinkLabel`);
+ * only the address is data.
+ */
+export const REVIEW_LINK: { href: string } | null = null;
+
+/** The networks with a real address — an empty href is not a link. */
+export const publishedSocial = (): SocialLink[] => SOCIAL_LINKS.filter((link) => link.href.trim().length > 0 && link.label.trim().length > 0);
+
+/** The reviews link, only when an address exists. */
+export const publishedReviewLink = (): { href: string } | null => {
+  /* Through a local, so the day `REVIEW_LINK` carries an address the narrowing
+     does not collapse to `never` on the strength of today's null. */
+  const link = REVIEW_LINK as { href: string } | null;
+  return link && link.href.trim().length > 0 ? link : null;
+};
+
+/* ------------------------------------------------------------------ */
 /* Main menu (phase 3)                                                 */
 /* ------------------------------------------------------------------ */
 

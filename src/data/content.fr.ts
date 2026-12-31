@@ -753,6 +753,64 @@ export const fr: Dictionary = {
          aujourd'hui. La retirer ici serait inventer un fait juridique. */
       "Prestations de services par drone — topographie & photogrammétrie, suivi & inspection de chantier, thermographie, agriculture",
     ],
+
+    /* Phase 10 — les documents juridiques. Aucun texte n'a été fourni : les
+       quatre restent invisibles (ni route, ni lien, ni sitemap). Aucune clause
+       n'est rédigée ici. */
+    documents: {
+      terms: { title: "Conditions générales d'utilisation", lede: "Le texte n'a pas encore été fourni." },
+      sale: { title: "Conditions générales de vente", lede: "Le texte n'a pas encore été fourni." },
+      rental: { title: "Conditions de location", lede: "Le texte n'a pas encore été fourni." },
+      withdrawal: { title: "Renoncer au contrat", lede: "Le formulaire n'est pas encore publié." },
+    },
+    updatedLabel: (date) => `Version du ${date}`,
+    pdfLabel: "Télécharger le document (PDF)",
+    notSupplied: "Ce document n'est pas publié : son texte n'a pas été fourni.",
+    cookies: {
+      title: "Ce que votre navigateur mémorise",
+      lede: "Un inventaire, vérifiable dans le code : chaque ligne correspond à une clé réellement écrite par le site.",
+      storageTitle: "Clés enregistrées",
+      storage: {
+        locale: "La langue choisie (français, anglais ou arabe), pour ne pas la redemander à chaque visite.",
+        session: "Votre session de compte (jeton d'accès), seulement si les comptes clients sont activés.",
+        wizardDraft: "Le brouillon de l'assistant de devis, pour ne pas perdre une réponse en cours de saisie. Le mot de passe n'y est jamais écrit.",
+        announcement: "Le fait d'avoir fermé le bandeau d'annonce, pour qu'il ne revienne pas pendant la visite.",
+        pendingService: "La prestation pré-sélectionnée entre le clic et l'ouverture du formulaire.",
+        redirect: "L'adresse à retrouver après un remplacement d'URL (prestation ou page retirée).",
+        adminToken: "Le jeton du registre privé, sur /admin uniquement, le temps de la session.",
+      },
+      scopes: {
+        localStorage: "conservé d'une visite à l'autre",
+        sessionStorage: "effacé à la fermeture de l'onglet",
+      },
+      columns: { key: "Clé", scope: "Portée", purpose: "À quoi elle sert" },
+      thirdPartyTitle: "Tiers sollicités par le navigateur",
+      thirdParties: {
+        images: "Les photographies d'illustration sont servies par ce CDN. Aucune valeur de formulaire ne lui est transmise.",
+        fonts: "Les deux polices du site sont servies par ces hôtes. Aucune donnée de formulaire ne leur est transmise.",
+      },
+      noCookie: "Le site ne dépose aucun cookie : il n'y a donc aucun bandeau de consentement, et aucun n'est affiché.",
+      noTracker: "Aucun outil de mesure d'audience, aucune régie publicitaire et aucun widget de réseau social n'est chargé.",
+      howToTitle: "Reprendre la main",
+      howTo: "Ces clés se suppriment depuis les réglages du navigateur (données de site). Supprimer la clé de langue réinitialise le choix de la langue ; supprimer la clé de session déconnecte le compte.",
+    },
+    withdrawal: {
+      title: "Renoncer au contrat",
+      lede: "Indiquez la référence de la demande concernée : nous la traitons et vous confirmons la renonciation.",
+      referenceLabel: "Référence de la demande",
+      referencePlaceholder: "Ex. 4A9F1C22",
+      messageLabel: "Précision (facultatif)",
+      submit: "Envoyer la renonciation",
+      submitting: "Envoi en cours…",
+      sentTitle: "Renonciation transmise",
+      sentBody: "Nous traitons la demande et revenons vers vous à l'adresse laissée.",
+      sentReference: (reference) => `Référence : ${reference}`,
+      errors: {
+        reference: "Indiquez la référence de la demande.",
+        message: "Le message n'a pas pu être lu.",
+        send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",
+      },
+    },
   },
 
   footer: {
@@ -763,6 +821,13 @@ export const fr: Dictionary = {
     contactTitle: "Coordonnées",
     rights: "Tous droits réservés.",
     backToTop: "Haut de page",
+    columns: { prestations: "Prestations", location: "Location", company: "Société", legal: "Informations légales" },
+    socialTitle: "Réseaux",
+    reviewLinkLabel: "Voir les avis",
+    /* Aucune phrase de garantie n'a été fournie : pas de bandeau. Une promesse
+       que la société n'a pas écrite ne s'affiche pas. */
+    guarantee: null,
+    legalLinks: { data: "Données personnelles", cookies: "Cookies et stockage" },
   },
 
   /**
@@ -1122,6 +1187,58 @@ export const fr: Dictionary = {
       eyebrow: "Mon espace",
       title: "Mon espace.",
       lede: "Vos demandes et vos locations, telles qu'elles sont enregistrées.",
+    },
+
+    join: {
+      meta: {
+        title: "Rejoindre le réseau de pilotes — FEL DRONE",
+        description: "Pilotes de drone : laissez votre profil (drone, autorisations, expérience, wilaya). Aucune mission n'est promise.",
+      },
+      eyebrow: "Réseau de pilotes",
+      title: "Rejoindre le réseau.",
+      lede: "Un profil, pas une promesse : nous revenons vers vous quand une mission correspond.",
+    },
+    jobs: {
+      meta: {
+        title: "Recrutement — FEL DRONE",
+        description: "Offres ouvertes et candidature spontanée. Aucune offre n'est publiée tant qu'aucune n'existe.",
+      },
+      eyebrow: "Recrutement",
+      title: "Travailler chez FEL DRONE.",
+      lede: "Les offres ouvertes, et la candidature spontanée quand il n'y en a pas.",
+    },
+    blog: {
+      meta: {
+        title: "Blog — FEL DRONE",
+        description: "Articles techniques, réglementaires et retours de chantier.",
+      },
+      eyebrow: "Blog",
+      title: "Le blog.",
+      lede: "Des articles écrits et traduits — aucun n'est inventé.",
+    },
+    post: {
+      meta: { title: "Article — FEL DRONE", description: "Un article du blog FEL DRONE." },
+      eyebrow: "Article",
+      title: "Article.",
+      lede: "Le texte de l'article, tel qu'écrit.",
+    },
+    cookies: {
+      meta: {
+        title: "Cookies et stockage — FEL DRONE",
+        description: "Ce que le navigateur mémorise réellement : les clés utilisées, leur portée, et l'absence de cookie et de traceur.",
+      },
+      eyebrow: "Cookies",
+      title: "Cookies et stockage.",
+      lede: "Aucun cookie, aucun traceur : voici ce que le navigateur garde, clé par clé.",
+    },
+    legal: {
+      meta: {
+        title: "Document juridique — FEL DRONE",
+        description: "Un document juridique de la société, publié tel que fourni.",
+      },
+      eyebrow: "Informations légales",
+      title: "Document.",
+      lede: "Le texte fourni par la société, sans clause ajoutée.",
     },
 
     notFound: {
@@ -1933,6 +2050,84 @@ export const fr: Dictionary = {
       "invalid-session": "Session expirée. Merci de vous reconnecter.",
       unknown: "La demande n'a pas abouti. Réessayez ou contactez-nous.",
     },
+  },
+
+  /* Phase 10 — `/rejoindre` : le réseau de pilotes (`type: "pilot"`). Aucune
+     mission ni rémunération n'est promise : la page recueille un profil. */
+  join: {
+    title: "Rejoindre le réseau de pilotes.",
+    lede: "Vous pilotez et vous cherchez des missions ? Laissez votre profil : nous revenons vers vous quand une mission correspond.",
+    droneLabel: "Drone possédé",
+    dronePlaceholder: "Ex. DJI Mavic 3, aile fixe…",
+    authorisationsLabel: "Autorisations ou certificats",
+    authorisationsPlaceholder: "Ex. certificat de télépilote, autorisation CNSAPB…",
+    experienceLabel: "Expérience",
+    experiencePlaceholder: "Années, types de missions, logiciels de traitement…",
+    wilayaLabel: "Wilaya d'intervention",
+    wilayaPlaceholder: "Ex. El Tarf, Annaba…",
+    note: "Rien n'est garanti : aucune mission, aucune rémunération et aucun engagement ne sont promis par ce formulaire.",
+    submit: "Envoyer mon profil",
+    submitting: "Envoi en cours…",
+    sentTitle: "Profil transmis",
+    sentBody: "Nous le conservons et revenons vers vous si une mission correspond.",
+    sentReference: (reference) => `Référence : ${reference}`,
+    errors: {
+      drone: "Indiquez le drone que vous pilotez.",
+      experience: "Décrivez votre expérience (15 caractères minimum).",
+      wilaya: "Indiquez la wilaya (2 caractères minimum).",
+      send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",
+    },
+  },
+
+  /* Phase 10 — `/recrutement`. Les offres viennent de src/data/jobs.ts ; aucune
+     n'est inventée, donc les index sont vides tant qu'aucune offre n'existe. */
+  jobs: {
+    offersTitle: "Offres",
+    offers: {},
+    tasksTitle: "Missions",
+    tasks: {},
+    requirementsTitle: "Profil recherché",
+    requirements: {},
+    contracts: { cdi: "CDI", cdd: "CDD", stage: "Stage", freelance: "Freelance" },
+    cityLabel: "Lieu",
+    closingLabel: (date) => `Candidatures jusqu'au ${date}`,
+    applyCta: "Postuler",
+    emptyTitle: "Aucune offre n'est ouverte pour le moment.",
+    emptyBody: "Une candidature spontanée est toujours étudiée : dites-nous ce que vous savez faire et où.",
+    spontaneousTitle: "Candidature spontanée",
+    spontaneousBody: "Décrivez votre profil, vos compétences drone et votre wilaya. Nous répondons quand une place correspond.",
+    messageLabel: "Votre candidature",
+    messagePlaceholder: "Parcours, compétences, drone maîtrisé, wilaya, disponibilité…",
+    submit: "Envoyer ma candidature",
+    submitting: "Envoi en cours…",
+    sentTitle: "Candidature transmise",
+    sentBody: "Nous la conservons et revenons vers vous si une place correspond.",
+    sentReference: (reference) => `Référence : ${reference}`,
+    errors: {
+      message: "Décrivez votre candidature (15 caractères minimum).",
+      send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",
+    },
+  },
+
+  /* Phase 10 — `/blog`. Les articles viennent de src/data/blog.ts ; tant que la
+     liste est vide la route n'est pas publiée et rien de ceci n'est rendu. */
+  blog: {
+    featuredTitle: "À la une",
+    latestTitle: "Articles",
+    filtersTitle: "Catégories",
+    allCategories: "Toutes",
+    categories: {
+      technique: "Technique",
+      reglementation: "Réglementation",
+      chantier: "Chantier",
+      societe: "Société",
+    },
+    posts: {},
+    readingTime: (minutes) => `${minutes} min de lecture`,
+    readCta: "Lire l'article",
+    backToBlog: "Tous les articles",
+    emptyTitle: "Aucun article n'est publié.",
+    emptyBody: "Le blog ouvre quand un premier article est écrit et traduit — aucun article n'est inventé.",
   },
 
   media: {

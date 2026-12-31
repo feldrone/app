@@ -737,6 +737,63 @@ export const en: Dictionary = {
          Dropping it here would invent a legal fact. */
       "Drone service operations — surveying & photogrammetry, site monitoring & inspection, thermal imaging, agriculture",
     ],
+
+    /* Phase 10 — the legal documents. No text has been supplied: all four stay
+       invisible (no route, no link, no sitemap entry). No clause is written here. */
+    documents: {
+      terms: { title: "Terms of use", lede: "The text has not been supplied yet." },
+      sale: { title: "Terms of sale", lede: "The text has not been supplied yet." },
+      rental: { title: "Rental conditions", lede: "The text has not been supplied yet." },
+      withdrawal: { title: "Withdraw from the contract", lede: "The form is not published yet." },
+    },
+    updatedLabel: (date) => `Version of ${date}`,
+    pdfLabel: "Download the document (PDF)",
+    notSupplied: "This document is not published: its text has not been supplied.",
+    cookies: {
+      title: "What your browser keeps",
+      lede: "An inventory that can be checked in the code: every line names a key the site really writes.",
+      storageTitle: "Stored keys",
+      storage: {
+        locale: "The chosen language (French, English or Arabic), so it is not asked again on every visit.",
+        session: "Your account session (access token), only when client accounts are enabled.",
+        wizardDraft: "The quote assistant's draft, so an answer in progress is not lost. The password is never written to it.",
+        announcement: "The fact that the announcement band was closed, so it does not come back during the visit.",
+        pendingService: "The service pre-selected between the click and the form opening.",
+        redirect: "The address to return to after a URL replacement (a withdrawn service or page).",
+        adminToken: "The private register's token, on /admin only, for the length of the session.",
+      },
+      scopes: {
+        localStorage: "kept from one visit to the next",
+        sessionStorage: "cleared when the tab closes",
+      },
+      columns: { key: "Key", scope: "Scope", purpose: "What it is for" },
+      thirdPartyTitle: "Third parties the browser contacts",
+      thirdParties: {
+        images: "The illustration photographs are served by this CDN. No form value is sent to it.",
+        fonts: "The site's two typefaces are served by these hosts. No form data is sent to them.",
+      },
+      noCookie: "The site sets no cookie: there is therefore no consent banner, and none is shown.",
+      noTracker: "No analytics, no advertising network and no social widget is loaded.",
+      howToTitle: "Taking it back",
+      howTo: "These keys can be deleted from the browser's own settings (site data). Deleting the language key resets the language choice; deleting the session key signs the account out.",
+    },
+    withdrawal: {
+      title: "Withdraw from the contract",
+      lede: "Give the reference of the request concerned: we process it and confirm the withdrawal.",
+      referenceLabel: "Request reference",
+      referencePlaceholder: "e.g. 4A9F1C22",
+      messageLabel: "Detail (optional)",
+      submit: "Send the withdrawal",
+      submitting: "Sending…",
+      sentTitle: "Withdrawal sent",
+      sentBody: "We process the request and come back to you at the address you left.",
+      sentReference: (reference) => `Reference: ${reference}`,
+      errors: {
+        reference: "Give the reference of the request.",
+        message: "The message could not be read.",
+        send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",
+      },
+    },
   },
 
   footer: {
@@ -747,6 +804,13 @@ export const en: Dictionary = {
     contactTitle: "Contact details",
     rights: "All rights reserved.",
     backToTop: "Back to top",
+    columns: { prestations: "Services", location: "Rental", company: "Company", legal: "Legal information" },
+    socialTitle: "Networks",
+    reviewLinkLabel: "See the reviews",
+    /* No guarantee wording was supplied: no band. A promise the company did not
+       write is not displayed. */
+    guarantee: null,
+    legalLinks: { data: "Personal data", cookies: "Cookies and storage" },
   },
 
   /**
@@ -1105,6 +1169,58 @@ export const en: Dictionary = {
       eyebrow: "My space",
       title: "My space.",
       lede: "Your requests and your rentals, exactly as they are recorded.",
+    },
+
+    join: {
+      meta: {
+        title: "Join the pilot network — FEL DRONE",
+        description: "Drone pilots: leave your profile (drone, authorisations, experience, wilaya). No mission is promised.",
+      },
+      eyebrow: "Pilot network",
+      title: "Join the network.",
+      lede: "A profile, not a promise: we come back to you when a mission matches.",
+    },
+    jobs: {
+      meta: {
+        title: "Careers — FEL DRONE",
+        description: "Open positions and spontaneous application. No offer is published while none exists.",
+      },
+      eyebrow: "Careers",
+      title: "Working at FEL DRONE.",
+      lede: "The open positions, and the spontaneous application when there are none.",
+    },
+    blog: {
+      meta: {
+        title: "Blog — FEL DRONE",
+        description: "Technical articles, regulation notes and site reports.",
+      },
+      eyebrow: "Blog",
+      title: "The blog.",
+      lede: "Articles that are written and translated — none is invented.",
+    },
+    post: {
+      meta: { title: "Article — FEL DRONE", description: "An article from the FEL DRONE blog." },
+      eyebrow: "Article",
+      title: "Article.",
+      lede: "The text of the article, as written.",
+    },
+    cookies: {
+      meta: {
+        title: "Cookies and storage — FEL DRONE",
+        description: "What the browser really keeps: the keys used, their scope, and the absence of cookies and trackers.",
+      },
+      eyebrow: "Cookies",
+      title: "Cookies and storage.",
+      lede: "No cookie, no tracker: here is what the browser keeps, key by key.",
+    },
+    legal: {
+      meta: {
+        title: "Legal document — FEL DRONE",
+        description: "A legal document of the company, published as supplied.",
+      },
+      eyebrow: "Legal information",
+      title: "Document.",
+      lede: "The text the company supplied, with no clause added.",
     },
 
     notFound: {
@@ -1913,6 +2029,84 @@ export const en: Dictionary = {
       "invalid-session": "Session expired. Please sign in again.",
       unknown: "The request did not go through. Try again or contact us.",
     },
+  },
+
+  /* Phase 10 — `/rejoindre`: the pilot network (`type: "pilot"`). No mission and
+     no pay are promised: the page collects a profile. */
+  join: {
+    title: "Join the pilot network.",
+    lede: "Do you fly and are you looking for missions? Leave your profile: we come back to you when a mission matches.",
+    droneLabel: "Drone you own",
+    dronePlaceholder: "e.g. DJI Mavic 3, fixed wing…",
+    authorisationsLabel: "Authorisations or certificates",
+    authorisationsPlaceholder: "e.g. remote pilot certificate, CNSAPB authorisation…",
+    experienceLabel: "Experience",
+    experiencePlaceholder: "Years, types of mission, processing software…",
+    wilayaLabel: "Wilaya you work in",
+    wilayaPlaceholder: "e.g. El Tarf, Annaba…",
+    note: "Nothing is guaranteed: no mission, no pay and no commitment are promised by this form.",
+    submit: "Send my profile",
+    submitting: "Sending…",
+    sentTitle: "Profile sent",
+    sentBody: "We keep it and come back to you if a mission matches.",
+    sentReference: (reference) => `Reference: ${reference}`,
+    errors: {
+      drone: "Tell us which drone you fly.",
+      experience: "Describe your experience (15 characters minimum).",
+      wilaya: "Give the wilaya (2 characters minimum).",
+      send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",
+    },
+  },
+
+  /* Phase 10 — `/recrutement`. Offers come from src/data/jobs.ts; none is
+     invented, so the records stay empty until an offer exists. */
+  jobs: {
+    offersTitle: "Openings",
+    offers: {},
+    tasksTitle: "Missions",
+    tasks: {},
+    requirementsTitle: "Profile we are looking for",
+    requirements: {},
+    contracts: { cdi: "Permanent", cdd: "Fixed term", stage: "Internship", freelance: "Freelance" },
+    cityLabel: "Place",
+    closingLabel: (date) => `Applications until ${date}`,
+    applyCta: "Apply",
+    emptyTitle: "No opening right now.",
+    emptyBody: "A spontaneous application is always read: tell us what you can do, and where.",
+    spontaneousTitle: "Spontaneous application",
+    spontaneousBody: "Describe your profile, your drone skills and your wilaya. We answer when a place matches.",
+    messageLabel: "Your application",
+    messagePlaceholder: "Background, skills, drone you master, wilaya, availability…",
+    submit: "Send my application",
+    submitting: "Sending…",
+    sentTitle: "Application sent",
+    sentBody: "We keep it and come back to you if a place matches.",
+    sentReference: (reference) => `Reference: ${reference}`,
+    errors: {
+      message: "Describe your application (15 characters minimum).",
+      send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",
+    },
+  },
+
+  /* Phase 10 — `/blog`. Articles come from src/data/blog.ts; while the list is
+     empty the route is not published and none of this is rendered. */
+  blog: {
+    featuredTitle: "Featured",
+    latestTitle: "Articles",
+    filtersTitle: "Categories",
+    allCategories: "All",
+    categories: {
+      technique: "Technical",
+      reglementation: "Regulation",
+      chantier: "Site",
+      societe: "Company",
+    },
+    posts: {},
+    readingTime: (minutes) => `${minutes} min read`,
+    readCta: "Read the article",
+    backToBlog: "All articles",
+    emptyTitle: "No article is published.",
+    emptyBody: "The blog opens when a first article is written and translated — no article is invented.",
   },
 
   media: {

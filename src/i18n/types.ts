@@ -376,6 +376,14 @@ export type RoutesCopy = {
     };
   };
 
+  /** Phase 10 — the pages that carry no invented content. */
+  join: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  jobs: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  blog: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  post: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  cookies: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  legal: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+
   /**
    * Phase 9 — client accounts. Published only while the Supabase variables
    * exist (`src/lib/accounts.ts`); the copy stays in the three dictionaries
@@ -630,6 +638,46 @@ export type Dictionary = {
     activities: string;
     activitiesJoin: string;
     activitiesList: string[];
+
+    /**
+     * Phase 10 — the legal pages. `documents` is keyed by the ids of
+     * `src/data/legal/documents.ts`; a document whose text has not been supplied
+     * is not published, so its wording waits here and nothing is rendered. No
+     * clause in this project is written by the site.
+     */
+    documents: Record<string, { title: string; lede: string }>;
+    updatedLabel: (date: string) => string;
+    pdfLabel: string;
+    notSupplied: string;
+    cookies: {
+      title: string;
+      lede: string;
+      storageTitle: string;
+      /** Keyed by the ids of `STORAGE_ENTRIES` — what each entry is for. */
+      storage: Record<string, string>;
+      scopes: { localStorage: string; sessionStorage: string };
+      columns: { key: string; scope: string; purpose: string };
+      thirdPartyTitle: string;
+      /** Keyed by the ids of `THIRD_PARTIES`. */
+      thirdParties: Record<string, string>;
+      noCookie: string;
+      noTracker: string;
+      howToTitle: string;
+      howTo: string;
+    };
+    withdrawal: {
+      title: string;
+      lede: string;
+      referenceLabel: string;
+      referencePlaceholder: string;
+      messageLabel: string;
+      submit: string;
+      submitting: string;
+      sentTitle: string;
+      sentBody: string;
+      sentReference: (reference: string) => string;
+      errors: { reference: string; message: string; send: string };
+    };
   };
 
   footer: {
@@ -639,6 +687,84 @@ export type Dictionary = {
     contactTitle: string;
     rights: string;
     backToTop: string;
+    /** Phase 10 — the four columns: Prestations, Location, Société,
+     *  Informations légales. */
+    columns: { prestations: string; location: string; company: string; legal: string };
+    socialTitle: string;
+    reviewLinkLabel: string;
+    /** A sentence the company stands behind, or null: no band without it. */
+    guarantee: string | null;
+    legalLinks: { data: string; cookies: string };
+  };
+
+
+  /** Phase 10 — `/rejoindre`: the pilot network, `POST /api/quote` `type: "pilot"`. */
+  join: {
+    title: string;
+    lede: string;
+    droneLabel: string;
+    dronePlaceholder: string;
+    authorisationsLabel: string;
+    authorisationsPlaceholder: string;
+    experienceLabel: string;
+    experiencePlaceholder: string;
+    wilayaLabel: string;
+    wilayaPlaceholder: string;
+    note: string;
+    submit: string;
+    submitting: string;
+    sentTitle: string;
+    sentBody: string;
+    sentReference: (reference: string) => string;
+    errors: { drone: string; experience: string; wilaya: string; send: string };
+  };
+
+  /**
+   * Phase 10 — `/recrutement`. Offers come from `src/data/jobs.ts`; the records
+   * stay empty until one is supplied, so no offer, salary or deadline is ever
+   * invented. The spontaneous application needs no data and stays open.
+   */
+  jobs: {
+    offersTitle: string;
+    offers: Record<string, { title: string; lede: string }>;
+    tasksTitle: string;
+    tasks: Record<string, string>;
+    requirementsTitle: string;
+    requirements: Record<string, string>;
+    contracts: Record<string, string>;
+    cityLabel: string;
+    closingLabel: (date: string) => string;
+    applyCta: string;
+    emptyTitle: string;
+    emptyBody: string;
+    spontaneousTitle: string;
+    spontaneousBody: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submit: string;
+    submitting: string;
+    sentTitle: string;
+    sentBody: string;
+    sentReference: (reference: string) => string;
+    errors: { message: string; send: string };
+  };
+
+  /**
+   * Phase 10 — `/blog`. Articles come from `src/data/blog.ts`; while the list is
+   * empty the route is not published and none of this is rendered.
+   */
+  blog: {
+    featuredTitle: string;
+    latestTitle: string;
+    filtersTitle: string;
+    allCategories: string;
+    categories: Record<string, string>;
+    posts: Record<string, { title: string; summary: string; body: string[] }>;
+    readingTime: (minutes: number) => string;
+    readCta: string;
+    backToBlog: string;
+    emptyTitle: string;
+    emptyBody: string;
   };
 
   wizard: {
