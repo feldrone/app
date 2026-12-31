@@ -1080,11 +1080,6 @@ export const en: Dictionary = {
       deletionTitle: "Deletion",
       deletion: "Write to contact.feldrone@gmail.com with your request reference: we delete the record.",
       storageTitle: "What your browser keeps",
-      storage: [
-        "The chosen language (browser local storage).",
-        "The draft of the current form (session storage, cleared when the tab closes).",
-        "No advertising cookie, no tracker, no audience measurement.",
-      ],
       lawTitle: "Applicable law",
       law: "Law n° 18-07 on the protection of natural persons in the processing of personal data, as amended by law n° 25-11.",
     },
@@ -2082,6 +2077,7 @@ export const en: Dictionary = {
     sentTitle: "Application sent",
     sentBody: "We keep it and come back to you if a place matches.",
     sentReference: (reference) => `Reference: ${reference}`,
+    againLabel: "New application",
     errors: {
       message: "Describe your application (15 characters minimum).",
       send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",

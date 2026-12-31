@@ -1098,11 +1098,6 @@ export const fr: Dictionary = {
       deletionTitle: "Suppression",
       deletion: "Écrivez à contact.feldrone@gmail.com avec la référence de votre demande : nous supprimons l'enregistrement.",
       storageTitle: "Ce que garde votre navigateur",
-      storage: [
-        "La langue choisie (stockage local du navigateur).",
-        "Le brouillon du formulaire en cours (stockage de session, vidé à la fermeture de l'onglet).",
-        "Aucun cookie publicitaire, aucun traceur, aucune mesure d'audience.",
-      ],
       lawTitle: "Loi applicable",
       law: "Loi n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée par la loi n° 25-11.",
     },
@@ -2103,6 +2098,7 @@ export const fr: Dictionary = {
     sentTitle: "Candidature transmise",
     sentBody: "Nous la conservons et revenons vers vous si une place correspond.",
     sentReference: (reference) => `Référence : ${reference}`,
+    againLabel: "Nouvelle candidature",
     errors: {
       message: "Décrivez votre candidature (15 caractères minimum).",
       send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",

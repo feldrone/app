@@ -325,7 +325,6 @@ export type RoutesCopy = {
     deletionTitle: string;
     deletion: string;
     storageTitle: string;
-    storage: string[];
     lawTitle: string;
     law: string;
   };
@@ -746,6 +745,7 @@ export type Dictionary = {
     sentTitle: string;
     sentBody: string;
     sentReference: (reference: string) => string;
+    againLabel: string;
     errors: { message: string; send: string };
   };
 

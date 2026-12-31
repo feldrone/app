@@ -29,6 +29,12 @@ import ConnexionPage from "./pages/ConnexionPage";
 import MotDePasseOubliePage from "./pages/MotDePasseOubliePage";
 import NouveauMotDePassePage from "./pages/NouveauMotDePassePage";
 import MonEspacePage from "./pages/MonEspacePage";
+import JoinPage from "./pages/JoinPage";
+import JobsPage from "./pages/JobsPage";
+import CookiesPage from "./pages/CookiesPage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
+import LegalDocumentPage from "./pages/LegalDocumentPage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -67,6 +73,9 @@ function RouteView() {
     if (match.name === "location" && path !== PATHS.location) navigate(PATHS.location, { replace: true });
     /* Phase 7 — a product that is not published answers with `/boutique`. */
     if (match.name === "boutique" && path !== PATHS.boutique) navigate(PATHS.boutique, { replace: true });
+    /* Phase 10 — a withdrawn article answers with `/blog`, and `/blog` answers
+       with `/` while no article exists. */
+    if (match.name === "blog" && path !== PATHS.blog) navigate(PATHS.blog, { replace: true });
   }, [match.name, path, navigate]);
 
   switch (match.name) {
@@ -112,6 +121,21 @@ function RouteView() {
       return <TrainingPage />;
     /* Phase 9 — the account routes exist only with the Supabase variables; the
        addresses answer with `/` otherwise (see `matchRoute`). */
+    /* Phase 10 — the pilot network, the careers page and the storage inventory
+       are always published; the blog and a legal document exist only with their
+       own data (see `matchRoute`). */
+    case "join":
+      return <JoinPage />;
+    case "jobs":
+      return <JobsPage />;
+    case "cookies":
+      return <CookiesPage />;
+    case "blog":
+      return <BlogPage />;
+    case "post":
+      return match.postId ? <BlogPostPage id={match.postId} /> : <NotFoundPage path={match.path} />;
+    case "legal":
+      return match.legalId ? <LegalDocumentPage id={match.legalId} /> : <NotFoundPage path={match.path} />;
     case "login":
       return <ConnexionPage />;
     case "forgot":

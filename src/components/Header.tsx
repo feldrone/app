@@ -5,13 +5,14 @@ import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { openWizard } from "../utils/wizard";
 import { Link, useRouter } from "../router";
-import { PATHS, publishedServicePages, servicePath } from "../router/routes";
+import { PATHS, legalPath, publishedServicePages, servicePath } from "../router/routes";
 import { useDict } from "../i18n";
 import { cn } from "../utils/cn";
 import { mainNav } from "../data/site";
 import { visibleSectors } from "../data/prestations";
 import { prestationPath } from "../router/routes";
 import { ACCOUNTS_ENABLED } from "../lib/accounts";
+import { publishedLegalDocuments } from "../data/legal/documents";
 import { signOut, useSession } from "../lib/supabase";
 
 /**
@@ -245,6 +246,31 @@ export default function Header() {
               </ul>
             )}
           </div>
+        ))}
+
+        {/* Phase 10 — the sheet also carries the pilot network and whichever
+            legal documents exist. The desktop rail keeps its compact links;
+            phase 11 decides its final shape. */}
+        <Link
+          to={PATHS.join}
+          onClick={() => setOpen(false)}
+          aria-current={navCurrent(PATHS.join)}
+          className={cn(
+            "block border-b border-line py-4.5 text-[17px] font-medium transition-colors",
+            navActive(PATHS.join) ? "bg-paper text-navy-900" : "text-ink",
+          )}
+        >
+          {dict.routes.join.title}
+        </Link>
+        {publishedLegalDocuments().map((document) => (
+          <Link
+            key={document.id}
+            to={legalPath(document.slug)}
+            onClick={() => setOpen(false)}
+            className="block border-b border-line py-3.5 text-[15px] font-medium text-ink-soft transition-colors hover:text-navy-900"
+          >
+            {dict.legal.documents[document.id]?.title ?? dict.routes.legal.title}
+          </Link>
         ))}
       </nav>
       <div className="mt-auto border-t border-line px-6 py-6">
