@@ -18,6 +18,17 @@
 import { serviceImages } from "../lib/images";
 import type { Dictionary } from "../i18n/types";
 
+/* Arabic number agreement (Intl.PluralRules "ar": zero / one / two / few 3–10 /
+   many 11–99 / other 100…): « 2 طلب » read as a mistake, « طلبان » does not. */
+const arPlural = (n: number, forms: { one: string; two: string; few: string; many: string; other: string }) => {
+  const rule = new Intl.PluralRules("ar").select(n);
+  if (rule === "one") return forms.one;
+  if (rule === "two") return forms.two;
+  if (rule === "few") return `${n} ${forms.few}`;
+  if (rule === "many") return `${n} ${forms.many}`;
+  return `${n} ${forms.other}`;
+};
+
 const services: Dictionary["services"]["list"] = [
   {
     slug: "topographie",
@@ -1097,7 +1108,7 @@ export const ar: Dictionary = {
       rateLimited: "محاولات دخول كثيرة. أعد المحاولة بعد 15 دقيقة.",
       unavailable: "السجل غير متاح مؤقتًا: المخزن لا يستجيب. لا شيء معروض.",
       networkError: "لم يستجب الخادم. تحقّق من الاتصال، أو من الـAPI المحلي في التطوير.",
-      count: (n) => `${n} طلب`,
+      count: (n) => (n === 0 ? "لا توجد طلبات" : arPlural(n, { one: "طلب واحد", two: "طلبان", few: "طلبات", many: "طلبًا", other: "طلب" })),
       empty: "لا يوجد طلب يطابق هذه المرشحات.",
       searchLabel: "بحث",
       searchPlaceholder: "الاسم، الهاتف، المرجع، الخدمة…",
@@ -1339,7 +1350,7 @@ export const ar: Dictionary = {
       { term: "وسائل اتصال منشورة", value: "هاتف وبريد إلكتروني وواتساب حقيقية" },
     ],
     ratingLabel: "تنقيط Google",
-    ratingCount: (n) => `${n} تقييم`,
+    ratingCount: (n) => (n === 0 ? "لا توجد تقييمات" : arPlural(n, { one: "تقييم واحد", two: "تقييمان", few: "تقييمات", many: "تقييمًا", other: "تقييم" })),
     certificationLabel: "الشهادة",
   },
 
@@ -1904,7 +1915,7 @@ export const ar: Dictionary = {
       price: "السعر",
       programPdf: "البرنامج (PDF)",
     },
-    seatsValue: (n) => `${n} مقاعد`,
+    seatsValue: (n) => arPlural(n, { one: "مقعد واحد", two: "مقعدان", few: "مقاعد", many: "مقعدًا", other: "مقعد" }),
     priceValue: (amount, currency) => `${amount} ${currency}`,
     quoteCta: "طلب عرض سعر",
     callbackCta: "اتصلوا بي",
@@ -2048,6 +2059,7 @@ export const ar: Dictionary = {
       experience: "صف خبرتك (15 حرفًا على الأقل).",
       wilaya: "اذكر الولاية (حرفان على الأقل).",
       send: "لم يتم الإرسال. أعد المحاولة أو اكتب إلى contact.feldrone@gmail.com.",
+      rateLimited: "طلبات كثيرة في وقت قصير — أعد المحاولة بعد دقيقة.",
     },
   },
 
@@ -2079,6 +2091,7 @@ export const ar: Dictionary = {
     errors: {
       message: "صف ترشحك (15 حرفًا على الأقل).",
       send: "لم يتم الإرسال. أعد المحاولة أو اكتب إلى contact.feldrone@gmail.com.",
+      rateLimited: "طلبات كثيرة في وقت قصير — أعد المحاولة بعد دقيقة.",
     },
   },
 

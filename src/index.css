@@ -127,6 +127,11 @@ footer a:active {
   footer {
     padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
   }
+  /* Phase 12 — anything scrolled into view (Tab, focus on the first error,
+     anchor jumps) stops above the dock instead of underneath it. */
+  html {
+    scroll-padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
 }
 
 /* Display type: optical sizing keeps large cuts tight and editorial */

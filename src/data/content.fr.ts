@@ -1928,7 +1928,7 @@ export const fr: Dictionary = {
       price: "Prix",
       programPdf: "Programme (PDF)",
     },
-    seatsValue: (n) => `${n} places`,
+    seatsValue: (n) => `${n} place${n > 1 ? "s" : ""}`,
     priceValue: (amount, currency) => `${amount} ${currency}`,
     quoteCta: "Demander un devis",
     callbackCta: "Être rappelé",
@@ -2072,6 +2072,7 @@ export const fr: Dictionary = {
       experience: "Décrivez votre expérience (15 caractères minimum).",
       wilaya: "Indiquez la wilaya (2 caractères minimum).",
       send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",
+      rateLimited: "Trop d'envois récents — réessayez dans une minute.",
     },
   },
 
@@ -2103,6 +2104,7 @@ export const fr: Dictionary = {
     errors: {
       message: "Décrivez votre candidature (15 caractères minimum).",
       send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",
+      rateLimited: "Trop d'envois récents — réessayez dans une minute.",
     },
   },
 

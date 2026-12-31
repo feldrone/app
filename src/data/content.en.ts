@@ -1098,7 +1098,7 @@ export const en: Dictionary = {
       rateLimited: "Too many authentication attempts. Try again in 15 minutes.",
       unavailable: "Register temporarily unavailable: the storage is not answering. Nothing is shown.",
       networkError: "The server did not answer. Check the connection, or the local API in development.",
-      count: (n) => `${n} request${n > 1 ? "s" : ""}`,
+      count: (n) => `${n} request${n === 1 ? "" : "s"}`,
       empty: "No request matches these filters.",
       searchLabel: "Search",
       searchPlaceholder: "Name, phone, reference, service…",
@@ -1340,7 +1340,7 @@ export const en: Dictionary = {
       { term: "Published contact details", value: "Real phone line, e-mail and WhatsApp" },
     ],
     ratingLabel: "Google rating",
-    ratingCount: (n) => `${n} review${n > 1 ? "s" : ""}`,
+    ratingCount: (n) => `${n} review${n === 1 ? "" : "s"}`,
     certificationLabel: "Certification",
   },
 
@@ -1907,7 +1907,7 @@ export const en: Dictionary = {
       price: "Price",
       programPdf: "Programme (PDF)",
     },
-    seatsValue: (n) => `${n} place${n > 1 ? "s" : ""}`,
+    seatsValue: (n) => `${n} place${n === 1 ? "" : "s"}`,
     priceValue: (amount, currency) => `${amount} ${currency}`,
     quoteCta: "Request a quote",
     callbackCta: "Be called back",
@@ -2051,6 +2051,7 @@ export const en: Dictionary = {
       experience: "Describe your experience (15 characters minimum).",
       wilaya: "Give the wilaya (2 characters minimum).",
       send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",
+      rateLimited: "Too many recent submissions — try again in a minute.",
     },
   },
 
@@ -2082,6 +2083,7 @@ export const en: Dictionary = {
     errors: {
       message: "Describe your application (15 characters minimum).",
       send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",
+      rateLimited: "Too many recent submissions — try again in a minute.",
     },
   },
 

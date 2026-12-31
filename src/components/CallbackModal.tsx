@@ -150,7 +150,14 @@ export default function CallbackModal({
 
   const close = () => {
     onClose();
-    if (openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true });
+    const opener = openerRef.current;
+    if (!(opener instanceof HTMLElement)) return;
+    opener.focus({ preventScroll: true });
+    /* Same fallback as the wizard: an opener inside the closed (inert) mobile
+       menu refuses focus, so the menu button takes it instead of <body>. */
+    if (document.activeElement !== opener && opener.closest("#mobile-menu")) {
+      document.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')?.focus({ preventScroll: true });
+    }
   };
 
   const whatsappHref = `https://wa.me/${company.phoneHref.replace(/\+/g, "")}?text=${encodeURIComponent(ct.whatsappMessage(values.service, ""))}`;

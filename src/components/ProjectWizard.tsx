@@ -281,6 +281,23 @@ export default function ProjectWizard({
     };
   }, [open, inline, onClose]);
 
+  /* Focus goes back where it came from on every way out (close button, Échap,
+     backdrop, the host itself) — Échap used to close without restoring it, and
+     the visitor was left on <body>. If the opener has become unfocusable — the
+     CTA inside the mobile menu, whose panel closed (inert) when the wizard
+     opened — focus goes to the button that reopens that menu. */
+  useEffect(() => {
+    if (inline || !open) return;
+    return () => {
+      const opener = openerRef.current;
+      if (!(opener instanceof HTMLElement) || !opener.isConnected) return;
+      opener.focus({ preventScroll: true });
+      if (document.activeElement !== opener && opener.closest("#mobile-menu")) {
+        document.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')?.focus({ preventScroll: true });
+      }
+    };
+  }, [open, inline]);
+
   /** Focus the first control of the panel whenever the step changes. */
   useEffect(() => {
     if (!shown) return;
@@ -454,10 +471,8 @@ export default function ProjectWizard({
     }
   };
 
-  const close = () => {
-    onClose?.();
-    if (!inline && openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true });
-  };
+  const close = () => onClose?.();
+
 
   const serviceOptions = services.map((s) => ({ value: s.apiValue, label: s.title }));
   const total = steps.length;
@@ -794,9 +809,11 @@ export default function ProjectWizard({
             </p>
             <dl className="divide-y divide-line">
               {recap.map((row) => (
-                <div key={row.label} className="flex items-start gap-3 px-4 py-3">
-                  <dt className="w-[38%] shrink-0 text-[12.5px] text-mute">{row.label}</dt>
-                  <dd className="min-w-0 flex-1 text-[13px] break-words text-ink">{row.value}</dd>
+                /* Below sm the value takes its own full-width line: in a 38 % / flex
+                   split an e-mail address broke mid-word at 360 px. */
+                <div key={row.label} className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 px-4 py-3 sm:flex sm:gap-3">
+                  <dt className="text-[12.5px] text-mute sm:w-[38%] sm:shrink-0">{row.label}</dt>
+                  <dd className="col-span-2 row-start-2 min-w-0 text-[13px] break-words text-ink sm:flex-1">{row.value}</dd>
                   <button
                     type="button"
                     onClick={() => jumpTo(row.step)}

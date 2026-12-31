@@ -105,6 +105,11 @@ export default function JobsPage() {
           clientType: "particulier",
         }),
       });
+      if (response.status === 429) {
+        setStatus("idle");
+        setErrors({ consent: jb.errors.rateLimited });
+        return;
+      }
       const data = (await response.json()) as { ok?: boolean; id?: string };
       if (!response.ok || !data.ok || !data.id) throw new Error("request failed");
       setReference(data.id.slice(0, 8).toUpperCase());

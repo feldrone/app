@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { PhoneCall } from "lucide-react";
+import { useRouter } from "../router";
+import { PATHS } from "../router/routes";
 import { openWizard } from "../utils/wizard";
 import { company } from "../data/company";
 import { useDict } from "../i18n";
@@ -41,13 +44,45 @@ export default function MobileActionDock() {
      request journey is a dialog mounted once at shell level, so the button
      behaves the same on every route, including `/devis` itself. */
   const goToForm = () => openWizard();
+  const { path } = useRouter();
+
+  /* Phase 12 — while a form field has focus the dock steps aside: with the
+     virtual keyboard open it rode just above it and hid the field being filled
+     (typically the consent box at the end of a form). It comes back on blur. */
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      /* Fields of a dialog do not count: the dialog already covers the dock,
+         and an inert dock would refuse the focus the dialog hands back to it
+         on Échap (its button is often the opener). */
+      el instanceof HTMLElement &&
+      el.matches("input, textarea, select, [contenteditable='true']") &&
+      !el.closest("[role='dialog']");
+    const onIn = (e: FocusEvent) => setTyping(isField(e.target));
+    const onOut = (e: FocusEvent) => {
+      if (!isField(e.relatedTarget)) setTyping(false);
+    };
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
+  }, []);
+
+  /* `/admin` is the owner's private register: no public quote / call actions. */
+  if (path === PATHS.admin) return null;
 
   return (
     <nav
       aria-label={dict.nav.dockAria}
+      data-mobile-dock=""
+      aria-hidden={typing || undefined}
+      inert={typing || undefined}
       className={cn(
-        "no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/97 backdrop-blur-sm lg:hidden",
+        "no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/97 backdrop-blur-sm transition-transform duration-200 lg:hidden",
         "pb-[env(safe-area-inset-bottom)]",
+        typing && "translate-y-full",
       )}
     >
       <div className="mx-auto flex max-w-[1400px] items-stretch gap-3 px-4 py-2.5">
