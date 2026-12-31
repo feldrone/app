@@ -126,13 +126,36 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 ## Phase 12 — finitions
 
-- [ ] Reprise point par point de SPEC_FINAL avec statut + preuve dans ce fichier
-- [ ] SEO : titles/descriptions FR/EN/AR, canonical, sitemap, JSON-LD cohérents ; noindex `/admin` + `/mon-espace`
-- [ ] Vérifications : 360 px, RTL, clavier, rechargement direct de chaque URL, formulaires (succès/validation/429/503/hors-ligne), poids bundle avant/après
-- [ ] README.md + docs/BACKEND.md mis à jour
-- [ ] `docs/A_REMPLIR.md` en arabe simple (variables Vercel pas à pas, Supabase/SMTP/domaine, données à remplir fichier+champ+exemple, attentes README, textes juriste, hébergement Hobby non commercial)
-- [ ] Rapport final en arabe (Fait/Partiel/Manquant, commandes, branche, SHA, lien PR, non testé, écrans à vérifier mobile FR+AR)
-- [ ] PR unique vers `main` (owner fusionne)
+- [x] Reprise point par point avec statut + preuve → tableau « Bilan phase 12 » ci-dessous
+- [x] SEO : `npm run check:seo` ✓ (sitemap == `allPaths()` 23 URL, titles/descriptions 21 routes × 3 langues, noindex `/admin` `/mon-espace` `/connexion` `/mot-de-passe-oublie` `/nouveau-mot-de-passe` 404, JSON-LD sans note/avis/prix, robots.txt) ; navigateur (build preview) FR+AR : canonical `https://feldrone.vercel.app/…`, `lang` fr/ar, `/admin` → `noindex, follow`
+- [x] Vérifications 360 px, RTL, rechargement direct, formulaires, clavier (piège de focus), poids bundle — détail dans le bilan ; restes notés « Partiel »
+- [ ] README.md + docs/BACKEND.md mis à jour — **Manquant** : le README dit encore « contact form has no backend » et cite `OWNER_SENSOR_INPUTS` dans `sections.ts` (dérive maintenant de `features.ts`)
+- [x] `docs/A_REMPLIR.md` en arabe simple, chaque variable/fichier/champ vérifié dans le code (`c5aaf19`)
+- [ ] Rapport final en arabe — remis dans la conversation (non versionné ici)
+- [ ] PR unique vers `main` — PR #8 ouverte en brouillon (base `main`, tête `arena/01a0b0ac-app`) ; non fusionnée, la fusion revient au propriétaire
+
+### Bilan phase 12 — Fait / Partiel / Manquant
+
+| Point | Statut | Preuve |
+|---|---|---|
+| Gates (typecheck, brand:check, test:api, check:i18n, check:seo, build) | Fait | tous ✓ au commit `cdb7cc5` ; brand:check 17/0 ; test:api 111 ✓ / 0 ✗ ; build `dist/index.html` 969,81 kB (gzip 266,58 kB) |
+| Test B2 dépendant du réseau (Resend réel → `resend:401`) | Fait | `c99c2fe` : `fetch` simulé, test:api ALL PASSED |
+| Lien de réinitialisation renvoyait vers l'accueil | Fait (code) | `c5aaf19` : `recoverPassword(email, redirectTo)` → `/nouveau-mot-de-passe` ; non testé de bout en bout (pas de clés Supabase) |
+| 23 URL du sitemap + `/admin`, 360 px, FR et AR, rechargement direct | Fait | Playwright sur build preview : 0 erreur JS, `scrollWidth` 360/360, `dir=rtl` en AR |
+| Débordement 25 px de l'accueil en arabe (385/360) | Fait | `e6d5c3a` : `tabular-nums` déplacé sur le `<span dir="ltr">` de `Method.tsx` |
+| Assistant 7 étapes FR+AR | Fait | validation étape 1 (2 erreurs), envoi → référence + ligne dans le registre, Échap ferme et rend le défilement, piège de focus : 0 sortie sur 40 Tab + 10 Maj+Tab |
+| Récapitulatif : service affiché en identifiant brut | Fait | `6ca351b` : titre traduit |
+| 7 formulaires (contact, rappel, support, location, boutique, rejoindre, recrutement) FR+AR | Fait | validation affichée, `stored=1` chacun, référence affichée, pas de débordement |
+| 429 | Partiel | message clair : assistant + rappel (`cdb7cc5`), location, boutique, support ; rejoindre/recrutement : seulement « L'envoi n'a pas abouti » générique |
+| 503 / hors-ligne | Fait | API arrêtée et stockage en échec : « Envoi impossible » + secours e-mail/WhatsApp, rien d'affiché comme envoyé |
+| `/admin` | Fait | `6ca351b` : brouillon séparé du jeton actif (avant : chaque frappe consommait le budget d'échecs → 429) ; faux jeton → « Jeton refusé » ; bon jeton → registre, filtres, CSV ; FR+AR sans débordement |
+| Menu mobile FR+AR | Fait | plein écran 360 px, 13 entrées, `body` bloqué, lien → navigue et ferme, Échap → focus sur « Ouvrir le menu », CTA ouvre l'assistant |
+| Focus après l'assistant ouvert depuis le menu mobile | Partiel | Échap rend le focus au document (le bouton d'origine est dans le panneau fermé) |
+| SEO | Fait | voir case SEO ci-dessus |
+| README / BACKEND.md | Manquant | voir case ci-dessus |
+| Poids du bundle | Fait (mesuré) | phase 0 : 544,75 kB (gzip 171,81) → maintenant 969,81 kB (gzip 266,58) : +78 % bruts, +55 % gzip ; pas de découpage du code |
+| Comptes Supabase, `/mon-espace`, e-mails Resend réels, Upstash réel, déploiement Vercel, vrai téléphone + clavier virtuel | Non testé | pas de clés ni d'appareil dans l'environnement |
+| Mineurs | Partiel | e-mail coupé dans le récapitulatif (« example.co m ») ; « 2 طلب » (accord) sur `/admin` en AR ; la barre d'actions mobile fixe peut masquer la case de consentement en bas d'écran (visible après défilement) ; la barre d'actions publique apparaît aussi sur `/admin` |
 
 ---
 
