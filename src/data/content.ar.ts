@@ -803,6 +803,7 @@ export const ar: Dictionary = {
         reference: "اذكر مرجع الطلب.",
         message: "تعذّرت قراءة الرسالة.",
         send: "لم يتم الإرسال. أعد المحاولة أو اكتب إلى contact.feldrone@gmail.com.",
+        rateLimited: "طلبات كثيرة في وقت قصير — أعد المحاولة بعد دقيقة.",
       },
     },
   },

@@ -809,6 +809,7 @@ export const fr: Dictionary = {
         reference: "Indiquez la référence de la demande.",
         message: "Le message n'a pas pu être lu.",
         send: "L'envoi n'a pas abouti. Réessayez ou écrivez à contact.feldrone@gmail.com.",
+        rateLimited: "Trop d'envois récents — réessayez dans une minute.",
       },
     },
   },

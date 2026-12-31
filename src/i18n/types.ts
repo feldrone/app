@@ -675,7 +675,7 @@ export type Dictionary = {
       sentTitle: string;
       sentBody: string;
       sentReference: (reference: string) => string;
-      errors: { reference: string; message: string; send: string };
+      errors: { reference: string; message: string; send: string; rateLimited: string };
     };
   };
 

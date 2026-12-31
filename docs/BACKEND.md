@@ -1,15 +1,16 @@
 # FEL DRONE — Request API (backend)
 
-Real backend for the public quote-request form. Vercel-native serverless
-functions, zero npm dependencies, one shared core module that also runs
-locally. The marketing site stays exactly as built — the form now speaks to
-this API instead of a mailto.
+Backend for every public form of the site (project wizard, call-back dialog,
+contact, support, rental, shop, pilots, jobs, notify-me, withdrawal) and for the
+private register at `/admin`. Vercel-native serverless functions, zero npm
+dependencies, one shared core module (`lib/quote-core.mjs`) that also runs
+locally.
 
 ## Endpoints
 
 | Method | Route                | Public | Purpose                                        |
 | ------ | -------------------- | ------ | ---------------------------------------------- |
-| POST   | `/api/quote`         | ✅     | Submit a service request (the contact form)     |
+| POST   | `/api/quote`         | ✅     | Submit a request — one of ten `type` values (below) |
 | GET    | `/api/quote-requests`| 🔒     | List requests (`?status=new&limit=100`)         |
 | PATCH  | `/api/quote-requests`| 🔒     | Update one request: `{ id, status }`            |
 | GET    | `/api/my-requests`   | 👤     | The signed-in client's own requests (phase 9)   |
@@ -76,8 +77,9 @@ visitor → POST /api/quote
             ├─ no durable store in   → 503 before the rate-limit budget is
             │  production? (B2)         spent; the form shows e-mail,
             │                           WhatsApp and the phone line
-            ├─ rate limited (3/min,  → 429 with a clear French message
-            │  10/day per IP)
+            ├─ rate limited (3/min,  → 429; every form shows « trop d'envois
+            │  10/day per IP)           récents — réessayez dans une minute »
+            │                           (FR/EN/AR) instead of a generic error
             ├─ server validation +    → 400 { fields: {…} }
             │  sanitisation (control
             │  chars, <> stripped)
@@ -93,16 +95,30 @@ Record shape (document/DB):
 ```json
 {
   "id": "uuid",
-  "name": "…", "phone": "…", "email": "… or null",
-  "service": "Vente | Location | Maintenance | Prestations de services | Inspection sur chantier | Autre",
+  "type": "quote | callback | support | rental | purchase | training | pilot | job | notify | withdrawal",
+  "name": "…", "phone": "…", "email": "… or null", "company": "… or null",
+  "wilaya": "…",
+  "service": "one of SERVICES in lib/quote-core.mjs (canonical French label)",
   "message": "…",
   "status": "new",
   "createdAt": "ISO-8601",
-  "updatedAt": "ISO-8601 (after PATCH)"
+  "updatedAt": "ISO-8601 (after PATCH)",
+  "userId": "Supabase user id — only when a valid access token was sent"
 }
 ```
 
-Statuses for the future dashboard: `new → in_review → scheduled → done → archived`.
+Optional fields, present only when the form sends them (all free text is
+length-capped, closed lists are checked): `prestation`, `projectName`,
+`location`, `timing`, `budget` (`moins-30k | 30k-60k | 60k-150k | plus-150k |
+inconnu`), `clientType` (`particulier | entreprise` — `entreprise` requires
+`company`), `taxId`, `slot` (`matin | apres-midi`), `startDate` + `duration`
+(required for `rental`), `training`, `headcount`, `trainingMode` (`centre |
+site`), `trainingStart`, `reference` (required for `withdrawal`). Per type:
+`pilot` and `rental` require `wilaya`, `job` a message of 15+ characters,
+`notify` only an e-mail. The browser always sends the canonical French label
+whatever the interface language.
+
+Statuses (set from `/admin` through PATCH): `new → in_review → scheduled → done → archived`.
 
 ## Storage drivers
 
@@ -221,8 +237,24 @@ npm run test:api     # end-to-end + security-regression suite (validation,
   security.txt (R14). R11–R13 are explicitly out of scope for this
   baseline.
 
-## Admin dashboard (ready, not built)
+## Admin register — `/admin` (phase 2)
 
-`GET /api/quote-requests` + `PATCH {id,status}` are everything a private
-dashboard needs: list with `status=new`, triage, archive. The UI can be a
-standalone page behind Vercel Authentication later — no API changes required.
+`src/pages/AdminPage.tsx` is a client of the two admin routes, nothing more:
+
+- not linked anywhere, not in the sitemap, `noindex, follow`, no public action
+  bar;
+- the `ADMIN_TOKEN` is typed in a field, kept in this tab's `sessionStorage`
+  only, and sent as `Authorization: Bearer` — never in a query string. The
+  field has its own draft state: nothing is sent until « Ouvrir le registre »
+  (each keystroke used to fire a request and spend the 10-failure budget);
+- `GET /api/quote-requests?limit&type&status` for the list and the filters,
+  `PATCH { id, status }` for the workflow, local search, CSV export built in
+  the browser from the rows on screen;
+- 401/403 → « Jeton refusé… » with « Réessayer » / « Quitter »; 429 → « Trop
+  de tentatives d'authentification. Réessayez dans 15 minutes. »; 503 →
+  « Registre momentanément indisponible » (storage missing or failing, see
+  Storage drivers); no answer → network message.
+
+Verified at 360 px in French and Arabic against the local API (`npm run
+dev:api` with `ADMIN_TOKEN` set): wrong token refused, right token lists the
+register, filters and CSV work, no horizontal overflow.

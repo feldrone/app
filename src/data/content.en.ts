@@ -792,6 +792,7 @@ export const en: Dictionary = {
         reference: "Give the reference of the request.",
         message: "The message could not be read.",
         send: "The send did not go through. Try again or write to contact.feldrone@gmail.com.",
+        rateLimited: "Too many recent submissions — try again in a minute.",
       },
     },
   },

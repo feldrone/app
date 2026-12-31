@@ -38,7 +38,7 @@ export default function RentalDronesPage() {
   const preorders = preorderDrones();
   const [notifyFor, setNotifyFor] = useState<Drone | null>(null);
   const [email, setEmail] = useState("");
-  const [notifyState, setNotifyState] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const [notifyState, setNotifyState] = useState<"idle" | "sending" | "done" | "failed" | "limited" | "error">("idle");
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
 
@@ -110,9 +110,11 @@ export default function RentalDronesPage() {
         headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({ type: "notify", email: email.trim(), prestation: drone.label }),
       });
-      setNotifyState(response.ok ? "done" : "failed");
+      /* A refused send is not an invalid address: 429 says « trop d'envois »,
+         anything else the generic send error — « failed » stays for the e-mail. */
+      setNotifyState(response.ok ? "done" : response.status === 429 ? "limited" : "error");
     } catch {
-      setNotifyState("failed");
+      setNotifyState("error");
     }
   };
 
@@ -274,14 +276,18 @@ export default function RentalDronesPage() {
                   value={email}
                   onChange={(event) => {
                     setEmail(event.target.value);
-                    if (notifyState === "failed") setNotifyState("idle");
+                    if (notifyState === "failed" || notifyState === "limited" || notifyState === "error") setNotifyState("idle");
                   }}
                   placeholder={t.booking.emailPlaceholder}
                   className="mt-2 w-full border border-line-strong bg-white px-4 py-3 text-[14px] text-ink outline-none transition-colors placeholder:text-mute focus:border-navy-900"
                 />
-                {notifyState === "failed" ? (
+                {notifyState === "failed" || notifyState === "limited" || notifyState === "error" ? (
                   <p role="alert" className="mt-2 text-[12px] text-error">
-                    {t.notifyEmailInvalid}
+                    {notifyState === "limited"
+                      ? t.booking.errors.rateLimited
+                      : notifyState === "error"
+                        ? dict.join.errors.send
+                        : t.notifyEmailInvalid}
                   </p>
                 ) : null}
                 <div className="mt-6 flex flex-wrap items-center gap-3">

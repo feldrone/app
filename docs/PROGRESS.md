@@ -129,7 +129,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 - [x] Reprise point par point avec statut + preuve → tableau « Bilan phase 12 » ci-dessous
 - [x] SEO : `npm run check:seo` ✓ (sitemap == `allPaths()` 23 URL, titles/descriptions 21 routes × 3 langues, noindex `/admin` `/mon-espace` `/connexion` `/mot-de-passe-oublie` `/nouveau-mot-de-passe` 404, JSON-LD sans note/avis/prix, robots.txt) ; navigateur (build preview) FR+AR : canonical `https://feldrone.vercel.app/…`, `lang` fr/ar, `/admin` → `noindex, follow`
 - [x] Vérifications 360 px, RTL, rechargement direct, formulaires, clavier (piège de focus), poids bundle — détail dans le bilan ; restes notés « Partiel »
-- [ ] README.md + docs/BACKEND.md mis à jour — **Manquant** : le README dit encore « contact form has no backend » et cite `OWNER_SENSOR_INPUTS` dans `sections.ts` (dérive maintenant de `features.ts`)
+- [x] README.md + docs/BACKEND.md mis à jour — chaque fait relu contre le code : formulaires branchés sur l'API (plus de « no backend »), point d'édition `FEATURES.CAMERA_THERMIQUE` / `CAPTEUR_MULTISPECTRAL` dans `features.ts`, `check:seo` + `dev:api`, 10 types de demande et champs de l'enregistrement (`lib/quote-core.mjs`), `/admin` construit (libellés repris du dictionnaire), SEO par route (`src/router/seo.ts`, `company.url`), lien vers `docs/A_REMPLIR.md`
 - [x] `docs/A_REMPLIR.md` en arabe simple, chaque variable/fichier/champ vérifié dans le code (`c5aaf19`)
 - [ ] Rapport final en arabe — remis dans la conversation (non versionné ici)
 - [ ] PR unique vers `main` — PR #8 ouverte en brouillon (base `main`, tête `arena/01a0b0ac-app`) ; non fusionnée, la fusion revient au propriétaire
@@ -138,7 +138,7 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 
 | Point | Statut | Preuve |
 |---|---|---|
-| Gates (typecheck, brand:check, test:api, check:i18n, check:seo, build) | Fait | tous ✓ au commit `cdb7cc5` ; brand:check 17/0 ; test:api 111 ✓ / 0 ✗ ; build `dist/index.html` 969,81 kB (gzip 266,58 kB) |
+| Gates (typecheck, brand:check, test:api, check:i18n, check:seo, build) | Fait | tous ✓ après `ea904d6` et à nouveau avant le commit docs final ; brand:check 17/0 ; test:api 111 ✓ / 0 ✗ ; build `dist/index.html` 972,84 kB (gzip 267,32 kB) |
 | Test B2 dépendant du réseau (Resend réel → `resend:401`) | Fait | `c99c2fe` : `fetch` simulé, test:api ALL PASSED |
 | Lien de réinitialisation renvoyait vers l'accueil | Fait (code) | `c5aaf19` : `recoverPassword(email, redirectTo)` → `/nouveau-mot-de-passe` ; non testé de bout en bout (pas de clés Supabase) |
 | 23 URL du sitemap + `/admin`, 360 px, FR et AR, rechargement direct | Fait | Playwright sur build preview : 0 erreur JS, `scrollWidth` 360/360, `dir=rtl` en AR |
@@ -146,16 +146,19 @@ Règle : ne cocher qu'après vérification (commande, fichier, test). Reprendre 
 | Assistant 7 étapes FR+AR | Fait | validation étape 1 (2 erreurs), envoi → référence + ligne dans le registre, Échap ferme et rend le défilement, piège de focus : 0 sortie sur 40 Tab + 10 Maj+Tab |
 | Récapitulatif : service affiché en identifiant brut | Fait | `6ca351b` : titre traduit |
 | 7 formulaires (contact, rappel, support, location, boutique, rejoindre, recrutement) FR+AR | Fait | validation affichée, `stored=1` chacun, référence affichée, pas de débordement |
-| 429 | Partiel | message clair : assistant + rappel (`cdb7cc5`), location, boutique, support ; rejoindre/recrutement : seulement « L'envoi n'a pas abouti » générique |
+| 429 | Fait | message clair « trop d'envois récents » FR+AR vérifié au navigateur (API locale à 3/min) : assistant + rappel (`cdb7cc5`), location, boutique, support, rejoindre, recrutement (`ea904d6`), « Me prévenir » (flotte fictive le temps du test, non commitée). Rétractation : code seul, non testable tant que le texte juridique est vide (formulaire non publié) |
 | 503 / hors-ligne | Fait | API arrêtée et stockage en échec : « Envoi impossible » + secours e-mail/WhatsApp, rien d'affiché comme envoyé |
 | `/admin` | Fait | `6ca351b` : brouillon séparé du jeton actif (avant : chaque frappe consommait le budget d'échecs → 429) ; faux jeton → « Jeton refusé » ; bon jeton → registre, filtres, CSV ; FR+AR sans débordement |
 | Menu mobile FR+AR | Fait | plein écran 360 px, 13 entrées, `body` bloqué, lien → navigue et ferme, Échap → focus sur « Ouvrir le menu », CTA ouvre l'assistant |
-| Focus après l'assistant ouvert depuis le menu mobile | Partiel | Échap rend le focus au document (le bouton d'origine est dans le panneau fermé) |
+| Retour du focus à la fermeture de l'assistant | Fait | `ea904d6` : Échap ne rendait le focus nulle part (body), quel que soit l'ouvreur ; restauration dans un effet lié à la fermeture. Vérifié FR+AR : Échap et « Fermer » → bouton d'origine (barre basse) ; ouvert depuis le menu mobile → « Ouvrir le menu » / « فتح القائمة ». Piège de focus toujours 0 sortie |
 | SEO | Fait | voir case SEO ci-dessus |
-| README / BACKEND.md | Manquant | voir case ci-dessus |
-| Poids du bundle | Fait (mesuré) | phase 0 : 544,75 kB (gzip 171,81) → maintenant 969,81 kB (gzip 266,58) : +78 % bruts, +55 % gzip ; pas de découpage du code |
+| README / BACKEND.md | Fait | voir case ci-dessus |
+| Poids du bundle | Fait (mesuré) | phase 0 : 544,75 kB (gzip 171,81) → maintenant 972,84 kB (gzip 267,32) : +79 % bruts, +56 % gzip ; pas de découpage du code |
 | Comptes Supabase, `/mon-espace`, e-mails Resend réels, Upstash réel, déploiement Vercel, vrai téléphone + clavier virtuel | Non testé | pas de clés ni d'appareil dans l'environnement |
-| Mineurs | Partiel | e-mail coupé dans le récapitulatif (« example.co m ») ; « 2 طلب » (accord) sur `/admin` en AR ; la barre d'actions mobile fixe peut masquer la case de consentement en bas d'écran (visible après défilement) ; la barre d'actions publique apparaît aussi sur `/admin` |
+| E-mail coupé dans le récapitulatif | Fait | `ea904d6` : sous `sm` la valeur a sa ligne pleine largeur ; `test360@example.com` sur 1 ligne (284 px) FR+AR |
+| « 2 طلب » sur `/admin` | Fait | `ea904d6` : `Intl.PluralRules("ar")` (طلب واحد / طلبان / 3 طلبات / 11 طلبًا) pour le compteur, les avis et les places ; vu « طلبان » sur `/admin` AR. FR « 1 place », EN « 0 requests » |
+| Barre d'actions sur la case de consentement | Fait | `ea904d6` : la barre s'efface quand un champ de la page a le focus (hors dialogues) + `scroll-padding-bottom` ; Tab jusqu'à la case : visible au-dessus sur /rejoindre (332 px), /recrutement, /location, FR+AR ; la barre revient au blur ; absente de `/admin` |
+| « Me prévenir » : erreur serveur affichée comme « adresse invalide » | Fait | API arrêtée → « L'envoi n'a pas abouti… » FR+AR (trouvé en vérifiant les 429) |
 
 ---
 
