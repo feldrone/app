@@ -7,6 +7,15 @@
   answered "non", so `allPaths()` omits it and the address answers with `/`. It
   comes back here the day the capability is switched on.
 
+  Phase 10 (2026-12-30): three URLs added — `/rejoindre` (the pilot network),
+  `/recrutement` (openings and the spontaneous application) and `/cookies` (what
+  the browser really keeps). Twenty-three URLs, matching `allPaths()`.
+  `/blog` and `/blog/[id]` are NOT listed and must not be added by hand while
+  `POSTS` in src/data/blog.ts is empty, and neither are `/cgu`, `/cgv`,
+  `/conditions-location` and `/renonciation` while the four documents in
+  src/data/legal/documents.ts carry neither text nor PDF: `allPaths()` publishes
+  them the day the data exists, and until then those addresses answer with `/`.
+
   Phase 9 (2026-12-30): `/connexion`, `/mot-de-passe-oublie`,
   `/nouveau-mot-de-passe` and `/mon-espace` are NOT listed and must not be added
   by hand. They exist only while the Supabase variables are set
@@ -140,6 +149,24 @@
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/rejoindre</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/recrutement</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/cookies</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://feldrone.vercel.app/zones/el-tarf</loc>
