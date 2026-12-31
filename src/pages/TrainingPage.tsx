@@ -9,6 +9,7 @@ import { usePageMeta } from "../router/seo";
 import { breadcrumbNode } from "../router/jsonld";
 import { API_ENDPOINT } from "../components/ProjectWizard";
 import { openCallback, openWizard } from "../utils/wizard";
+import { authHeaders } from "../lib/supabase";
 import {
   API_HEADCOUNT_FR,
   API_MODE_FR,
@@ -153,7 +154,10 @@ function TrainingAssistant() {
     try {
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           type: "training",
           /* Canonical French values, whatever the interface language. `service`

@@ -4,6 +4,7 @@ import { company } from "../data/company";
 import { publishedProducts } from "../data/products";
 import { useDict, type Dictionary } from "../i18n";
 import { cn } from "../utils/cn";
+import { authHeaders } from "../lib/supabase";
 
 /**
  * The product request form (phase 7) — `type: "purchase"`.
@@ -122,7 +123,10 @@ export default function PurchaseForm({ productId = "" }: { productId?: string })
       const timer = window.setTimeout(() => controller.abort(), 12000);
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           type: "purchase",
           name: values.name.trim(),

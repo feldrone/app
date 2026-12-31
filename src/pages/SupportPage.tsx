@@ -12,6 +12,7 @@ import { company } from "../data/company";
 import { supportApiValue, visibleSupportConcerns, type SupportConcern } from "../data/support";
 import { openWizard } from "../utils/wizard";
 import { cn } from "../utils/cn";
+import { authHeaders } from "../lib/supabase";
 
 /**
  * `/support` — the page for a request that already exists (phase 5).
@@ -157,7 +158,10 @@ export default function SupportPage() {
       const timer = window.setTimeout(() => controller.abort(), 12000);
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           type: "support",
           name: values.name.trim(),

@@ -18,6 +18,7 @@ import { FEATURES, isBudgetId } from "../data/features";
 import { publishedServices } from "../data/sections";
 import { useDict, type Dictionary } from "../i18n";
 import { ACCOUNTS_ENABLED } from "../lib/accounts";
+import { MIN_PASSWORD_LENGTH, authHeaders, signUp, useSession } from "../lib/supabase";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { cn } from "../utils/cn";
@@ -102,9 +103,17 @@ const EMPTY: Values = {
 type Errors = Partial<Record<keyof Values, string>>;
 type Status = "idle" | "submitting" | "success" | "error" | "offline";
 
-/** The steps a visitor actually sees: password only with client accounts on. */
-const stepIds = (): StepId[] =>
-  ACCOUNTS_ENABLED
+/**
+ * The steps a visitor actually sees.
+ *
+ * The account step exists only while client accounts are on (the Supabase
+ * variables are set) AND the visitor is not already connected — asking someone
+ * who is signed in to create a second account would be nonsense. Without the
+ * variables the wizard is the seven-step journey it has always been, and it
+ * never requires an account: the request goes through either way.
+ */
+const stepIds = (hasAccount: boolean): StepId[] =>
+  ACCOUNTS_ENABLED && !hasAccount
     ? ["project", "place", "timing", "description", "budget", "email", "password", "info"]
     : ["project", "place", "timing", "description", "budget", "email", "info"];
 
@@ -150,7 +159,11 @@ function validateStep(id: StepId, v: Values, t: Dictionary["wizard"]): Errors {
     if (!email) e.email = t.emailRequired;
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) e.email = t.emailErr;
   }
-  if (id === "password" && v.password.length < 8) e.password = t.passwordErr;
+  /* Phase 9 — the account step is optional: an empty password means "continue
+     without an account", which the step says out loud. A password that is
+     started but too short is still refused, so nobody creates a weak account
+     by accident. */
+  if (id === "password" && v.password.length > 0 && v.password.length < MIN_PASSWORD_LENGTH) e.password = t.passwordErr;
   if (id === "info") {
     if (!firstName || firstName.length > 80 || !lastName || lastName.length > 80) {
       e.firstName = t.nameErr;
@@ -185,9 +198,15 @@ export default function ProjectWizard({
   const idOf = (name: string) => `${uid}-wiz-${name}`;
 
   const services = useMemo(() => publishedServices(dict), [dict]);
-  const steps = useMemo(stepIds, []);
+  /* Phase 9 — the connected visitor: their e-mail pre-fills the journey, the
+     account step disappears, and every request they send is linked to their
+     account by the API (from the token, never from a field). */
+  const session = useSession();
+  const steps = useMemo(() => stepIds(session !== null), [session]);
   const [index, setIndex] = useState(0);
   const [values, setValues] = useState<Values>(EMPTY);
+  /** Phase 9 — what happened with the account, when it did not go as planned. */
+  const [accountNotice, setAccountNotice] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [reference, setReference] = useState<string | null>(null);
@@ -211,19 +230,23 @@ export default function ProjectWizard({
       restored = null;
     }
     const service = initialService ?? "";
+    /* The account's address wins over the draft: it is the one the request will
+       be linked to, and it saves the visitor a field. */
+    const knownEmail = session?.user.email ?? "";
     if (restored && Object.keys(restored).length > 0) {
       // A password and the honeypot are never read back from storage.
       const safe: Partial<Values> = { ...restored, password: "", website: "" };
-      setValues({ ...EMPTY, ...safe, service: service || safe.service || "" });
+      setValues({ ...EMPTY, ...safe, service: service || safe.service || "", email: knownEmail || safe.email || "" });
       setDraftNote(true);
     } else {
-      setValues({ ...EMPTY, service });
+      setValues({ ...EMPTY, service, email: knownEmail });
       setDraftNote(false);
     }
     setIndex(0);
     setErrors({});
     setStatus("idle");
     setReference(null);
+    setAccountNotice(null);
     openerRef.current = document.activeElement;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown, initialService]);
@@ -354,12 +377,28 @@ export default function ProjectWizard({
       return;
     }
     setStatus("submitting");
+    setAccountNotice(null);
     try {
+      /* Phase 9 — create the account first, when the visitor chose a password,
+         so the request that follows is linked to it. A refusal here never costs
+         the visitor their request: it is still sent, anonymously, and the reason
+         is shown next to the reference. The password goes to Supabase only. */
+      if (ACCOUNTS_ENABLED && !session && values.password.length >= MIN_PASSWORD_LENGTH) {
+        const created = await signUp(values.email.trim(), values.password);
+        if (!created.ok) {
+          setAccountNotice(dict.accounts.errors[created.failure] ?? dict.accounts.errors.unknown);
+        } else if (created.value === null) {
+          setAccountNotice(dict.accounts.signUpSent(values.email.trim()));
+        }
+      }
+
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 12000);
       const res = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* The API derives the account from this token; no user id is ever sent
+           in the body, so nobody can attach a request to another account. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify(payload()),
         signal: controller.signal,
       });
@@ -428,6 +467,12 @@ export default function ProjectWizard({
           <CheckCircle2 size={26} aria-hidden="true" className="text-signal-700" />
           {reference ? <p className="mt-4 text-[14px] text-ink">{t.successRef(reference)}</p> : null}
           <p className="mt-3 text-[13px] leading-6 text-mute">{ct.form.reassure}</p>
+          {accountNotice ? (
+            /* The request went through; the account did not. Say both. */
+            <p className="mt-4 border-l-2 border-error bg-error/5 px-4 py-3 text-[12.5px] leading-relaxed text-error" role="status">
+              {accountNotice}
+            </p>
+          ) : null}
         </div>
       );
     }
@@ -577,35 +622,62 @@ export default function ProjectWizard({
 
     if (stepId === "email") {
       return (
-        <TextField
-          id={idOf("email")}
-          label={t.t6}
-          type="email"
-          required
-          value={values.email}
-          error={err("email")}
-          onChange={set("email")}
-          placeholder={t.emailPh}
-          maxLength={120}
-          autoComplete="email"
-          inputMode="email"
-        />
+        <div className="space-y-4">
+          <TextField
+            id={idOf("email")}
+            label={t.t6}
+            type="email"
+            required
+            value={values.email}
+            error={err("email")}
+            onChange={set("email")}
+            placeholder={t.emailPh}
+            maxLength={120}
+            autoComplete="email"
+            inputMode="email"
+          />
+          {/* Phase 9 — the visitor who already has an account should not create a
+              second one at the next step. Shown only while accounts exist. */}
+          {ACCOUNTS_ENABLED && !session ? (
+            <p className="flex flex-wrap items-center gap-2 border-t border-line pt-4 text-[12.5px] text-mute">
+              {dict.accounts.alreadyAccount}
+              <Link to={PATHS.login} className="font-semibold text-navy-900 underline underline-offset-4">
+                {dict.accounts.connect}
+              </Link>
+            </p>
+          ) : null}
+        </div>
       );
     }
 
     if (stepId === "password") {
       return (
-        <TextField
-          id={idOf("password")}
-          label={t.password}
-          type="password"
-          required
-          value={values.password}
-          error={err("password")}
-          onChange={set("password")}
-          hint={t.passwordHint}
-          autoComplete="new-password"
-        />
+        <div className="space-y-4">
+          <p className="text-[13px] leading-6 text-ink-soft">{dict.accounts.wizardAccountBody}</p>
+          <TextField
+            id={idOf("password")}
+            label={t.password}
+            type="password"
+            value={values.password}
+            error={err("password")}
+            onChange={set("password")}
+            hint={t.passwordHint}
+            autoComplete="new-password"
+          />
+          {/* Optional, and said so: clearing the field and moving on sends the
+              request with no account, exactly as before. */}
+          <button
+            type="button"
+            onClick={() => {
+              setValues((current) => ({ ...current, password: "" }));
+              setErrors({});
+              setIndex((i) => Math.min(i + 1, steps.length - 1));
+            }}
+            className="text-[13px] font-medium text-mute underline underline-offset-4 transition-colors hover:text-navy-900"
+          >
+            {dict.accounts.wizardSkip}
+          </button>
+        </div>
       );
     }
 

@@ -12,6 +12,7 @@ import { breadcrumbNode, serviceListNode } from "../router/jsonld";
 import { RENTAL_ACCESSORIES, preorderDrones, publishedFleet, type Drone } from "../data/fleet";
 import { openWizard } from "../utils/wizard";
 import { company } from "../data/company";
+import { authHeaders } from "../lib/supabase";
 
 /**
  * `/location/drones` — the rental catalogue (phase 6).
@@ -103,7 +104,10 @@ export default function RentalDronesPage() {
     try {
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({ type: "notify", email: email.trim(), prestation: drone.label }),
       });
       setNotifyState(response.ok ? "done" : "failed");

@@ -6,6 +6,7 @@ import { useDict } from "../i18n";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { cn } from "../utils/cn";
+import { authHeaders } from "../lib/supabase";
 
 /**
  * `CallbackModal` — the short "call me back" request.
@@ -177,7 +178,10 @@ export default function CallbackModal({
       const timer = window.setTimeout(() => controller.abort(), 12000);
       const res = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           type: "callback",
           name: `${values.firstName.trim()} ${values.lastName.trim()}`.trim(),

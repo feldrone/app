@@ -5,6 +5,7 @@ import { RENTAL_ACCESSORIES, RENTAL_CONDITIONS_URL, publishedFleet } from "../da
 import { useDict, type Dictionary } from "../i18n";
 import { openWizard } from "../utils/wizard";
 import { cn } from "../utils/cn";
+import { authHeaders } from "../lib/supabase";
 
 /**
  * The rental booking form (phase 6) — `type: "rental"`.
@@ -180,7 +181,10 @@ export default function RentalForm({ droneId = "" }: { droneId?: string }) {
       const timer = window.setTimeout(() => controller.abort(), 12000);
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           type: "rental",
           name: values.name.trim(),

@@ -5,6 +5,7 @@ import { useDict, type Dictionary } from "../i18n";
 import { PREFILL_EVENT, PENDING_SERVICE_KEY } from "../utils/quote";
 import { cn } from "../utils/cn";
 import { publishedServiceApiValues } from "../data/sections";
+import { authHeaders } from "../lib/supabase";
 
 /**
  * Quote request form — V10 behaviour, V11 languages, V12 reusable.
@@ -208,7 +209,10 @@ export default function QuoteForm() {
       const timer = window.setTimeout(() => controller.abort(), 12000);
       const res = await fetch(API_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        /* Phase 9 — a connected client's request is linked to their account:
+           the API derives the user from this token, never from a field. Empty
+           when accounts are off or nobody is connected. */
+        headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           name: values.name.trim(),
           phone: values.phone.trim(),
