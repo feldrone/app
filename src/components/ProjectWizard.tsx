@@ -683,7 +683,9 @@ export default function ProjectWizard({
 
     // step "info" — identity, coverage, recap and consent.
     const recap = [
-      { label: t.serviceLabel, value: values.service, step: "project" as StepId },
+      // The stored value is the canonical French apiValue; show the visitor the
+      // title in their language (Arabic recap printed French otherwise).
+      { label: t.serviceLabel, value: serviceOptions.find((o) => o.value === values.service)?.label ?? values.service, step: "project" as StepId },
       { label: t.t1, value: values.projectName.trim(), step: "project" as StepId },
       { label: isMaintenance ? t.placeMaint : t.place, value: values.place.trim(), step: "place" as StepId },
       { label: t.t3, value: values.timing.trim(), step: "timing" as StepId },

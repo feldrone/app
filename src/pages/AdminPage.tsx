@@ -86,6 +86,10 @@ export default function AdminPage() {
   usePageMeta({ title: t.meta.title, description: t.meta.description, path: PATHS.admin, noindex: true });
 
   const [token, setToken] = useState("");
+  /* What the visitor is typing. Kept apart from `token`, which drives the load
+     effect: sharing one state sent a request (and spent the failure budget)
+     on every keystroke, and the form vanished after the first character. */
+  const [draft, setDraft] = useState("");
   const [phase, setPhase] = useState<Phase>("locked");
   const [failure, setFailure] = useState<Failure>(null);
   const [rows, setRows] = useState<RequestRecord[]>([]);
@@ -156,7 +160,7 @@ export default function AdminPage() {
 
   const connect = (ev: FormEvent) => {
     ev.preventDefault();
-    const value = token.trim();
+    const value = draft.trim();
     if (!value) return;
     try {
       window.sessionStorage.setItem(TOKEN_KEY, value);
@@ -164,6 +168,7 @@ export default function AdminPage() {
       /* the token then lives only in this component's state */
     }
     setToken(value);
+    setDraft("");
   };
 
   const disconnect = () => {
@@ -300,17 +305,17 @@ export default function AdminPage() {
           <input
             id="admin-token"
             type="password"
-            value={token}
+            value={draft}
             autoComplete="off"
             spellCheck={false}
             placeholder={t.tokenPlaceholder}
-            onChange={(ev: ChangeEvent<HTMLInputElement>) => setToken(ev.target.value)}
+            onChange={(ev: ChangeEvent<HTMLInputElement>) => setDraft(ev.target.value)}
             className="mt-2 w-full border border-line-strong bg-paper px-3.5 py-3 font-mono text-[13px] text-ink outline-none transition-colors focus:border-navy-900"
           />
           <p className="mt-3 text-[12px] leading-relaxed text-mute">{t.tokenHint}</p>
           <button
             type="submit"
-            disabled={token.trim().length === 0}
+            disabled={draft.trim().length === 0}
             className="mt-6 inline-flex items-center gap-2 border border-navy-900 bg-navy-900 px-5 py-3 text-[13.5px] font-medium text-white transition-colors hover:bg-navy-800 disabled:opacity-50"
           >
             {t.connect}
