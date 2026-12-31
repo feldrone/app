@@ -482,11 +482,21 @@ try {
   );
   // Configured but unreachable: the failure branch must be logged too, with
   // the reason, so a lead that is stored but never announced is visible.
-  const notifyFailed = await unitIntake(
-    { ...VALID, email: "sofiane@gmail.com" },
-    { RESEND_API_KEY: "re_test_unreachable", EMAIL_FROM: "FEL DRONE <notifier@feldrone.dz>", NOTIFY_TO: "contact.feldrone@gmail.com" },
-    fakeStore,
-  );
+  // Hermetic: with real network access, Resend answers 401 (`resend:401`)
+  // instead of failing to connect, so the outcome depended on the sandbox.
+  // Force the "unreachable" branch by making fetch fail for this call only.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("network unreachable (test stub)"); };
+  let notifyFailed;
+  try {
+    notifyFailed = await unitIntake(
+      { ...VALID, email: "sofiane@gmail.com" },
+      { RESEND_API_KEY: "re_test_unreachable", EMAIL_FROM: "FEL DRONE <notifier@feldrone.dz>", NOTIFY_TO: "contact.feldrone@gmail.com" },
+      fakeStore,
+    );
+  } finally {
+    globalThis.fetch = realFetch;
+  }
   check(
     "B2: a failed e-mail notification is logged as an error with its reason",
     notifyFailed.status === 201 &&
