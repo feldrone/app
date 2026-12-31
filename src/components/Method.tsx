@@ -56,10 +56,10 @@ export default function Method() {
                   <li key={step.n} className="relative pb-5 last:pb-0 md:pb-9">
                     {/* Waypoint: the reference square sits on the path itself. */}
                     <span
-                      className="absolute top-0 start-0 -ms-12 flex h-8 w-8 items-center justify-center border border-line-strong bg-white font-display text-[13px] font-semibold text-navy-900 tabular-nums lg:-ms-14"
+                      className="absolute top-0 start-0 -ms-12 flex h-8 w-8 items-center justify-center border border-line-strong bg-white font-display text-[13px] font-semibold text-navy-900 lg:-ms-14"
                       aria-hidden="true"
                     >
-                      <span dir="ltr">{step.n}</span>
+                      <span dir="ltr" className="tabular-nums">{step.n}</span>
                     </span>
                     <h3 className="pt-0.5 text-[16px] leading-snug font-semibold tracking-[-0.01em] text-navy-900 md:pt-1.5">
                       {step.title}
