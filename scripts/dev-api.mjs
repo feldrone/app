@@ -7,7 +7,7 @@
  */
 import http from "node:http";
 import fs from "node:fs";
-import { adminRequests, allowedOrigin, intakeQuote, json } from "../lib/quote-core.mjs";
+import { adminRequests, allowedOrigin, intakeQuote, json, myRequests } from "../lib/quote-core.mjs";
 
 const port = Number(process.env.PORT || 8787);
 process.env.DEV_DATA_FILE ??= ".dev-data/quotes.ndjson";
@@ -29,6 +29,14 @@ const server = http.createServer(async (req, res) => {
       if (req.method !== "POST") return json(res, 405, { ok: false, error: "Méthode non permise." }, { origin });
       const result = await intakeQuote(req, process.env);
       console.info("[dev-api] intake →", result.status, JSON.stringify(result.body).slice(0, 160));
+      return json(res, result.status, result.body, { origin });
+    }
+    if (url.pathname === "/api/my-requests") {
+      /* Phase 9 — the client surface. `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+         point at the simulated Supabase the tests boot; without them the
+         endpoint answers 503 and the site shows no "Se connecter". */
+      const result = await myRequests(req, process.env);
+      console.info("[dev-api] my-requests →", result.status, JSON.stringify(result.body).slice(0, 200));
       return json(res, result.status, result.body, { origin });
     }
     if (url.pathname === "/api/quote-requests") {

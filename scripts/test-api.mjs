@@ -14,6 +14,12 @@
  *   8. 201 is returned only after persistence (R8)
  * Plus: no fail-open rate limiting (R6).
  *
+ * Phase 9 (client accounts): the same suite boots a SIMULATED Supabase and
+ * checks that a request carries the userId of the token that sent it, that a
+ * userId posted by the browser is ignored, and that one client never reads
+ * another client's requests.
+
+ *
  * Repair regressions (B-series):
  *   B1. the e-mail pattern is a real \s class — addresses containing "s"
  *       (sofiane@gmail.com, karim@sonatrach.dz) are accepted end to end.
@@ -23,8 +29,10 @@
  * Run with `npm run test:api`.
  */
 import http from "node:http";
+import fs from "node:fs";
 import { spawn } from "node:child_process";
-import { adminRequests, createStore, intakeQuote, readJsonBody, validateQuote } from "../lib/quote-core.mjs";
+import { adminRequests, createStore, intakeQuote, myRequests, readJsonBody, validateQuote } from "../lib/quote-core.mjs";
+import { accountsConfigured, isTransientFailure, supabaseConfig, verifySupabaseToken } from "../lib/supabase-auth.mjs";
 
 const PORT = 8791;
 const PORT_MOCK = 8792; // mock Upstash (always 500)
@@ -168,7 +176,7 @@ const server = spawn("node", ["scripts/dev-api.mjs"], { env, stdio: ["ignore", "
 const server3 = spawn("node", ["scripts/dev-api.mjs"], { env: env3, stdio: ["ignore", "pipe", "pipe"] });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
-let redisMock, poisonMock, redisApi, poisonApi, prodApi, failingServer, mock;
+let redisMock, poisonMock, redisApi, poisonApi, prodApi, failingServer, mock, supabaseMock, accountsApi;
 const check = (name, cond, extra = "") => {
   console.log(`${cond ? "✓" : "✗"} ${name}${cond ? "" : " — " + extra}`);
   if (!cond) failed++;
@@ -661,6 +669,172 @@ try {
   const multilineJson = await multiline.json();
   check("description keeps its line breaks end to end", multilineJson.requests.some((r) => r.type === "quote" && /Devis pour un lever/.test(r.message ?? "")), "register read");
 
+  /* ---------------------------------------------------------------- */
+  /* Phase 9 — client accounts, with a SIMULATED Supabase.              */
+  /* ---------------------------------------------------------------- */
+
+  const supabaseUsers = new Map([
+    ["tok-alice", { id: "user-alice", email: "alice@example.dz" }],
+    ["tok-bob", { id: "user-bob", email: "bob@example.dz" }],
+  ]);
+  let supabaseDown = false;
+  supabaseMock = http.createServer((req, res) => {
+    const reply = (status, body) => {
+      res.writeHead(status, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(body));
+    };
+    if (supabaseDown) return reply(500, { msg: "simulated outage" });
+    if (req.url !== "/auth/v1/user") return reply(404, { msg: "no such route" });
+    /* The anon key is part of the contract: a call without it is not ours. */
+    if (!req.headers.apikey) return reply(401, { msg: "apikey missing" });
+    const header = String(req.headers.authorization ?? "");
+    const token = /^Bearer\s+(\S+)$/i.test(header) ? header.replace(/^Bearer\s+/i, "").trim() : "";
+    const user = supabaseUsers.get(token);
+    return user ? reply(200, user) : reply(401, { msg: "invalid token" });
+  });
+  await new Promise((resolve) => supabaseMock.listen(0, "127.0.0.1", resolve));
+  const SB_ENV = {
+    SUPABASE_URL: `http://127.0.0.1:${supabaseMock.address().port}`,
+    SUPABASE_ANON_KEY: "simulated-anon-key",
+  };
+
+  // The switch: both variables, or no accounts at all.
+  check("phase 9: accounts are off without the variables", accountsConfigured({}) === false && accountsConfigured({ SUPABASE_URL: SB_ENV.SUPABASE_URL }) === false);
+  check("phase 9: accounts are on when both variables exist", accountsConfigured(SB_ENV) === true);
+  const { result: cfgWithRole, lines: roleLogs } = await captureLogs(() =>
+    Promise.resolve(supabaseConfig({ ...SB_ENV, SUPABASE_SERVICE_ROLE_KEY: "role-key-that-must-not-be-used" })),
+  );
+  check(
+    "phase 9: the service_role key is never part of the configuration",
+    cfgWithRole.url === SB_ENV.SUPABASE_URL && cfgWithRole.anonKey === SB_ENV.SUPABASE_ANON_KEY && !("serviceRole" in cfgWithRole) && !JSON.stringify(cfgWithRole).includes("role-key"),
+    JSON.stringify(cfgWithRole),
+  );
+  check("phase 9: a service_role key in the environment is reported as a mistake", roleLogs.some((l) => /SERVICE_ROLE_KEY/.test(l)), roleLogs.join(" | "));
+
+  // Verification goes through Supabase and nowhere else.
+  const alice = await verifySupabaseToken("tok-alice", SB_ENV);
+  check("phase 9: a live token is verified by Supabase", alice.ok === true && alice.userId === "user-alice" && alice.email === "alice@example.dz", JSON.stringify(alice));
+  const nobody = await verifySupabaseToken("tok-mallory", SB_ENV);
+  check("phase 9: an unknown token is refused", nobody.ok === false && nobody.reason === "invalid-token", JSON.stringify(nobody));
+  check("phase 9: no token at all is refused", (await verifySupabaseToken("", SB_ENV)).reason === "no-token");
+  check("phase 9: unconfigured means refused, not trusted", (await verifySupabaseToken("tok-alice", {})).reason === "not-configured");
+  supabaseDown = true;
+  const outage = await verifySupabaseToken("tok-alice", SB_ENV);
+  check("phase 9: a Supabase outage is transient, not an invalid session", outage.ok === false && isTransientFailure(outage) === true, JSON.stringify(outage));
+  supabaseDown = false;
+  check("phase 9: a 401 is NOT transient (the client must reconnect)", isTransientFailure(nobody) === false);
+
+  // Intake derives the account link from the token only.
+  const accountStore = {
+    kind: "memory",
+    saved: [],
+    async save(record) { this.saved.push(record); },
+    async list() { return [...this.saved].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)); },
+    async setStatus() { return null; },
+  };
+  const authIntake = async (payload, headers = {}, envVars = SB_ENV, store = accountStore) => {
+    const { result, lines } = await captureLogs(() =>
+      intakeQuote(
+        { headers: { "content-type": "application/json", ...headers }, body: payload, socket: { remoteAddress: "10.88.88.88" } },
+        envVars,
+        { store, limiter: openLimiter },
+      ),
+    );
+    return { ...result, logs: lines };
+  };
+
+  const withAlice = await authIntake({ ...VALID, message: "Devis pour un lever topographique — Alice" }, { authorization: "Bearer tok-alice" });
+  const aliceRecord = accountStore.saved.at(-1);
+  check("phase 9: intake accepts a signed-in request (201)", withAlice.status === 201, `got ${withAlice.status}`);
+  check("phase 9: the record carries the userId of the TOKEN", aliceRecord?.userId === "user-alice", JSON.stringify(aliceRecord));
+
+  const forged = await authIntake({ ...VALID, userId: "user-bob", message: "Devis pour un lever topographique — usurpation" }, { authorization: "Bearer tok-alice" });
+  check("phase 9: a userId posted by the browser is ignored", forged.status === 201 && accountStore.saved.at(-1)?.userId === "user-alice", JSON.stringify(accountStore.saved.at(-1)));
+  const anonymousForged = await authIntake({ ...VALID, userId: "user-bob", message: "Devis pour un lever topographique — anonyme" });
+  check("phase 9: without a token there is no userId at all", anonymousForged.status === 201 && !("userId" in (accountStore.saved.at(-1) ?? {})), JSON.stringify(accountStore.saved.at(-1)));
+
+  const badToken = await authIntake({ ...VALID, message: "Devis pour un lever topographique — jeton mort" }, { authorization: "Bearer tok-mallory" });
+  check(
+    "phase 9: a refused token never costs the visitor their request",
+    badToken.status === 201 && !("userId" in (accountStore.saved.at(-1) ?? {})) && badToken.logs.some((l) => /not accepted \(invalid-token\)/.test(l)),
+    `status=${badToken.status} logs=${badToken.logs.join(" | ")}`,
+  );
+  const unconfiguredToken = await authIntake({ ...VALID, message: "Devis pour un lever topographique — sans comptes" }, { authorization: "Bearer tok-alice" }, {});
+  check(
+    "phase 9: with accounts off the header is ignored and logged",
+    unconfiguredToken.status === 201 && !("userId" in (accountStore.saved.at(-1) ?? {})) && unconfiguredToken.logs.some((l) => /Authorization header ignored/.test(l)),
+    `status=${unconfiguredToken.status}`,
+  );
+
+  const withBob = await authIntake({ ...VALID, type: "rental", service: "Location", wilaya: "El Tarf", startDate: "2027-02-01", duration: "1 semaine", message: "Location — Bob" }, { authorization: "Bearer tok-bob" });
+  check("phase 9: a second client's request is linked to the second client", withBob.status === 201 && accountStore.saved.at(-1)?.userId === "user-bob");
+
+  // `/api/my-requests` — one client, their own records, nothing else.
+  const mineAlice = await myRequests({ headers: { authorization: "Bearer tok-alice" }, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.90" } }, SB_ENV, { store: accountStore });
+  const mineBob = await myRequests({ headers: { authorization: "Bearer tok-bob" }, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.91" } }, SB_ENV, { store: accountStore });
+  const aliceRefs = accountStore.saved.filter((r) => r.userId === "user-alice").map((r) => r.id.slice(0, 8).toUpperCase());
+  const bobRefs = accountStore.saved.filter((r) => r.userId === "user-bob").map((r) => r.id.slice(0, 8).toUpperCase());
+  check("phase 9: Alice reads her own requests", mineAlice.status === 200 && mineAlice.body.count === aliceRefs.length && mineAlice.body.requests.every((r) => aliceRefs.includes(r.reference)), JSON.stringify(mineAlice.body));
+  check("phase 9: one client does NOT see another client's requests", mineBob.status === 200 && mineBob.body.requests.every((r) => bobRefs.includes(r.reference)) && !mineBob.body.requests.some((r) => aliceRefs.includes(r.reference)), JSON.stringify(mineBob.body));
+  check("phase 9: `count` is the number of records returned", mineAlice.body.count === mineAlice.body.requests.length, `count=${mineAlice.body.count}`);
+  check(
+    "phase 9: the client view keeps the reference, date, type and status — not the phone or e-mail",
+    mineAlice.body.requests.every((r) => /^[0-9A-F]{8}$/.test(r.reference) && typeof r.createdAt === "string" && typeof r.type === "string" && typeof r.status === "string" && r.phone === undefined && r.email === undefined && r.name === undefined),
+    JSON.stringify(mineAlice.body.requests[0]),
+  );
+  check("phase 9: a rental shows up as a rental in the client's own space", mineBob.body.requests.some((r) => r.type === "rental" && r.startDate === "2027-02-01"), JSON.stringify(mineBob.body.requests));
+
+  const mineNoToken = await myRequests({ headers: {}, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.92" } }, SB_ENV, { store: accountStore });
+  check("phase 9: no token → 401", mineNoToken.status === 401, `got ${mineNoToken.status}`);
+  const mineQueryToken = await myRequests({ headers: {}, url: "/api/my-requests?token=tok-alice", socket: { remoteAddress: "10.88.88.93" } }, SB_ENV, { store: accountStore });
+  check("phase 9: a token in the query string is not authentication → 401", mineQueryToken.status === 401, `got ${mineQueryToken.status}`);
+  const deadToken = await myRequests({ headers: { authorization: "Bearer tok-mallory" }, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.94" } }, SB_ENV, { store: accountStore });
+  check("phase 9: a refused token → 401", deadToken.status === 401, `got ${deadToken.status}`);
+  const offMine = await myRequests({ headers: { authorization: "Bearer tok-alice" }, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.95" } }, {}, { store: accountStore });
+  check("phase 9: with accounts off the endpoint answers 503, not an empty list", offMine.status === 503, `got ${offMine.status}`);
+  supabaseDown = true;
+  const outageMine = await myRequests({ headers: { authorization: "Bearer tok-alice" }, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.96" } }, SB_ENV, { store: accountStore });
+  supabaseDown = false;
+  check("phase 9: a Supabase outage answers 503 — nobody is logged out by it", outageMine.status === 503, `got ${outageMine.status}`);
+
+  // Bounded failure budget, as on the admin surface (10 / 15 min → 429).
+  const spamIp = "10.88.88.99";
+  let lastSpam = null;
+  for (let i = 0; i < 11; i++) {
+    lastSpam = await myRequests({ headers: { authorization: "Bearer tok-mallory" }, url: "/api/my-requests", socket: { remoteAddress: spamIp } }, SB_ENV, { store: accountStore });
+  }
+  check("phase 9: refused tokens are budgeted per address (429 after ten)", lastSpam.status === 429, `got ${lastSpam.status}`);
+  const mineOtherIp = await myRequests({ headers: { authorization: "Bearer tok-alice" }, url: "/api/my-requests", socket: { remoteAddress: "10.88.88.100" } }, SB_ENV, { store: accountStore });
+  check("phase 9: the budget belongs to one address only", mineOtherIp.status === 200, `got ${mineOtherIp.status}`);
+
+  // End to end over HTTP, through the same routes Vercel serves.
+  const PORT_ACCOUNTS = 8801;
+  const ACCOUNTS_FILE = ".dev-data/test-accounts.ndjson";
+  /* A fresh file: the assertion below counts exactly one request, and a store
+     left over from a previous run would make it two. */
+  fs.mkdirSync(".dev-data", { recursive: true });
+  fs.rmSync(ACCOUNTS_FILE, { force: true });
+  const accountsApi = spawn("node", ["scripts/dev-api.mjs"], {
+    env: { ...baseEnv, PORT: String(PORT_ACCOUNTS), DEV_DATA_FILE: ACCOUNTS_FILE, ...SB_ENV },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const BASE_ACCOUNTS = `http://127.0.0.1:${PORT_ACCOUNTS}`;
+  await wait(700);
+  const httpPost = await fetch(BASE_ACCOUNTS + "/api/quote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer tok-alice", "X-Forwarded-For": "203.0.113.201" },
+    body: JSON.stringify({ ...VALID, message: "Devis pour un lever topographique — HTTP Alice" }),
+  });
+  check("phase 9: HTTP intake with an access token → 201", httpPost.status === 201, `got ${httpPost.status}`);
+  const httpAlice = await (await fetch(BASE_ACCOUNTS + "/api/my-requests", { headers: { Authorization: "Bearer tok-alice" } })).json();
+  const httpBob = await fetch(BASE_ACCOUNTS + "/api/my-requests", { headers: { Authorization: "Bearer tok-bob" } });
+  const httpBobJson = await httpBob.json();
+  check("phase 9: HTTP /api/my-requests returns Alice's request", httpAlice.ok === true && httpAlice.count === 1 && httpAlice.requests[0].reference.length === 8, JSON.stringify(httpAlice));
+  check("phase 9: HTTP /api/my-requests hides it from Bob", httpBob.status === 200 && httpBobJson.count === 0, JSON.stringify(httpBobJson));
+  const preflight = await fetch(BASE_ACCOUNTS + "/api/my-requests", { method: "OPTIONS" });
+  check("phase 9: the preflight allows the Authorization header", preflight.status === 204 && /Authorization/.test(String(preflight.headers.get("access-control-allow-headers"))), String(preflight.headers.get("access-control-allow-headers")));
+  accountsApi.kill("SIGTERM");
+
   // 16. R8 success path: 201 is only returned after persistence.
   const listedFinal = await (await fetch(BASE + "/api/quote-requests", { headers: { Authorization: `Bearer ${STRONG_TOKEN}` } })).json();
   check("R8: 201 only after persistence (record readable back)", listedFinal.requests?.some((r) => r.id === goodJson.id) === true, `count=${listedFinal.count}`);
@@ -673,6 +847,8 @@ try {
   redisApi?.kill("SIGTERM");
   poisonApi?.kill("SIGTERM");
   prodApi?.kill("SIGTERM");
+  accountsApi?.kill("SIGTERM");
+  supabaseMock?.close();
   redisMock?.server.close();
   poisonMock?.server.close();
   mock?.close();

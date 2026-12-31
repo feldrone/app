@@ -13,7 +13,9 @@ export default async function handler(req, res) {
 
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    /* Phase 9 — a signed-in client posts with its Supabase access token, so the
+       preflight has to allow the header or the browser never sends the request. */
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
     res.setHeader("Access-Control-Max-Age", "86400");
     if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
     return res.status(204).end();
