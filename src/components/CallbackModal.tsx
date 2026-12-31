@@ -66,6 +66,7 @@ export default function CallbackModal({
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [rateLimited, setRateLimited] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const openerRef = useRef<Element | null>(null);
@@ -172,6 +173,7 @@ export default function CallbackModal({
       setErrors(found);
       return;
     }
+    setRateLimited(false);
     setStatus("submitting");
     try {
       const controller = new AbortController();
@@ -198,6 +200,9 @@ export default function CallbackModal({
         const data = (await res.json().catch(() => null)) as { id?: string } | null;
         setReference(data?.id ? data.id.slice(0, 8).toUpperCase() : null);
         setStatus("success");
+      } else if (res.status === 429) {
+        setRateLimited(true);
+        setStatus("error");
       } else if (res.status === 404 || res.status === 405 || res.status === 503) {
         setStatus("offline");
       } else {
@@ -251,6 +256,7 @@ export default function CallbackModal({
         ) : status === "error" || status === "offline" ? (
           <div className="px-5 py-6">
             <AlertCircle size={26} aria-hidden="true" className="text-error" />
+            {status === "error" && rateLimited ? <p role="alert" className="mt-4 text-[14px] font-medium leading-7 text-error">{t.rateLimited}</p> : null}
             <p className="mt-4 text-[14px] leading-7 text-ink-soft">{t.errorBody}</p>
             <div className="mt-5 flex flex-col gap-3">
               <a

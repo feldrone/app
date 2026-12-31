@@ -209,6 +209,7 @@ export default function ProjectWizard({
   const [accountNotice, setAccountNotice] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [rateLimited, setRateLimited] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const [draftNote, setDraftNote] = useState(false);
 
@@ -376,6 +377,7 @@ export default function ProjectWizard({
       setErrors(found);
       return;
     }
+    setRateLimited(false);
     setStatus("submitting");
     setAccountNotice(null);
     try {
@@ -414,6 +416,7 @@ export default function ProjectWizard({
           /* nothing to clear */
         }
       } else if (res.status === 429) {
+        setRateLimited(true);
         setStatus("error");
       } else if (res.status === 404 || res.status === 405 || res.status === 503) {
         // No API on this host, or no durable store behind it: nothing was kept,
@@ -481,6 +484,7 @@ export default function ProjectWizard({
       return (
         <div className="py-4">
           <AlertCircle size={26} aria-hidden="true" className="text-error" />
+          {status === "error" && rateLimited ? <p role="alert" className="mt-4 text-[14px] font-medium leading-7 text-error">{t.rateLimited}</p> : null}
           <p className="mt-4 text-[14px] leading-7 text-ink-soft">{t.errorBody}</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a

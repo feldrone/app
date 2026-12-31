@@ -1309,6 +1309,7 @@ export const fr: Dictionary = {
     successClose: "Fermer",
     errorTitle: "Envoi impossible",
     errorBody: "Votre demande n'a pas pu être enregistrée. Utilisez un des secours ci-dessous — rien n'est envoyé à votre place.",
+    rateLimited: "Trop d'envois récents — réessayez dans une minute.",
     fallbackEmail: "Écrire un e-mail",
     fallbackWhatsapp: "WhatsApp",
     draftNote: "Brouillon restauré.",

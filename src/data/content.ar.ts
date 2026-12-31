@@ -1290,6 +1290,7 @@ export const ar: Dictionary = {
     successClose: "إغلاق",
     errorTitle: "تعذّر الإرسال",
     errorBody: "لم يُسجَّل طلبك. استعمل إحدى الوسيلتين أدناه — لا شيء يُرسَل مكانك.",
+    rateLimited: "طلبات كثيرة في وقت قصير — أعد المحاولة بعد دقيقة.",
     fallbackEmail: "كتابة بريد إلكتروني",
     fallbackWhatsapp: "واتساب",
     draftNote: "تمت استعادة المسودة.",

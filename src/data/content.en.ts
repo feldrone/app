@@ -1291,6 +1291,7 @@ export const en: Dictionary = {
     successClose: "Close",
     errorTitle: "Could not send",
     errorBody: "Your request was not recorded. Use one of the fallbacks below — nothing is sent on your behalf.",
+    rateLimited: "Too many recent submissions — try again in a minute.",
     fallbackEmail: "Write an email",
     fallbackWhatsapp: "WhatsApp",
     draftNote: "Draft restored.",

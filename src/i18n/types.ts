@@ -791,6 +791,8 @@ export type Dictionary = {
     recapTitle: string; recapEdit: string;
     successTitle: string; successRef: (r: string) => string; successClose: string;
     errorTitle: string; errorBody: string; fallbackEmail: string; fallbackWhatsapp: string;
+    /** Shown above the fallbacks when the API answered 429. */
+    rateLimited: string;
     draftNote: string;
     callback: { title: string; slot: string; matin: string; apresMidi: string; service: string; submit: string; success: string; slotErr: string };
   };
