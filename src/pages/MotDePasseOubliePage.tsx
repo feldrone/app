@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Loader2, Mail } from "lucide-react";
 import PageHeader from "../components/PageHeader";
-import { Link } from "../router";
+import { Link, routeHref } from "../router";
 import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
@@ -49,7 +49,7 @@ export default function MotDePasseOubliePage() {
     setBusy(true);
     setFailure(null);
 
-    const result = await recoverPassword(email);
+    const result = await recoverPassword(email, `${window.location.origin}${routeHref(PATHS.reset)}`);
     setBusy(false);
 
     if (!result.ok) {

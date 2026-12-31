@@ -244,9 +244,18 @@ export async function signIn(email: string, password: string): Promise<AuthResul
   return { ok: true, value: session };
 }
 
-/** Ask Supabase to e-mail a reset link. */
-export async function recoverPassword(email: string): Promise<AuthResult<true>> {
-  const result = await call<unknown>("recover", {
+/**
+ * Ask Supabase to e-mail a reset link.
+ *
+ * `redirectTo` is the absolute URL of `/nouveau-mot-de-passe`: without it the
+ * link lands on the project's Site URL (the home page), where nothing reads
+ * the recovery fragment, so the visitor could never set a new password.
+ * Supabase honours it only if it is listed in Authentication → URL
+ * Configuration → Redirect URLs (see docs/A_REMPLIR.md).
+ */
+export async function recoverPassword(email: string, redirectTo?: string): Promise<AuthResult<true>> {
+  const query = redirectTo ? `?redirect_to=${encodeURIComponent(redirectTo)}` : "";
+  const result = await call<unknown>(`recover${query}`, {
     method: "POST",
     body: JSON.stringify({ email: email.trim() }),
   });
