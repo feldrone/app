@@ -376,6 +376,16 @@ export type RoutesCopy = {
     };
   };
 
+  /**
+   * Phase 9 — client accounts. Published only while the Supabase variables
+   * exist (`src/lib/accounts.ts`); the copy stays in the three dictionaries
+   * either way, exactly like every other gated surface.
+   */
+  login: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  forgot: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  reset: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  account: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+
   notFound: { meta: MetaCopy;
     code: string;
     title: string;
@@ -1080,6 +1090,57 @@ export type Dictionary = {
       submit: string;
       submitting: string;
     };
+  };
+
+  /**
+   * Phase 9 — client accounts: the header entry point, `/connexion`, the two
+   * password pages, `/mon-espace` and the wizard's account step. Nothing here is
+   * rendered while `ACCOUNTS_ENABLED` is false — no « Se connecter », no route,
+   * and every assistant still works without an account.
+   *
+   * The status and type labels of a request are NOT repeated here: `/mon-espace`
+   * reads `routes.admin.statuses` and `routes.admin.types`, so one status has one
+   * wording on the whole site.
+   */
+  accounts: {
+    signIn: string;
+    signOut: string;
+    mySpace: string;
+    connect: string;
+    createAccount: string;
+    noAccount: string;
+    alreadyAccount: string;
+    emailLabel: string;
+    passwordLabel: string;
+    passwordHint: string;
+    newPasswordLabel: string;
+    confirmPasswordLabel: string;
+    passwordMismatch: string;
+    forgot: string;
+    whatFor: string;
+    whatForItems: string[];
+    requestsTitle: string;
+    requestsEmpty: string;
+    rentalsTitle: string;
+    rentalsEmpty: string;
+    columns: { reference: string; date: string; type: string; status: string };
+    loading: string;
+    retry: string;
+    signedInAs: (email: string) => string;
+    forgotTitle: string;
+    forgotBody: string;
+    forgotSubmit: string;
+    forgotSent: (email: string) => string;
+    resetTitle: string;
+    resetBody: string;
+    resetSubmit: string;
+    resetDone: string;
+    wizardAccountTitle: string;
+    wizardAccountBody: string;
+    wizardSkip: string;
+    /** Keyed by the `AuthFailure` values of `src/lib/supabase.ts` — Supabase's
+     *  own wording is mapped, never shown. */
+    errors: Record<string, string>;
   };
 
   media: MediaAlts;
