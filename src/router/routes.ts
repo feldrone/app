@@ -48,6 +48,8 @@ export type RouteName =
   | "locationDrone"
   | "boutique"
   | "product"
+  | "regulation"
+  | "training"
   | "data"
   | "admin"
   | "notFound";
@@ -81,6 +83,10 @@ export const PATHS = {
   support: "/support",
   location: "/location",
   boutique: "/boutique",
+  /* Phase 8 — `/reglementation` is always published: the legal framework exists
+     whatever the company's answers are. `/formation` follows FORMATION. */
+  regulation: "/reglementation",
+  formation: "/formation",
   data: "/donnees-personnelles",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
@@ -190,6 +196,10 @@ export function allPaths(): string[] {
        product sheets exist only while the catalogue carries products. */
     ...(FEATURES.BOUTIQUE ? [PATHS.boutique] : []),
     ...(FEATURES.BOUTIQUE ? productSlugs().map((id) => productPath(id)) : []),
+    /* Phase 8 — the framework page is always in the sitemap; the training page
+       only while the capability is on. */
+    PATHS.regulation,
+    ...(FEATURES.FORMATION ? [PATHS.formation] : []),
     ...COVERAGE.map((zone) => zonePath(zone.slug)),
     PATHS.devis,
     PATHS.contact,
@@ -258,6 +268,11 @@ export function matchRoute(path: string): RouteMatch {
     if (fleetSlugs().includes(id)) return { name: "locationDrone", droneId: id, path };
     return { name: "location", path: PATHS.location };
   }
+  /* Phase 8 — the framework is published whatever the answers are; the training
+     page exists only while FORMATION is answered "oui", so a withdrawn address
+     answers with `/` and is replaced in the browser. */
+  if (path === PATHS.regulation) return { name: "regulation", path };
+  if (FEATURES.FORMATION && path === PATHS.formation) return { name: "training", path };
   if (path.startsWith("/zones/")) {
     const slug = path.slice("/zones/".length);
     if (coverageBySlug(slug)) return { name: "zone", wilayaSlug: slug, path };

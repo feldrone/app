@@ -23,6 +23,8 @@ import RentalDronesPage from "./pages/RentalDronesPage";
 import RentalDronePage from "./pages/RentalDronePage";
 import ShopPage from "./pages/ShopPage";
 import ProductPage from "./pages/ProductPage";
+import RegulationPage from "./pages/RegulationPage";
+import TrainingPage from "./pages/TrainingPage";
 import DataPage from "./pages/DataPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -94,6 +96,12 @@ function RouteView() {
       return <ShopPage />;
     case "product":
       return match.productId ? <ProductPage id={match.productId} /> : <NotFoundPage path={match.path} />;
+    /* Phase 8 — the framework page is always reachable; the training page only
+       while FORMATION is answered "oui" (see `matchRoute`). */
+    case "regulation":
+      return <RegulationPage />;
+    case "training":
+      return <TrainingPage />;
     case "data":
       return <DataPage />;
     case "admin":
