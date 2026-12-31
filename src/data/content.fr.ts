@@ -994,6 +994,21 @@ export const fr: Dictionary = {
       questionCta: "Écrivez-nous",
       backToCoverage: "Toutes les wilayas",
     },
+    regulation: {
+      meta: {
+        title: "Réglementation drone en Algérie — FEL DRONE",
+        description: "Le cadre applicable aux drones : Journal officiel n° 72 du 30 octobre 2025, certificat de conformité, autorisation et agrément.",
+      },
+      eyebrow: "Réglementation",
+      title: "Le cadre applicable aux drones.",
+      lede: "Trois faits, tels que publiés. Rien d'autre n'est affirmé sur cette page.",
+    },
+    training: {
+      meta: { title: "Formation drone — FEL DRONE", description: "Formations au pilotage et aux applications du drone." },
+      eyebrow: "Formation",
+      title: "Se former au drone.",
+      lede: "Chaque formation indique seulement ce qui est établi.",
+    },
     data: {
       eyebrow: "Société",
       meta: { title: "Données personnelles — FEL DRONE", description: "Quelles données nous collectons réellement, pourquoi, et comment demander leur suppression. Aucun traceur." },
@@ -1667,6 +1682,142 @@ export const fr: Dictionary = {
       mailtoSubject: "Demande de produit — FEL DRONE",
     },
     products: {},
+  },
+
+  /* Phase 8 — `/reglementation` (toujours visible) et `/formation` (FORMATION).
+     Les faits réglementaires sont les trois dictés par le propriétaire, mot pour
+     mot, avec le lien du Journal officiel ; rien n'est ajouté, interprété ni
+     étendu. */
+  regulation: {
+    meta: {
+      title: "Réglementation drone en Algérie — FEL DRONE",
+      description: "Le cadre applicable aux drones : Journal officiel n° 72 du 30 octobre 2025, certificat de conformité, autorisation et agrément.",
+    },
+    eyebrow: "Réglementation",
+    title: "Le cadre applicable aux drones.",
+    lede: "Trois faits, tels que publiés. Rien d'autre n'est affirmé sur cette page.",
+    factsTitle: "Ce que dit le cadre en vigueur",
+    facts: [
+      {
+        title: "Journal officiel n° 72 du 30 octobre 2025",
+        body: "Le Journal officiel n° 72 du 30 octobre 2025 encadre les drones.",
+      },
+      {
+        title: "Certificat de conformité et autorisation",
+        body: "Un certificat de conformité et une autorisation du Centre national des systèmes d'aéronefs sans pilote à bord sont nécessaires avant d'importer, d'utiliser ou de vendre un drone.",
+      },
+      {
+        title: "Agrément des sociétés commerciales",
+        body: "Les sociétés commerciales ont besoin d'un agrément renouvelable tous les deux ans.",
+      },
+    ],
+    sourceLabel: "Journal officiel de la République algérienne",
+    sourceNote: "Les textes font foi. Cette page ne les remplace pas et ne les interprète pas.",
+    trainingCta: "Voir les formations",
+    quoteCta: "Demander un devis",
+  },
+
+  /* Phase 8 — `/formation`. `courses` est indexé par les identifiants de
+     src/data/training.ts : une formation dont tous les champs sont null
+     n'affiche que son nom, et une formation sans donnée n'est pas listée. */
+  training: {
+    meta: {
+      title: "Formation drone — FEL DRONE",
+      description: "Formations au pilotage et aux applications du drone : programmes, volumes horaires, places et demande de devis.",
+    },
+    eyebrow: "Formation",
+    title: "Se former au drone.",
+    lede: "Chaque formation indique seulement ce qui est établi : volumes horaires, places, prérequis, prix et programme.",
+    coursesTitle: "Formations",
+    courses: {
+      complete: {
+        name: "Formation complète",
+        tagline: "Pilotage, sécurité et applications — le parcours entier.",
+        program: [],
+      },
+      acceleree: {
+        name: "Formation accélérée",
+        tagline: "L'essentiel du pilotage sur un volume réduit.",
+        program: [],
+      },
+      "specialisation-photogrammetrie": {
+        name: "Spécialisation technique — photogrammétrie",
+        tagline: "Acquisition, traitement et livrables photogrammétriques.",
+        program: [],
+      },
+      "specialisation-thermographie": {
+        name: "Spécialisation technique — thermographie",
+        tagline: "Acquisition thermique et lecture des résultats.",
+        program: [],
+      },
+      "specialisation-multispectral": {
+        name: "Spécialisation technique — cartographie multispectrale",
+        tagline: "Acquisition multispectrale et indices.",
+        program: [],
+      },
+      "specialisation-epandage": {
+        name: "Spécialisation technique — épandage agricole",
+        tagline: "Préparation, épandage et suivi.",
+        program: [],
+      },
+      "specialisation-surveillance": {
+        name: "Spécialisation technique — surveillance",
+        tagline: "Missions de surveillance et compte rendu.",
+        program: [],
+      },
+      "module-cadreur": { name: "Module Cadreur", tagline: "Cadrage et images aériennes.", program: [] },
+      "module-photogrammetrie": { name: "Module Photogrammétrie", tagline: "Traitement photogrammétrique.", program: [] },
+      "module-thermographie": { name: "Module Thermographie", tagline: "Traitement thermique.", program: [] },
+    },
+    fieldLabels: {
+      remoteHours: "Heures à distance",
+      onsiteHours: "Heures en présentiel",
+      seats: "Places",
+      prerequisites: "Prérequis",
+      price: "Prix",
+      programPdf: "Programme (PDF)",
+    },
+    seatsValue: (n) => `${n} places`,
+    priceValue: (amount, currency) => `${amount} ${currency}`,
+    quoteCta: "Demander un devis",
+    callbackCta: "Être rappelé",
+    extrasTitle: "Les petits plus",
+    extras: [],
+    fundingTitle: "Financement",
+    fundingBody: "Le financement n'est pas établi à ce jour : aucune aide ni prise en charge n'est annoncée ici.",
+    citiesTitle: "Villes",
+    faqTitle: "Infos pratiques",
+    faq: [],
+    noAuthorisationHelp:
+      "Nous ne proposons pas d'accompagnement aux autorisations réglementaires : cette page décrit le cadre, elle ne se substitue pas aux démarches auprès des autorités.",
+    emptyTitle: "Aucune formation n'est publiée pour le moment.",
+    emptyBody: "Dites-nous ce que vous cherchez à acquérir : nous étudions la demande et revenons vers vous.",
+    assistant: {
+      title: "Demander une formation",
+      step: (n, total) => `Étape ${n} sur ${total}`,
+      courseLabel: "Quelle formation ?",
+      courseErr: "Choisissez une formation.",
+      headcountLabel: "Combien de stagiaires ?",
+      headcounts: { un: "1", deux: "2", trois: "3", plus: "3 ou plus" },
+      namesLabel: "Noms des stagiaires (facultatif)",
+      namesPlaceholder: "Un nom par ligne",
+      namesOptional: "Facultatif — vous pouvez les communiquer plus tard.",
+      modeLabel: "Où se déroule la formation ?",
+      modes: { centre: "Au centre", site: "Sur site" },
+      modeErr: "Choisissez le lieu.",
+      wilayaLabel: "Wilaya du site",
+      wilayaPlaceholder: "Ex. El Tarf, Annaba…",
+      wilayaErr: "Indiquez la wilaya (2 caractères minimum).",
+      startLabel: "Quand souhaitez-vous démarrer ?",
+      starts: { tot: "Au plus tôt", mois: "Dans les prochains mois", semaine: "Une semaine précise" },
+      startWeekLabel: "Quelle semaine ?",
+      startWeekPlaceholder: "Ex. semaine du 12 janvier",
+      startErr: "Choisissez un démarrage.",
+      next: "Suivant",
+      back: "Retour",
+      submit: "Envoyer ma demande",
+      submitting: "Envoi en cours…",
+    },
   },
 
   media: {

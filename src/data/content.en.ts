@@ -977,6 +977,21 @@ export const en: Dictionary = {
       questionCta: "Write to us",
       backToCoverage: "All wilayas",
     },
+    regulation: {
+      meta: {
+        title: "Drone regulation in Algeria — FEL DRONE",
+        description: "The framework applying to drones: Official Journal no. 72 of 30 October 2025, certificate of conformity, authorisation and approval.",
+      },
+      eyebrow: "Regulation",
+      title: "The framework applying to drones.",
+      lede: "Three facts, as published. Nothing else is asserted on this page.",
+    },
+    training: {
+      meta: { title: "Drone training — FEL DRONE", description: "Drone piloting and application training." },
+      eyebrow: "Training",
+      title: "Train on drones.",
+      lede: "Each course states only what is established.",
+    },
     data: {
       eyebrow: "Company",
       meta: { title: "Personal data — FEL DRONE", description: "What the site actually collects, why, and how to ask for deletion. No trackers." },
@@ -1648,6 +1663,141 @@ export const en: Dictionary = {
       mailtoSubject: "Product request — FEL DRONE",
     },
     products: {},
+  },
+
+  /* Phase 8 — `/reglementation` (always visible) and `/formation` (FORMATION).
+     The regulation facts are the three the owner dictated, word for word, with
+     the Official Journal link; nothing is added, interpreted or extended. */
+  regulation: {
+    meta: {
+      title: "Drone regulation in Algeria — FEL DRONE",
+      description: "The framework applying to drones: Official Journal no. 72 of 30 October 2025, certificate of conformity, authorisation and approval.",
+    },
+    eyebrow: "Regulation",
+    title: "The framework applying to drones.",
+    lede: "Three facts, as published. Nothing else is asserted on this page.",
+    factsTitle: "What the framework in force states",
+    facts: [
+      {
+        title: "Official Journal no. 72 of 30 October 2025",
+        body: "Official Journal no. 72 of 30 October 2025 governs drones.",
+      },
+      {
+        title: "Certificate of conformity and authorisation",
+        body: "A certificate of conformity and an authorisation from the National Centre for Unmanned Aircraft Systems are required before importing, using or selling a drone.",
+      },
+      {
+        title: "Approval for commercial companies",
+        body: "Commercial companies need an approval, renewable every two years.",
+      },
+    ],
+    sourceLabel: "Official Journal of the Algerian Republic",
+    sourceNote: "The texts prevail. This page neither replaces nor interprets them.",
+    trainingCta: "See the training courses",
+    quoteCta: "Request a quote",
+  },
+
+  /* Phase 8 — `/formation`. `courses` is keyed by the ids declared in
+     src/data/training.ts: a course whose fields are all null shows only its
+     name, and a course with no data is not listed. */
+  training: {
+    meta: {
+      title: "Drone training — FEL DRONE",
+      description: "Drone piloting and application training: programmes, hours, places and quote requests.",
+    },
+    eyebrow: "Training",
+    title: "Train on drones.",
+    lede: "Each course states only what is established: hours, places, prerequisites, price and programme.",
+    coursesTitle: "Courses",
+    courses: {
+      complete: {
+        name: "Complete course",
+        tagline: "Piloting, safety and applications — the whole path.",
+        program: [],
+      },
+      acceleree: {
+        name: "Accelerated course",
+        tagline: "The essentials of piloting in a reduced volume.",
+        program: [],
+      },
+      "specialisation-photogrammetrie": {
+        name: "Technical specialisation — photogrammetry",
+        tagline: "Acquisition, processing and photogrammetric deliverables.",
+        program: [],
+      },
+      "specialisation-thermographie": {
+        name: "Technical specialisation — thermography",
+        tagline: "Thermal acquisition and reading of the results.",
+        program: [],
+      },
+      "specialisation-multispectral": {
+        name: "Technical specialisation — multispectral mapping",
+        tagline: "Multispectral acquisition and indices.",
+        program: [],
+      },
+      "specialisation-epandage": {
+        name: "Technical specialisation — agricultural spraying",
+        tagline: "Preparation, spraying and monitoring.",
+        program: [],
+      },
+      "specialisation-surveillance": {
+        name: "Technical specialisation — surveillance",
+        tagline: "Surveillance missions and reporting.",
+        program: [],
+      },
+      "module-cadreur": { name: "Camera operator module", tagline: "Framing and aerial images.", program: [] },
+      "module-photogrammetrie": { name: "Photogrammetry module", tagline: "Photogrammetric processing.", program: [] },
+      "module-thermographie": { name: "Thermography module", tagline: "Thermal processing.", program: [] },
+    },
+    fieldLabels: {
+      remoteHours: "Remote hours",
+      onsiteHours: "On-site hours",
+      seats: "Places",
+      prerequisites: "Prerequisites",
+      price: "Price",
+      programPdf: "Programme (PDF)",
+    },
+    seatsValue: (n) => `${n} place${n > 1 ? "s" : ""}`,
+    priceValue: (amount, currency) => `${amount} ${currency}`,
+    quoteCta: "Request a quote",
+    callbackCta: "Be called back",
+    extrasTitle: "The extras",
+    extras: [],
+    fundingTitle: "Funding",
+    fundingBody: "Funding is not established to date: no subsidy or coverage is announced here.",
+    citiesTitle: "Cities",
+    faqTitle: "Practical information",
+    faq: [],
+    noAuthorisationHelp:
+      "We do not offer help with the regulatory authorisations: this page describes the framework, it does not replace the steps to take with the authorities.",
+    emptyTitle: "No training course is published yet.",
+    emptyBody: "Tell us what you want to learn: we study the request and come back to you.",
+    assistant: {
+      title: "Request training",
+      step: (n, total) => `Step ${n} of ${total}`,
+      courseLabel: "Which course?",
+      courseErr: "Choose a course.",
+      headcountLabel: "How many trainees?",
+      headcounts: { un: "1", deux: "2", trois: "3", plus: "3 or more" },
+      namesLabel: "Trainee names (optional)",
+      namesPlaceholder: "One name per line",
+      namesOptional: "Optional — you can give them later.",
+      modeLabel: "Where does the course take place?",
+      modes: { centre: "At the centre", site: "On site" },
+      modeErr: "Choose the location.",
+      wilayaLabel: "Wilaya of the site",
+      wilayaPlaceholder: "e.g. El Tarf, Annaba…",
+      wilayaErr: "Give the wilaya (2 characters minimum).",
+      startLabel: "When would you like to start?",
+      starts: { tot: "As soon as possible", mois: "In the coming months", semaine: "A specific week" },
+      startWeekLabel: "Which week?",
+      startWeekPlaceholder: "e.g. the week of 12 January",
+      startErr: "Choose a start.",
+      next: "Next",
+      back: "Back",
+      submit: "Send my request",
+      submitting: "Sending…",
+    },
   },
 
   media: {

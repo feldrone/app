@@ -310,6 +310,8 @@ export type RoutesCopy = {
     questionCta: string;
     backToCoverage: string;
   };
+  regulation: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  training: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
   data: { meta: MetaCopy;
     eyebrow: string;
     title: string;
@@ -987,6 +989,86 @@ export type Dictionary = {
     };
     /** Per-product copy, keyed by `Product.id`. Empty while the catalogue is. */
     products: Record<string, { name: string; description: string }>;
+  };
+
+  /**
+   * Phase 8 — `/reglementation` (always visible) and `/formation` (FORMATION).
+   * The regulation facts are the three the owner dictated, word for word, with
+   * the Official Journal link; nothing is added, interpreted or extended.
+   */
+  regulation: {
+    meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    factsTitle: string;
+    facts: { title: string; body: string }[];
+    sourceLabel: string;
+    sourceNote: string;
+    trainingCta: string;
+    quoteCta: string;
+  };
+
+  /**
+   * Phase 8 — `/formation`. `courses` is keyed by the ids declared in
+   * `src/data/training.ts`; a course whose fields are all null shows only its
+   * name, and a course with no data at all is not listed.
+   */
+  training: {
+    meta: MetaCopy;
+    eyebrow: string;
+    title: string;
+    lede: string;
+    coursesTitle: string;
+    courses: Record<string, { name: string; tagline: string; program: string[] }>;
+    fieldLabels: {
+      remoteHours: string;
+      onsiteHours: string;
+      seats: string;
+      prerequisites: string;
+      price: string;
+      programPdf: string;
+    };
+    seatsValue: (n: number) => string;
+    priceValue: (amount: string, currency: string) => string;
+    quoteCta: string;
+    callbackCta: string;
+    extrasTitle: string;
+    extras: string[];
+    fundingTitle: string;
+    fundingBody: string;
+    citiesTitle: string;
+    faqTitle: string;
+    faq: { q: string; a: string }[];
+    noAuthorisationHelp: string;
+    emptyTitle: string;
+    emptyBody: string;
+    assistant: {
+      title: string;
+      step: (n: number, total: number) => string;
+      courseLabel: string;
+      courseErr: string;
+      headcountLabel: string;
+      headcounts: { un: string; deux: string; trois: string; plus: string };
+      namesLabel: string;
+      namesPlaceholder: string;
+      namesOptional: string;
+      modeLabel: string;
+      modes: { centre: string; site: string };
+      modeErr: string;
+      wilayaLabel: string;
+      wilayaPlaceholder: string;
+      wilayaErr: string;
+      startLabel: string;
+      starts: { tot: string; mois: string; semaine: string };
+      startWeekLabel: string;
+      startWeekPlaceholder: string;
+      startErr: string;
+      next: string;
+      back: string;
+      submit: string;
+      submitting: string;
+    };
   };
 
   media: MediaAlts;
