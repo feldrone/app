@@ -52,7 +52,7 @@ const services: Dictionary["services"]["list"] = [
     title: "Suivi & inspection de chantier",
     tag: "BTP & suivi",
     intro:
-      "Suivi d'avancement et inspection visuelle régulière du chantier — documentation horodatée, observations techniques, sans garantie de résultat.",
+      "Suivi d'avancement et inspection visuelle régulière du chantier, avec photos datées et observations techniques.",
     points: [
       "Suivi photographique périodique",
       "Documentation des zones sensibles",
@@ -252,7 +252,7 @@ export const fr: Dictionary = {
     phoneLabel: "ligne directe",
     whatsapp: "WhatsApp",
     whatsappMessage: "Bonjour FEL DRONE — demande d'informations",
-    figcaption: "Méthode en huit étapes, zéro improvisation — contrôle pré-vol au sol.",
+    figcaption: "Contrôle pré-vol au sol avant chaque vol.",
   },
 
   expertise: {
@@ -282,11 +282,11 @@ export const fr: Dictionary = {
 
   services: {
     eyebrow: "Nos services",
-    title: "Sept pôles, trois priorités — le reste sur devis.",
+    title: "Ce que nous faisons pour vous",
     /* C6 — thermography and agriculture are withdrawn (no thermal or
        multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
        lede names only the five services that can be ordered. */
-    lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Vente et location en appui.",
+    lede: "Nous mesurons votre terrain, suivons votre chantier et réparons vos drones. Vente et location sur demande.",
     priorityBadge: "Priorité",
     othersTitle: "Autres services",
     stepsToggle: "Comment ça fonctionne ?",
@@ -296,8 +296,8 @@ export const fr: Dictionary = {
 
   method: {
     eyebrow: "Notre méthode",
-    title: "Huit étapes, zéro improvisation",
-    lede: "De l'expression du besoin à la livraison — chaque mission suit le même cadre, cadré par devis, sans zone grise.",
+    title: "Les huit étapes d'une mission",
+    lede: "Du premier échange à la livraison, chaque mission suit les mêmes étapes.",
     aria: "Méthodologie en huit étapes",
     steps: [
       {
@@ -318,7 +318,7 @@ export const fr: Dictionary = {
       {
         n: "04",
         title: "Planification",
-        desc: "Plan de vol, autorisations, météo, briefing — huit étapes, zéro improvisation.",
+        desc: "Plan de vol, autorisations, météo et briefing.",
       },
       {
         n: "05",
@@ -609,7 +609,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact & devis",
     title: "Parlons de votre projet.",
-    lede: "Devis sur étude, selon la mission.",
+    lede: "Un devis adapté à votre mission.",
     homeQuote: "Demander un devis",
     homeWrite: "Nous écrire",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
@@ -935,18 +935,18 @@ export const fr: Dictionary = {
       eyebrow: "Devis",
       title: "Demander un devis",
       lede:
-        "Un formulaire, un seul. Renseignez la zone, la prestation et votre besoin : la demande part vers notre registre, nous revenons vers vous avec une proposition d'intervention.",
+        "Trois étapes : le service et le lieu, votre projet, vos coordonnées. Nous vous répondons avec une proposition.",
       processTitle: "Ce qui se passe ensuite",
       process: [
-        { title: "Votre demande est enregistrée", body: "Le formulaire écrit la demande dans notre registre et vous renvoie une référence." },
+        { title: "Vous recevez une référence", body: "Votre demande est enregistrée et une référence s'affiche à l'écran." },
         { title: "Nous étudions la mission", body: "Cadrage de la zone, livrable attendu, contraintes d'accès et de vol." },
-        { title: "Nous revenons vers vous", body: "Réponse par téléphone ou e-mail, puis devis sur étude — tarification selon la mission." },
+        { title: "Nous revenons vers vous", body: "Réponse par téléphone ou e-mail, avec un devis adapté à la mission." },
       ],
       asideTitle: "Besoin d'une réponse rapide ?",
       asideBody:
         "Le téléphone reste le moyen le plus direct de cadrer une mission, surtout quand la zone ou l'échéance demandent une précision immédiate.",
       asideNote:
-        "Si le formulaire n'est pas disponible, il l'affiche aussitôt et vous propose l'e-mail, WhatsApp et le téléphone : aucune demande n'est perdue.",
+        "Si l'envoi échoue, le formulaire vous le dit et vous propose l'e-mail, WhatsApp ou le téléphone.",
       backToServices: "Revoir les prestations",
     },
 

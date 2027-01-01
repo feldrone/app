@@ -1,3 +1,4 @@
+import { wilayaName } from "../lib/wilayaName";
 import {
   useCallback,
   useEffect,
@@ -771,7 +772,7 @@ export default function ProjectWizard({
           error={err("wilaya")}
           onChange={set("wilaya")}
           placeholder={ct.form.wilayaPlaceholder}
-          options={FEATURES.WILAYAS.map((w) => ({ value: w, label: w }))}
+          options={FEATURES.WILAYAS.map((w) => ({ value: w, label: wilayaName(w, dict.place.city) }))}
         />
         <fieldset>
           <legend className="mb-3 block text-[13px] font-medium text-navy-900">{t.clientType}</legend>

@@ -1,3 +1,4 @@
+import { wilayaName } from "../lib/wilayaName";
 import { Mail, Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import IntentTiles from "../components/IntentTiles";
@@ -31,13 +32,14 @@ export default function ZonePage({ slug }: { slug: string }) {
   /* matchRoute only resolves a slug present in `COVERAGE`; this is the safety
      net for a direct mount. */
   if (!zone) return null;
+  const name = wilayaName(zone.name, dict.place.city);
 
   const path = zonePath(zone.slug);
   const services = publishedServices(dict);
 
   usePageMeta({
-    title: `${t.titleFor(zone.name)} — ${company.shortName}`,
-    description: t.metaDescription(zone.name),
+    title: `${t.titleFor(name)} — ${company.shortName}`,
+    description: t.metaDescription(name),
     path,
     jsonLd: [
       serviceListNode(
@@ -50,7 +52,7 @@ export default function ZonePage({ slug }: { slug: string }) {
       breadcrumbNode([
         { name: c.home, path: "/" },
         { name: dict.routes.prestations.coverageTitle, path: PATHS.prestations },
-        { name: zone.name },
+        { name: name },
       ]),
     ],
   });
@@ -59,9 +61,9 @@ export default function ZonePage({ slug }: { slug: string }) {
     <>
       <PageHeader
         eyebrow={dict.routes.prestations.coverageTitle}
-        title={t.titleFor(zone.name)}
-        lede={t.ledeFor(zone.name)}
-        crumbs={[{ label: dict.routes.prestations.coverageTitle, to: PATHS.prestations }, { label: zone.name }]}
+        title={t.titleFor(name)}
+        lede={t.ledeFor(name)}
+        crumbs={[{ label: dict.routes.prestations.coverageTitle, to: PATHS.prestations }, { label: name }]}
       >
         <div className="mt-8">
           <IntentTiles variant="compact" />

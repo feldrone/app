@@ -63,7 +63,7 @@ export default function Contact() {
             <li className="flex items-start gap-4">
               <MessageCircle size={18} className="mt-0.5 shrink-0 text-signal-600" aria-hidden="true" />
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-[14px] text-ink transition-colors hover:text-navy-900">
-                WhatsApp
+                {dict.hero.whatsapp}
               </a>
             </li>
           </ul>

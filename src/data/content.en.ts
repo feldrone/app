@@ -43,7 +43,7 @@ const services: Dictionary["services"]["list"] = [
     title: "Site monitoring & inspection",
     tag: "Construction",
     intro:
-      "Progress monitoring and regular visual inspection of the site — time-stamped documentation and technical observations, with no guarantee of outcome.",
+      "Progress monitoring and regular visual inspection of the site, with dated photos and technical notes.",
     points: [
       "Periodic photographic monitoring",
       "Documentation of sensitive areas",
@@ -238,7 +238,7 @@ export const en: Dictionary = {
     phoneLabel: "direct line",
     whatsapp: "WhatsApp",
     whatsappMessage: "Hello FEL DRONE — information request",
-    figcaption: "Eight-step method, zero improvisation — pre-flight check on the ground.",
+    figcaption: "Pre-flight check on the ground before every flight.",
   },
 
   expertise: {
@@ -268,11 +268,11 @@ export const en: Dictionary = {
 
   services: {
     eyebrow: "Our services",
-    title: "Seven service lines, three priorities — the rest on quotation.",
+    title: "What we do for you",
     /* C6 — thermography and agriculture are withdrawn (no thermal or
        multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
        lede names only the five services that can be ordered. */
-    lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Sales and rental in support.",
+    lede: "We survey your land, monitor your site and repair your drones. Sales and rental on request.",
     priorityBadge: "Priority",
     othersTitle: "Other services",
     stepsToggle: "How does it work?",
@@ -282,8 +282,8 @@ export const en: Dictionary = {
 
   method: {
     eyebrow: "Our method",
-    title: "Eight steps, zero improvisation",
-    lede: "From the requirement to delivery — every mission follows the same framework, framed by a quotation, with no grey areas.",
+    title: "The eight steps of a mission",
+    lede: "From the first call to delivery, every mission follows the same steps.",
     aria: "Eight-step methodology",
     steps: [
       {
@@ -304,7 +304,7 @@ export const en: Dictionary = {
       {
         n: "04",
         title: "Planning",
-        desc: "Flight plan, authorisations, weather, briefing — eight steps, zero improvisation.",
+        desc: "Flight plan, authorisations, weather and briefing.",
       },
       {
         n: "05",
@@ -594,7 +594,7 @@ export const en: Dictionary = {
   contact: {
     eyebrow: "Contact & quotations",
     title: "Let's talk about your project.",
-    lede: "Quotes on study, according to the mission.",
+    lede: "A quote tailored to your mission.",
     homeQuote: "Request a quote",
     homeWrite: "Write to us",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
@@ -917,18 +917,18 @@ export const en: Dictionary = {
       eyebrow: "Quote",
       title: "Request a quote",
       lede:
-        "One form, one place. Give us the area, the service and what you need: the request is written to our register and we come back with a proposed approach.",
+        "Three steps: service and place, your project, your contact details. We reply with a proposal.",
       processTitle: "What happens next",
       process: [
-        { title: "Your request is recorded", body: "The form writes it to our register and returns a reference." },
+        { title: "You get a reference", body: "Your request is saved and a reference appears on screen." },
         { title: "We scope the mission", body: "Area, expected deliverable, access and flight constraints." },
-        { title: "We get back to you", body: "A reply by phone or e-mail, then a quote priced on study." },
+        { title: "We get back to you", body: "A reply by phone or e-mail, with a quote tailored to the mission." },
       ],
       asideTitle: "Need a quick answer?",
       asideBody:
         "The phone is still the fastest way to scope a mission, especially when the area or the deadline needs an immediate answer.",
       asideNote:
-        "If the form is unavailable it says so at once and offers e-mail, WhatsApp and the phone instead — no request is left hanging.",
+        "If sending fails, the form tells you and offers e-mail, WhatsApp or the phone.",
       backToServices: "Review the services",
     },
 

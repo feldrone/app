@@ -1,3 +1,4 @@
+import { wilayaName } from "../lib/wilayaName";
 import PageHeader from "../components/PageHeader";
 import IntentTiles from "../components/IntentTiles";
 import Reveal from "../components/Reveal";
@@ -172,7 +173,7 @@ export default function PrestationsPage() {
                     to={`/zones/${zone.slug}`}
                     className="inline-flex min-h-11 items-center border border-line-strong bg-white px-5 py-2.5 text-[13.5px] font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-paper"
                   >
-                    {zone.name}
+                    {wilayaName(zone.name, dict.place.city)}
                   </Link>
                 </li>
               ))}

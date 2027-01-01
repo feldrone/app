@@ -1,3 +1,4 @@
+import { linkLabel } from "../lib/linkLabel";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, LogIn, Menu, User, X } from "lucide-react";
@@ -158,7 +159,7 @@ export default function Header() {
               to={item.to}
               className="block px-5 py-3 text-[13px] leading-snug text-ink transition-colors hover:bg-paper hover:text-navy-900"
             >
-              {item.label}
+              {linkLabel(item.label)}
             </Link>
           </li>
         ))}
@@ -171,7 +172,7 @@ export default function Header() {
               to={item.to}
               className="block px-5 py-3 text-[12.5px] leading-snug text-ink-soft transition-colors hover:bg-paper hover:text-navy-900"
             >
-              {item.label}
+              {linkLabel(item.label)}
             </Link>
           </li>
         ))}
@@ -217,7 +218,7 @@ export default function Header() {
                 navActive(link.href) ? "bg-paper text-navy-900" : "text-ink",
               )}
             >
-              {link.label}
+              {linkLabel(link.label)}
             </Link>
             {link.key === "prestations" && (
               <ul className="border-b border-line bg-paper/60">
@@ -228,7 +229,7 @@ export default function Header() {
                       onClick={() => setOpen(false)}
                       className="block px-4 py-3 text-[14px] text-ink transition-colors hover:text-navy-900"
                     >
-                      {item.label}
+                      {linkLabel(item.label)}
                     </Link>
                   </li>
                 ))}
@@ -239,7 +240,7 @@ export default function Header() {
                       onClick={() => setOpen(false)}
                       className="block px-4 py-3 text-[14px] text-ink-soft transition-colors hover:text-navy-900"
                     >
-                      {item.label}
+                      {linkLabel(item.label)}
                     </Link>
                   </li>
                 ))}
@@ -260,7 +261,7 @@ export default function Header() {
             navActive(PATHS.join) ? "bg-paper text-navy-900" : "text-ink",
           )}
         >
-          {dict.routes.join.title}
+          {linkLabel(dict.routes.join.title)}
         </Link>
         {publishedLegalDocuments().map((document) => (
           <Link
@@ -269,7 +270,7 @@ export default function Header() {
             onClick={() => setOpen(false)}
             className="block border-b border-line py-3.5 text-[15px] font-medium text-ink-soft transition-colors hover:text-navy-900"
           >
-            {dict.legal.documents[document.id]?.title ?? dict.routes.legal.title}
+            {linkLabel(dict.legal.documents[document.id]?.title ?? dict.routes.legal.title)}
           </Link>
         ))}
       </nav>
@@ -365,7 +366,7 @@ export default function Header() {
                     current && "text-navy-900",
                   )}
                 >
-                  {link.label}
+                  {linkLabel(link.label)}
                   <span
                     className={cn(
                       "absolute right-0 -bottom-0.5 left-0 h-px origin-left scale-x-0 bg-signal-600 transition-transform duration-300 rtl:origin-right",

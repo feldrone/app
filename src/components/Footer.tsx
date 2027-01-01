@@ -1,3 +1,5 @@
+import { wilayaName } from "../lib/wilayaName";
+import { linkLabel } from "../lib/linkLabel";
 import { ArrowUp } from "lucide-react";
 import { company } from "../data/company";
 import { Link } from "../router";
@@ -67,7 +69,7 @@ export default function Footer() {
     { href: PATHS.location, label: main.location },
     { href: PATHS.boutique, label: main.boutique },
     /* One line per covered wilaya — the coverage data is the source. */
-    ...COVERAGE.map((zone) => ({ href: zonePath(zone.slug), label: zone.name })),
+    ...COVERAGE.map((zone) => ({ href: zonePath(zone.slug), label: wilayaName(zone.name, dict.place.city) })),
   ];
 
   /* Société — who the company is and how to reach it. */
@@ -134,7 +136,7 @@ export default function Footer() {
                         rel="noreferrer noopener"
                         className="text-[13.5px] transition-colors hover:text-white"
                       >
-                        {link.label}
+                        {linkLabel(link.label)}
                       </a>
                     </li>
                   ))}
@@ -170,11 +172,11 @@ export default function Footer() {
                     <li key={entry.href}>
                       {entry.external ? (
                         <a href={entry.href} rel="noreferrer noopener" className="text-[13.5px] transition-colors hover:text-white">
-                          {entry.label}
+                          {linkLabel(entry.label)}
                         </a>
                       ) : (
                         <Link to={entry.href} className="text-[13.5px] transition-colors hover:text-white">
-                          {entry.label}
+                          {linkLabel(entry.label)}
                         </Link>
                       )}
                     </li>
