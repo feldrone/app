@@ -523,38 +523,6 @@ export const en: Dictionary = {
    * duplicated here, and the Registre de Commerce number stays out of the
    * marketing flow — the band links to the legal notice instead.
    */
-  credentials: {
-    eyebrow: "Transparency",
-    title: "What we publish — and what we refuse to claim.",
-    lede: "No customer review, no rating, no logo, no statistic and no price is displayed unless it rests on a verifiable basis. Instead: the facts that can be checked — legal identity, company activities, contact details, published method.",
-    ledePartial: "Some references are published below; everything else stays absent until it rests on a verifiable basis. The checkable facts remain published: legal identity, company activities, contact details, published method.",
-    factsTitle: "Verifiable facts",
-    publishTitle: "Published, because it can be verified",
-    publish: [
-      "Legal identity and registered office — in the legal notice, at the bottom of the page",
-      "The activities of the company, as listed in the commercial register",
-      "Contact details: phone line, email, WhatsApp and the Plus Code of the office",
-      "The eight-step method and the detailed workflow of every service",
-    ],
-    refuseTitle: "Not published, for lack of a verifiable basis",
-    refuse: {
-      reviews: "Customer reviews and ratings — no published collection to date",
-      logos: "Customer or partner logos — no usage agreement",
-      stats: "Statistics, volumes, years in activity or success rates",
-      prices: "Displayed prices — pricing depends on the mission studied",
-      fleet: "Fleet and sensor specifications — no model, flight time or accuracy published without verified data",
-      certifications: "Certifications or approvals that have not been issued to the company",
-    },
-    afterTitle: "After the mission",
-    after: [
-      "Hand-over of the deliverables agreed in the quotation",
-      "Archiving of the mission data",
-      "Answers to questions about the delivered outputs, on request",
-    ],
-    legalCta: "Read the legal notice",
-    note: "This section promises no result: it describes what is published and what is not. New information is added only once it is verified.",
-  },
-
   /**
    * V13 — assisted selection. Two questions, one orientation among the SEVEN
    * existing poles (the mapping lives in `src/data/finder.ts`, never in the

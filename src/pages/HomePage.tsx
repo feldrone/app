@@ -9,7 +9,7 @@ import Services from "../components/Services";
 import Method from "../components/Method";
 import Demonstration from "../components/Demonstration";
 import Equipment from "../components/Equipment";
-import Credentials from "../components/Credentials";
+import FactsLine from "../components/FactsLine";
 import Contact from "../components/Contact";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
@@ -72,7 +72,7 @@ export default function HomePage() {
       {/* V13 — transparency band: verified facts, and the claims we refuse to
           make without evidence. It now lands directly before the conversion
           zone, which is where a credibility statement does the most work. */}
-      <Credentials />
+      <FactsLine />
       <Contact />
     </>
   );

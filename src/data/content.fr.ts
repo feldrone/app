@@ -538,38 +538,6 @@ export const fr: Dictionary = {
    * Registre de Commerce number stays out of the marketing flow: the band links
    * to the legal notice instead.
    */
-  credentials: {
-    eyebrow: "Transparence",
-    title: "Ce que nous publions — et ce que nous refusons d'affirmer.",
-    lede: "Aucun avis client, aucune note, aucun logo, aucune statistique et aucun prix ne sont affichés tant qu'ils ne reposent pas sur une base vérifiable. À la place : les faits contrôlables — identité légale, activités de la société, coordonnées, méthode publiée.",
-    ledePartial: "Des références sont publiées ci-dessous ; tout le reste demeure absent tant qu'il ne repose pas sur une base vérifiable. Les faits contrôlables restent publiés : identité légale, activités de la société, coordonnées, méthode publiée.",
-    factsTitle: "Faits vérifiables",
-    publishTitle: "Publié, parce que vérifiable",
-    publish: [
-      "Identité légale et siège social — dans les mentions légales, en bas de page",
-      "Activités de la société, telles qu'inscrites au registre de commerce",
-      "Coordonnées : ligne téléphonique, e-mail, WhatsApp et Plus Code du siège",
-      "Méthode en huit étapes et déroulé détaillé de chaque prestation",
-    ],
-    refuseTitle: "Non publié, faute de base vérifiable",
-    refuse: {
-      reviews: "Avis clients et notes — aucune collecte publiée à ce jour",
-      logos: "Logos de clients ou de partenaires — aucun accord d'utilisation",
-      stats: "Statistiques, volumes, ancienneté ou taux de réussite",
-      prices: "Prix affichés — la tarification dépend de la mission étudiée",
-      fleet: "Caractéristiques de la flotte et des capteurs — aucun modèle, autonomie ou précision publié sans donnée vérifiée",
-      certifications: "Certifications ou agréments qui n'ont pas été délivrés à la société",
-    },
-    afterTitle: "Après la mission",
-    after: [
-      "Remise des livrables convenus au devis",
-      "Archivage des données de la mission",
-      "Réponse aux questions portant sur les livrables remis, sur demande",
-    ],
-    legalCta: "Voir les mentions légales",
-    note: "Cette section ne promet aucun résultat : elle décrit ce qui est publié et ce qui ne l'est pas. Une information nouvelle n'est ajoutée qu'une fois vérifiée.",
-  },
-
   /**
    * V13 — assisted selection. Two questions, one orientation among the SEVEN
    * existing poles (mapping in `src/data/finder.ts`, never in the copy). The

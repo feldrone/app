@@ -227,12 +227,9 @@ const shape = (loc) => {
        transparency band, the assisted-selection assistant (needs, contexts and
        the one note per context) and the wilaya quick-fill suggestions. Their
        IDs are language-independent, so they are compared as values below. */
-    credPublish: d.credentials.publish.length,
     /* Phase 3 — `refuse` became an object keyed by category (reviews, logos,
        stats, prices, fleet, certifications) so a line disappears as soon as the
        owner supplies that data. The count is unchanged: still six categories. */
-    credRefuse: Object.keys(d.credentials.refuse).length,
-    credAfter: d.credentials.after.length,
     finderNeeds: d.finder.needs.length,
     finderContexts: d.finder.contexts.length,
     finderNotes: Object.keys(d.finder.contextNote).length,
@@ -277,9 +274,6 @@ if (base.team !== 3) fail(`team members: ${base.team} (expected 3)`);
    specification is verified, so claiming it as published would be false) and
    joined `refuse`, which is exactly the list of what is not published for lack
    of a verifiable basis. 5/5 → 4/6. */
-if (base.credPublish !== 4) fail(`credentials.publish: ${base.credPublish} (expected 4 since C2)`);
-if (base.credRefuse !== 6) fail(`credentials.refuse: ${base.credRefuse} (expected 6 categories since C2, object since phase 3)`);
-if (base.credAfter !== 3) fail(`credentials.after: ${base.credAfter} (expected 3)`);
 if (base.finderNeeds !== 7) fail(`finder needs: ${base.finderNeeds} (expected 7)`);
 if (base.finderContexts !== 4) fail(`finder contexts: ${base.finderContexts} (expected 4)`);
 if (base.finderNotes !== base.finderContexts)
@@ -321,7 +315,6 @@ for (const loc of ["en", "ar"]) {
     "nav", "services", "primary", "steps", "safetyStandards", "safetyNs",
     "faq", "options", "sectors", "demo",
     "equipmentGroups", "team", "alts",
-    "credPublish", "credRefuse", "credAfter", "finderNeeds", "finderContexts",
     "finderNotes", "wilayaSuggestions",
   ]) {
     if (s[key] !== base[key]) fail(`${loc}: ${key} = ${s[key]} but fr has ${base[key]}`);
@@ -349,7 +342,6 @@ for (const [loc, d] of Object.entries(dicts)) {
   if (values !== base2.wilayaValues) fail(`${loc}: wilaya suggestion values differ from fr — the register must receive canonical values`);
 }
 notes.push(`structure: ${base.nav} nav · ${base.services} services (${base.primary} primary) · ${base.steps} steps · ${base.faq} FAQ · ${base.options} form options`);
-notes.push(`V13: ${base.credPublish}/${base.credRefuse}/${base.credAfter} transparency rows · ${base.finderNeeds} finder needs · ${base.finderContexts} contexts · ${base.wilayaSuggestions} wilaya suggestions`);
 
 /* A2 — no claim of a certified or licensed pilot, in any of the three languages.
    This is the permanent form of the C6 decision: the row was removed rather than

@@ -100,32 +100,6 @@ export type ServiceOption = { value: string; label: string };
 /* number in the marketing flow.                                               */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Transparency band. The honest counterpart of a competitor's review wall:
- * FEL DRONE publishes what it can prove and states plainly what it refuses to
- * claim without evidence. Values are NOT part of this type — they come from
- * `data/company.ts` and the existing `legal`/`place` fields, so no registry
- * value is ever duplicated (or leaked into the marketing flow).
- */
-export type CredentialsCopy = {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  /** Phase 3 — the sentence used once some social proof exists: the band stops
-   *  claiming that nothing is displayed, and says what is still absent. */
-  ledePartial: string;
-  factsTitle: string;
-  publishTitle: string;
-  publish: string[];
-  refuseTitle: string;
-  /** Phase 3 — one key per category of absent proof, so a line can be dropped
-   *  as soon as the owner supplies that data (`src/data/site.ts` derives it). */
-  refuse: { reviews: string; logos: string; stats: string; prices: string; fleet: string; certifications: string };
-  afterTitle: string;
-  after: string[];
-  legalCta: string;
-  note: string;
-};
 
 /** One assisted-selection need. `id` is language-independent and is the key
  *  of the need → service mapping in `src/data/finder.ts`. */
@@ -526,7 +500,6 @@ export type Dictionary = {
   sectors: Sector[];
 
   /** V13 — transparency band (verified facts + the claims we refuse to make). */
-  credentials: CredentialsCopy;
 
   /** V13 — assisted service selection ("quelle prestation pour quel besoin ?"). */
   finder: ServiceFinderCopy;
