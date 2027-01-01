@@ -25,6 +25,7 @@ import type { Dictionary } from "../i18n/types";
 const services: Dictionary["services"]["list"] = [
   {
     slug: "topographie",
+    formula: "Orthophotos + MNT + plans",
     index: "01",
     title: "Topographie & photogrammétrie",
     tag: "Relevés",
@@ -48,6 +49,7 @@ const services: Dictionary["services"]["list"] = [
   },
   {
     slug: "suivi-chantier",
+    formula: "Photos datées + suivi des travaux",
     index: "02",
     title: "Suivi & inspection de chantier",
     tag: "BTP & suivi",
@@ -71,6 +73,7 @@ const services: Dictionary["services"]["list"] = [
   },
   {
     slug: "maintenance",
+    formula: "Diagnostic + réparation + étalonnage",
     index: "03",
     title: "Maintenance & diagnostic drone",
     tag: "Atelier",
@@ -287,6 +290,9 @@ export const fr: Dictionary = {
        multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
        lede names only the five services that can be ordered. */
     lede: "Nous mesurons votre terrain, suivons votre chantier et réparons vos drones. Vente et location sur demande.",
+    askTitle: "Un projet à confier à un drone ?",
+    ctaQuote: "Demander un devis",
+    ctaCall: "Être rappelé",
     priorityBadge: "Priorité",
     othersTitle: "Autres services",
     stepsToggle: "Comment ça fonctionne ?",
@@ -757,7 +763,7 @@ export const fr: Dictionary = {
       lede: "Un inventaire, vérifiable dans le code : chaque ligne correspond à une clé réellement écrite par le site.",
       storageTitle: "Clés enregistrées",
       storage: {
-        locale: "La langue choisie (français, anglais ou arabe), pour ne pas la redemander à chaque visite.",
+        locale: "La langue choisie (français, anglais ou arabe), gardée le temps de la visite ; chaque nouvelle visite s'ouvre en français.",
         session: "Votre session de compte (jeton d'accès), seulement si les comptes clients sont activés.",
         wizardDraft: "Le brouillon de l'assistant de devis, pour ne pas perdre une réponse en cours de saisie. Le mot de passe n'y est jamais écrit.",
         announcement: "Le fait d'avoir fermé le bandeau d'annonce, pour qu'il ne revienne pas pendant la visite.",

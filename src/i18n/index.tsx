@@ -13,8 +13,8 @@
  *   (The document title belongs to the SEO layer — `src/router/seo.ts` — which
  *   sets it per route: one owner, no race between locale and page.)
  *
- * The choice is remembered in localStorage and, on a first visit, inferred
- * from the browser language; French stays the default and is never broken.
+ * Every visit opens in French; a language picked with the switcher is kept
+ * in sessionStorage for the rest of the visit only.
  */
 import {
   createContext,
@@ -45,20 +45,20 @@ function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 }
 
-/** Stored preference → browser language → French. */
+/**
+ * French on every new visit (owner, 2027-01-01): the browser language is no
+ * longer used. A language chosen with the switcher holds for the rest of the
+ * visit (sessionStorage, so page changes and reloads keep it) and is dropped
+ * when the tab is closed: the next visit opens in French again.
+ */
 function detectLocale(): Locale {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    // Older builds stored the choice (or a browser guess) for good: forget it.
+    window.localStorage.removeItem(STORAGE_KEY);
+    const saved = window.sessionStorage.getItem(STORAGE_KEY);
     if (isLocale(saved)) return saved;
   } catch {
-    /* storage unavailable (private mode) — fall through to the browser hint */
-  }
-  const languages = typeof navigator === "undefined" ? [] : navigator.languages ?? [navigator.language];
-  for (const raw of languages) {
-    const tag = String(raw ?? "").toLowerCase();
-    if (tag.startsWith("ar")) return "ar";
-    if (tag.startsWith("en")) return "en";
-    if (tag.startsWith("fr")) return "fr";
+    /* storage unavailable (private mode): French */
   }
   return "fr";
 }
@@ -97,9 +97,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [locale, dict]);
 
   useEffect(() => {
-    // Persist only a deliberate choice (and the detected one, harmlessly).
+    // Remember the language for the rest of this visit only.
     try {
-      window.localStorage.setItem(STORAGE_KEY, locale);
+      window.sessionStorage.setItem(STORAGE_KEY, locale);
     } catch {
       /* storage unavailable — the session simply does not remember */
     }

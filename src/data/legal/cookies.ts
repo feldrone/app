@@ -31,15 +31,15 @@ export type StorageEntry = {
 /**
  * Every key the site stores, in the order the page lists them.
  *
- * `localStorage` survives a closed tab (the chosen language, the account
- * session); `sessionStorage` disappears with it (a form draft, a closed
+ * `localStorage` survives a closed tab (the account session);
+ * `sessionStorage` disappears with it (the chosen language, a form draft, a closed
  * announcement, the address to return to).
  */
 export const STORAGE_ENTRIES: StorageEntry[] = [
   {
     id: "locale",
     key: "fel-drone:locale",
-    scope: "localStorage",
+    scope: "sessionStorage",
     source: "src/i18n/index.tsx",
   },
   {

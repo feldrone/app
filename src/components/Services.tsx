@@ -3,33 +3,31 @@ import { Link } from "../router";
 import { routeForLegacyService } from "../router/routes";
 import { openWizard } from "../utils/wizard";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 import { cn } from "../utils/cn";
-import { IllustrationTag } from "./IllustrationTag";
+import { company } from "../data/company";
 import { publishedServices } from "../data/sections";
 
 /**
- * Services — the published poles as cards (owner, 2027-01-01).
+ * Services — home page (owner, 2027-01-01: « comme minutedrone.com »).
  *
- * The V14 "index" (one ruled row per pole, no photograph on the landing page)
- * read on a phone as a list of text. The cards of `main` come back — photograph,
- * number, « Priorité » label, actions aligned at the bottom of every card — with
- * the branch's copy and rules kept as they are:
+ * The section follows the presentation the owner pointed to: a centred
+ * question headline, one line, two actions (quote + call), then plain white
+ * cards — a coloured label naming the service, a headline that lists what is
+ * delivered (« A + B + C »), two lines of text, centred. No photograph on the
+ * home cards; the photographs stay on `/services` and on each service page.
  *
- *  · strings: the same dictionary fields the index used (`index`, `tag`,
- *    `title`, `intro`, `cta.label`, `priorityBadge`, `detailCta`); the point
- *    list and the method stay on `/services` and on each service page, so the
- *    card does not grow the phone's home page;
- *  · numbering: `publishedServices()` renumbers by published position, so the
- *    withdrawn poles never leave a gap (01 · 02 · 03 · 04 · 05);
- *  · photographs: the existing ones only, each with its localised alt text and
- *    the « Photo d'illustration » tag (C7) — never presented as our own work;
- *  · no « à compléter », no certification, no price;
- *  · `openWizard(apiValue)` hands the canonical French value to the API.
- *
- * Priority poles come first in a three-up row from xl, the supporting poles
- * follow; on a phone it is one column, photograph 16:9.
+ * Kept from the brand: navy / signal palette, square corners, the tick rule,
+ * Lexend + IBM Plex. Strings come from the dictionary only (`askTitle`,
+ * `ctaQuote`, `ctaCall`, `formula`, `intro`): no price, no client, no figure.
+ * The whole card opens the service page; the quote button above hands no
+ * service so the visitor picks it in the wizard.
  */
+const LABEL_TONES = [
+  "bg-navy-900 text-white",
+  "bg-signal-100 text-navy-900",
+  "bg-signal-700 text-white",
+] as const;
+
 export default function Services() {
   const dict = useDict();
   const t = dict.services;
@@ -38,28 +36,48 @@ export default function Services() {
   const secondary = list.filter((service) => service.priority !== "primary");
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-paper pt-9 pb-10 lg:py-20">
+    <section id="services" aria-labelledby="services-heading" className="bg-paper pt-10 pb-10 lg:py-24">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <SectionHeading
-          id="services-heading"
-          eyebrow={t.eyebrow}
-          title={t.title}
-          lede={t.lede}
-          className="mb-6 lg:mb-12"
-        />
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="mb-4 flex items-center justify-center gap-3 text-[13px] leading-snug font-medium text-navy-700">
+            <span className="tick-rule text-signal-600" aria-hidden="true" />
+            {t.eyebrow}
+          </p>
+          <h2
+            id="services-heading"
+            className="font-display text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.1] font-semibold tracking-[-0.022em] text-navy-900"
+          >
+            {t.askTitle}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-[16px] leading-[1.6] text-ink-soft">{t.lede}</p>
+          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={() => openWizard()}
+              className="inline-flex min-h-12 items-center justify-center bg-navy-900 px-7 text-[14px] font-medium text-white transition-colors hover:bg-navy-800 active:translate-y-px"
+            >
+              {t.ctaQuote}
+            </button>
+            <a
+              href={`tel:${company.phoneHref}`}
+              className="inline-flex min-h-12 items-center justify-center border border-navy-900 bg-white px-7 text-[14px] font-medium text-navy-900 transition-colors hover:bg-paper active:translate-y-px"
+            >
+              {t.ctaCall}
+            </a>
+          </div>
+        </Reveal>
 
         <Reveal>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3 xl:gap-7" role="list">
-            {primary.map((service) => (
+          <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-14 lg:gap-6 xl:grid-cols-3" role="list">
+            {primary.map((service, i) => (
               <li key={service.slug} className="flex">
-                <ServiceCard service={service} primary />
+                <ServiceCard service={service} tone={LABEL_TONES[i % LABEL_TONES.length]} />
               </li>
             ))}
           </ul>
-          {/* The other services: a short list, not more cards. */}
           {secondary.length > 0 ? (
-            <div className="mt-6 border-t border-line pt-5 md:mt-8">
-              <h3 className="text-[13px] font-semibold text-navy-700">{t.othersTitle}</h3>
+            <div className="mx-auto mt-8 max-w-3xl border-t border-line pt-5 lg:mt-12">
+              <h3 className="text-center text-[13px] font-semibold text-navy-700">{t.othersTitle}</h3>
               <ul className="mt-2 divide-y divide-line" role="list">
                 {secondary.map((service) => {
                   const detailRoute = routeForLegacyService(service.slug);
@@ -94,98 +112,32 @@ export default function Services() {
   );
 }
 
-function ServiceCard({
-  service,
-  primary = false,
-}: {
-  service: Dictionary["services"]["list"][number];
-  primary?: boolean;
-}) {
+function ServiceCard({ service, tone }: { service: Dictionary["services"]["list"][number]; tone: string }) {
   const dict = useDict();
-  const t = dict.services;
   const detailRoute = routeForLegacyService(service.slug);
-
-  return (
-    <article
-      className={cn(
-        "group flex w-full flex-col overflow-hidden border bg-white transition-[border-color,box-shadow] duration-300 ease-out",
-        primary
-          ? "border-line hover:border-line-strong hover:shadow-[0_24px_48px_-28px_rgba(14,31,48,0.35)]"
-          : "border-line/80 hover:border-line-strong",
-      )}
-    >
-      <div
-        className={cn(
-          "relative shrink-0 overflow-hidden bg-navy-900 md:aspect-[16/10]",
-          /* Supporting poles get a lower plate on a phone. */
-          primary ? "aspect-[2/1]" : "aspect-[5/2]",
-        )}
-      >
-        <img
-          src={service.image.src}
-          srcSet={service.image.srcSet}
-          sizes="(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw"
-          width={service.image.width}
-          height={service.image.height}
-          alt={dict.media.services[service.slug] ?? service.image.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full scale-[1.001] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
-        {/* Number + category, top start; « Priorité », top end. */}
-        <span className="absolute top-3 start-3 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy-900">
-          <span dir="ltr" className="tabular-nums">{service.index}</span>
-          <span aria-hidden="true"> — </span>
-          {service.tag}
+  const body = (
+    <>
+      <span className={cn("inline-block px-3 py-1 text-[11.5px] font-semibold tracking-[0.02em]", tone)}>
+        {service.title}
+      </span>
+      <h3 className="mt-5 font-display text-[1.35rem] leading-snug font-semibold tracking-[-0.015em] text-navy-900 sm:text-[1.5rem]">
+        {service.formula ?? service.title}
+      </h3>
+      <p className="mx-auto mt-3 max-w-sm text-[14px] leading-relaxed text-ink-soft">{service.intro}</p>
+      {detailRoute ? (
+        <span className="mt-auto inline-flex min-h-11 items-end justify-center pt-4 text-[12.5px] font-semibold text-signal-700 transition-colors group-hover:text-navy-900">
+          <span className="border-b border-current pb-0.5">{dict.routes.common.detailCta}</span>
         </span>
-        {primary ? (
-          <span className="absolute top-3 end-3 bg-signal-600 px-2 py-1 text-[11px] font-bold text-white">
-            {t.priorityBadge}
-          </span>
-        ) : null}
-        {/* C7 — the photograph illustrates the discipline, never a mission we
-            flew or equipment we own. */}
-        <IllustrationTag label={dict.media.caption} />
-      </div>
-
-      <div className="flex flex-1 flex-col p-4 sm:p-6">
-        <h3
-          className={cn(
-            "font-display leading-tight font-semibold tracking-[-0.015em] text-navy-900",
-            primary ? "text-[1.2rem] sm:text-[1.28rem]" : "text-[1.1rem] sm:text-[1.15rem]",
-          )}
-        >
-          {service.title}
-        </h3>
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft sm:mt-2">{service.intro}</p>
-
-        {/* Actions pinned to the bottom so they line up across a row. On a
-            phone they are two equal columns: « Demander une prestation » no
-            longer drops to a second line under « Voir la prestation ». */}
-        <div className="mt-auto grid grid-cols-2 items-stretch gap-2 pt-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-3 sm:pt-5">
-          {detailRoute ? (
-            <Link
-              to={detailRoute as string}
-              className="inline-flex min-h-11 items-center justify-center border border-line-strong px-3 text-center text-[12.5px] leading-tight font-semibold text-navy-900 transition-colors hover:border-navy-900 hover:text-navy-700 sm:justify-start sm:border-0 sm:border-b sm:px-0"
-            >
-              {dict.routes.common.detailCta}
-            </Link>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => openWizard(service.apiValue)}
-            className={cn(
-              "inline-flex min-h-11 items-center justify-center px-3 text-center text-[12.5px] leading-tight font-medium transition-colors duration-200 active:translate-y-px sm:ms-auto sm:px-5",
-              !detailRoute && "col-span-2",
-              primary
-                ? "bg-navy-900 text-white hover:bg-navy-800"
-                : "border border-line-strong bg-white text-navy-900 hover:border-navy-900 hover:bg-paper",
-            )}
-          >
-            {service.cta.label}
-          </button>
-        </div>
-      </div>
-    </article>
+      ) : null}
+    </>
+  );
+  const cls =
+    "group flex w-full flex-col items-center border border-line bg-white px-6 py-8 text-center shadow-[0_1px_2px_rgba(14,31,48,0.05),0_12px_28px_-18px_rgba(14,31,48,0.25)] transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_1px_2px_rgba(14,31,48,0.06),0_22px_44px_-24px_rgba(14,31,48,0.38)] sm:px-8 sm:py-10";
+  return detailRoute ? (
+    <Link to={detailRoute as string} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <article className={cls}>{body}</article>
   );
 }

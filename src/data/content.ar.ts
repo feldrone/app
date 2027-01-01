@@ -32,6 +32,7 @@ const arPlural = (n: number, forms: { one: string; two: string; few: string; man
 const services: Dictionary["services"]["list"] = [
   {
     slug: "topographie",
+    formula: "صور جوية + نموذج رقمي + مخططات",
     index: "01",
     title: "الرفع الطوبوغرافي والمسح التصويري",
     tag: "رفع مساحي",
@@ -55,6 +56,7 @@ const services: Dictionary["services"]["list"] = [
   },
   {
     slug: "suivi-chantier",
+    formula: "صور مؤرّخة + متابعة الأشغال",
     index: "02",
     title: "متابعة ومعاينة مواقع البناء",
     tag: "بناء وأشغال",
@@ -78,6 +80,7 @@ const services: Dictionary["services"]["list"] = [
   },
   {
     slug: "maintenance",
+    formula: "تشخيص + إصلاح + معايرة",
     index: "03",
     title: "صيانة الطائرات المسيّرة وتشخيصها",
     tag: "الورشة",
@@ -289,6 +292,9 @@ export const ar: Dictionary = {
        الأطياف: انظر `OWNER_SENSOR_INPUTS`)، فلا يذكر المقدّمة سوى الخدمات
        الخمس التي يمكن طلبها فعلًا. */
     lede: "نمسح أرضك، ونتابع أشغالك، ونصلح طائرتك المسيّرة. ونوفّر البيع والكراء عند الطلب.",
+    askTitle: "هل لديك مشروع يحتاج إلى طائرة مسيّرة؟",
+    ctaQuote: "طلب عرض سعر",
+    ctaCall: "اتصل بنا",
     priorityBadge: "أولوية",
     othersTitle: "خدمات أخرى",
     stepsToggle: "كيف نعمل؟",
@@ -751,7 +757,7 @@ export const ar: Dictionary = {
       lede: "جرد يمكن التحقق منه في الشيفرة: كل سطر يسمّي مفتاحًا يكتبه الموقع فعلًا.",
       storageTitle: "المفاتيح المسجَّلة",
       storage: {
-        locale: "اللغة المختارة (الفرنسية أو الإنجليزية أو العربية) حتى لا يُسأل عنها في كل زيارة.",
+        locale: "اللغة المختارة (الفرنسية أو الإنجليزية أو العربية)، تُحفظ طوال الزيارة فقط، وكل زيارة جديدة تبدأ بالفرنسية.",
         session: "جلسة حسابك (رمز الدخول)، فقط إذا كانت حسابات العملاء مفعّلة.",
         wizardDraft: "مسودة مساعد طلب العرض حتى لا تضيع إجابة قيد الكتابة. كلمة المرور لا تُكتب فيها أبدًا.",
         announcement: "كونك أغلقت شريط الإعلان، حتى لا يعود أثناء الزيارة.",

@@ -49,6 +49,8 @@ export type Service = {
   index: string;
   title: string;
   tag: string;
+  /** Home card headline: the deliverables, joined with « + » (priority poles). */
+  formula?: string;
   intro: string;
   points: string[];
   steps: string[];
@@ -445,6 +447,10 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lede: string;
+    /** Home services section: the question headline and its two actions. */
+    askTitle: string;
+    ctaQuote: string;
+    ctaCall: string;
     priorityBadge: string;
     /** Home page — heading of the short list of the other services. */
     othersTitle: string;

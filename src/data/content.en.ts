@@ -16,6 +16,7 @@ import type { Dictionary } from "../i18n/types";
 const services: Dictionary["services"]["list"] = [
   {
     slug: "topographie",
+    formula: "Orthophotos + terrain models + plans",
     index: "01",
     title: "Surveying & photogrammetry",
     tag: "Surveys",
@@ -39,6 +40,7 @@ const services: Dictionary["services"]["list"] = [
   },
   {
     slug: "suivi-chantier",
+    formula: "Dated photos + progress tracking",
     index: "02",
     title: "Site monitoring & inspection",
     tag: "Construction",
@@ -62,6 +64,7 @@ const services: Dictionary["services"]["list"] = [
   },
   {
     slug: "maintenance",
+    formula: "Diagnosis + repair + calibration",
     index: "03",
     title: "Drone maintenance & diagnostics",
     tag: "Workshop",
@@ -273,6 +276,9 @@ export const en: Dictionary = {
        multispectral sensor: see `OWNER_SENSOR_INPUTS`), so the catalogue
        lede names only the five services that can be ordered. */
     lede: "We survey your land, monitor your site and repair your drones. Sales and rental on request.",
+    askTitle: "A project that needs a drone?",
+    ctaQuote: "Request a quote",
+    ctaCall: "Call us",
     priorityBadge: "Priority",
     othersTitle: "Other services",
     stepsToggle: "How does it work?",
@@ -740,7 +746,7 @@ export const en: Dictionary = {
       lede: "An inventory that can be checked in the code: every line names a key the site really writes.",
       storageTitle: "Stored keys",
       storage: {
-        locale: "The chosen language (French, English or Arabic), so it is not asked again on every visit.",
+        locale: "The chosen language (French, English or Arabic), kept for the current visit; every new visit opens in French.",
         session: "Your account session (access token), only when client accounts are enabled.",
         wizardDraft: "The quote assistant's draft, so an answer in progress is not lost. The password is never written to it.",
         announcement: "The fact that the announcement band was closed, so it does not come back during the visit.",
