@@ -109,16 +109,17 @@ type Status = "idle" | "submitting" | "success" | "error" | "offline";
  * The account step exists only while client accounts are on (the Supabase
  * variables are set) AND the visitor is not already connected — asking someone
  * who is signed in to create a second account would be nonsense. Without the
- * variables the wizard is the seven-step journey it has always been, and it
+ * variables the wizard is three pages (service and place, project details,
+ * contact), and it
  * never requires an account: the request goes through either way.
  */
-const stepIds = (hasAccount: boolean): StepId[] =>
+const stepIds = (hasAccount: boolean): StepId[][] =>
   ACCOUNTS_ENABLED && !hasAccount
-    ? ["project", "place", "timing", "description", "budget", "email", "password", "info"]
-    : ["project", "place", "timing", "description", "budget", "email", "info"];
+    ? [["project", "place"], ["timing", "description", "budget"], ["email", "password", "info"]]
+    : [["project", "place"], ["timing", "description", "budget"], ["email", "info"]];
 
-const titleOf = (id: StepId, t: Dictionary["wizard"]) =>
-  ({ project: t.t1, place: t.t2, timing: t.t3, description: t.t4, budget: t.t5, email: t.t6, password: t.t7, info: t.t8 })[id];
+/** Title of one page of the wizard (three pages, whatever the account state). */
+const pageTitle = (index: number, t: Dictionary["wizard"]) => [t.p1, t.p2, t.p3][index] ?? t.p3;
 
 const budgetLabel = (id: string, t: Dictionary["wizard"]) =>
   id === "moins-30k"
@@ -215,7 +216,11 @@ export default function ProjectWizard({
 
   const panelRef = useRef<HTMLDivElement | null>(null);
   const openerRef = useRef<Element | null>(null);
-  const stepId = steps[Math.min(index, steps.length - 1)];
+  /* Three pages; each groups several of the former steps, whose fields and
+     validation are unchanged. */
+  const page = steps[Math.min(index, steps.length - 1)];
+  const validatePage = (v: Values) =>
+    page.reduce<Errors>((all, id) => ({ ...all, ...validateStep(id, v, t) }), {});
   const shown = inline || open;
 
   /* -- draft ---------------------------------------------------------- */
@@ -323,7 +328,7 @@ export default function ProjectWizard({
   };
 
   const goNext = () => {
-    const found = validateStep(stepId, values, t);
+    const found = validatePage(values);
     if (Object.keys(found).length > 0) {
       setErrors(found);
       return;
@@ -339,7 +344,7 @@ export default function ProjectWizard({
 
   const jumpTo = useCallback(
     (id: StepId) => {
-      const at = steps.indexOf(id);
+      const at = steps.findIndex((group) => group.includes(id));
       if (at >= 0) {
         setErrors({});
         setIndex(at);
@@ -389,7 +394,7 @@ export default function ProjectWizard({
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
-    const found = validateStep(stepId, values, t);
+    const found = validatePage(values);
     if (Object.keys(found).length > 0) {
       setErrors(found);
       return;
@@ -500,7 +505,7 @@ export default function ProjectWizard({
         <div className="py-4">
           <AlertCircle size={26} aria-hidden="true" className="text-error" />
           {status === "error" && rateLimited ? <p role="alert" className="mt-4 text-[14px] font-medium leading-7 text-error">{t.rateLimited}</p> : null}
-          <p className="mt-4 text-[14px] leading-7 text-ink-soft">{t.errorBody}</p>
+          <p role="alert" className="mt-4 text-[14px] leading-7 text-ink-soft">{t.errorBody}</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a
               href={fallbackMail()}
@@ -529,6 +534,16 @@ export default function ProjectWizard({
       );
     }
 
+    return (
+      <div className="space-y-9">
+        {page.map((id) => (
+          <div key={id}>{fieldsOf(id)}</div>
+        ))}
+      </div>
+    );
+  };
+
+  const fieldsOf = (stepId: StepId) => {
     const err = (name: keyof Values) => errors[name];
 
     if (stepId === "project") {
@@ -690,7 +705,6 @@ export default function ProjectWizard({
             onClick={() => {
               setValues((current) => ({ ...current, password: "" }));
               setErrors({});
-              setIndex((i) => Math.min(i + 1, steps.length - 1));
             }}
             className="text-[13px] font-medium text-mute underline underline-offset-4 transition-colors hover:text-navy-900"
           >
@@ -710,7 +724,6 @@ export default function ProjectWizard({
       { label: t.t3, value: values.timing.trim(), step: "timing" as StepId },
       { label: t.t4, value: values.description.trim(), step: "description" as StepId },
       { label: t.t5, value: budgetLabel(values.budget, t), step: "budget" as StepId },
-      { label: t.t6, value: values.email.trim(), step: "email" as StepId },
     ].filter((row) => row.value.length > 0);
 
     return (
@@ -880,7 +893,7 @@ export default function ProjectWizard({
               ? t.successTitle
               : status === "error" || status === "offline"
                 ? t.errorTitle
-                : titleOf(stepId, t)}
+                : pageTitle(index, t)}
           </h2>
         </div>
         {inline ? null : (
@@ -899,8 +912,8 @@ export default function ProjectWizard({
           the password step is hidden. */}
       {status === "idle" || status === "submitting" ? (
         <div className="flex gap-1 px-5 pt-4 sm:px-7" aria-hidden="true">
-          {steps.map((id, i) => (
-            <span key={id} className={cn("h-0.5 flex-1", i <= index ? "bg-navy-900" : "bg-line-strong")} />
+          {steps.map((group, i) => (
+            <span key={group.join("-")} className={cn("h-0.5 flex-1", i <= index ? "bg-navy-900" : "bg-line-strong")} />
           ))}
         </div>
       ) : null}
