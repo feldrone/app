@@ -57,11 +57,9 @@ export default function HomePage() {
       <Offers />
       <ClientLogos />
       <Reviews />
-      {/* Phase 3 — compacted: the landing page keeps every pole with its
-          reference, title, coverage line and actions; the photograph, the
-          bullet list and the unfoldable method stay on `/services` and on each
-          service page, so the phone's home does not grow by three bands. */}
-      <Services compact />
+      {/* Services as cards (photograph, number, « Priorité », aligned actions),
+          back from main; the point list and the method stay on /services. */}
+      <Services />
       <Method />
       <Demonstration />
       <Equipment />

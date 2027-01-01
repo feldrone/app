@@ -26,11 +26,11 @@ export default function TrustBar() {
   return (
     <section aria-label={t.aria} className="border-b border-line bg-paper">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        <ul className="grid grid-cols-2 gap-x-5 sm:gap-x-8 lg:grid-cols-4" role="list">
           {t.items.map((item) => (
-            <li key={item.term} className="border-b border-line py-4 last:border-b-0 sm:border-b-0 lg:py-5">
+            <li key={item.term} className="border-b border-line py-3 [&:nth-last-child(-n+2)]:border-b-0 sm:border-b-0 sm:py-4 lg:py-5">
               <p className="text-[11.5px] font-medium text-mute">{item.term}</p>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-ink">{item.value}</p>
+              <p className="mt-1 text-[12.5px] leading-snug text-ink sm:mt-1.5 sm:text-[13px] sm:leading-relaxed">{item.value}</p>
             </li>
           ))}
 

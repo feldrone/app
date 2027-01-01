@@ -25,7 +25,7 @@ export default function Offers() {
   if (items.length === 0) return null;
 
   return (
-    <section id="offres" aria-labelledby="offers-heading" className="border-b border-line bg-white py-12 lg:py-16">
+    <section id="offres" aria-labelledby="offers-heading" className="border-b border-line bg-white py-8 lg:py-16">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <h2
           id="offers-heading"
@@ -35,21 +35,23 @@ export default function Offers() {
         </h2>
 
         <Reveal>
-          <ul className="mt-7 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2" role="list">
+          <ul className="mt-5 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2 lg:mt-7" role="list">
             {items.map((item) => (
-              <li key={item.id} className="flex flex-col bg-paper p-6 lg:p-8">
+              <li key={item.id} className="flex flex-col bg-paper p-4 sm:p-5 lg:p-8">
                 <h3 className="font-display text-[1.2rem] leading-snug font-medium tracking-tight text-navy-900">
                   {item.title}
                 </h3>
-                <ul className="mt-4 space-y-2" role="list" aria-label={item.title}>
+                {/* Deliverables on one wrapping line on a phone (same strings,
+                    a list for assistive tech), stacked from lg. */}
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 lg:mt-4 lg:block lg:space-y-2" role="list" aria-label={item.title}>
                   {item.deliverables.map((line) => (
-                    <li key={line} className="flex items-baseline gap-2.5 text-[13px] leading-snug text-ink">
+                    <li key={line} className="flex items-baseline gap-2 text-[13px] leading-snug text-ink lg:gap-2.5">
                       <span className="datum mt-[7px]" aria-hidden="true" />
                       {line}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-4 lg:pt-7">
                   <button
                     type="button"
                     onClick={() => openWizard(item.service)}

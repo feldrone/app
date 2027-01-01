@@ -79,7 +79,7 @@ export default function IntentTiles({ variant = "full" }: { variant?: "full" | "
   }
 
   return (
-    <section id="demarches" aria-labelledby="intent-heading" className="border-b border-line bg-white py-12 lg:py-16">
+    <section id="demarches" aria-labelledby="intent-heading" className="border-b border-line bg-white py-8 lg:py-16">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <h2 id="intent-heading" className="font-display text-[1.45rem] leading-tight font-medium tracking-tight text-navy-900 sm:text-[1.75rem]">
           {t.title}
@@ -87,7 +87,7 @@ export default function IntentTiles({ variant = "full" }: { variant?: "full" | "
 
         <Reveal>
           <ul
-            className="mt-7 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-4 grid grid-cols-2 gap-px border border-line bg-line lg:mt-7 lg:grid-cols-3"
             role="list"
             aria-label={t.aria}
           >
@@ -99,7 +99,7 @@ export default function IntentTiles({ variant = "full" }: { variant?: "full" | "
           </ul>
         </Reveal>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-0 lg:mt-6">
           <a
             href={`tel:${company.phoneHref}`}
             className="inline-flex min-h-11 items-center gap-2 text-[13.5px] font-medium text-navy-900 transition-colors hover:text-navy-700"
@@ -129,7 +129,9 @@ function TileAction({ tile, compact = false }: { tile: Tile; compact?: boolean }
     "flex w-full items-start gap-4 text-start transition-colors duration-200 hover:bg-paper",
     compact
       ? "min-h-11 items-center gap-2.5 border border-line-strong px-4 py-2.5 text-[13px] font-medium text-navy-900 hover:border-navy-900"
-      : "px-6 py-6 lg:px-7 lg:py-7",
+      : /* Home: two columns from the phone up, icon above the title below sm,
+           so the four tiles take two short rows instead of four tall ones. */
+        "h-full flex-col gap-2 px-4 py-4 sm:flex-row sm:gap-4 sm:px-6 sm:py-6 lg:px-7 lg:py-7",
   );
   const inner = (
     <>
@@ -138,12 +140,12 @@ function TileAction({ tile, compact = false }: { tile: Tile; compact?: boolean }
         <span
           className={cn(
             "block font-display leading-snug font-medium tracking-tight text-navy-900",
-            compact ? "text-[13px]" : "text-[1.02rem]",
+            compact ? "text-[13px]" : "text-[0.95rem] sm:text-[1.02rem]",
           )}
         >
           {tile.title}
         </span>
-        {compact ? null : <span className="mt-1.5 block text-[13px] leading-relaxed text-ink-soft">{tile.line}</span>}
+        {compact ? null : <span className="mt-1 block text-[12.5px] leading-snug text-ink-soft sm:mt-1.5 sm:text-[13px] sm:leading-relaxed">{tile.line}</span>}
       </span>
     </>
   );
