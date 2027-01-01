@@ -255,7 +255,7 @@ export const fr: Dictionary = {
     phoneLabel: "ligne directe",
     whatsapp: "WhatsApp",
     whatsappMessage: "Bonjour FEL DRONE — demande d'informations",
-    figcaption: "Contrôle pré-vol au sol avant chaque vol.",
+    figcaption: "Votre terrain, vu d'en haut.",
   },
 
   expertise: {

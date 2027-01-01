@@ -391,8 +391,8 @@ if (hardCoded.length) fail(`hard-coded French in components — must come from t
 /* 8 — document shell */
 const template = read("template.html");
 if (!/lang="fr"/.test(template)) fail("template.html must keep lang=\"fr\" as the default document language");
-if (!template.includes("IBM+Plex+Sans+Arabic")) fail("template.html does not load IBM Plex Sans Arabic");
-if (!template.includes("IBM+Plex+Sans:")) fail("template.html no longer loads IBM Plex Sans");
+if (!template.includes("Noto+Sans+Arabic")) fail("template.html does not load Noto Sans Arabic");
+if (!template.includes("Open+Sans:")) fail("template.html no longer loads Open Sans");
 const i18n = read("src/i18n/index.tsx");
 for (const needle of ["documentElement", "dir", "lang", "localStorage"]) {
   if (!i18n.includes(needle)) fail(`src/i18n/index.tsx no longer handles "${needle}"`);

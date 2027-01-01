@@ -143,7 +143,7 @@ export default function Hero() {
                   alt={dict.media.hero}
                   /* The drone sits in the top fifth of 997134: keep it in the
                      wide mobile frame instead of centring on the sunset. */
-                  className="h-full w-full object-cover object-[50%_14%]"
+                  className="h-full w-full object-cover object-[50%_55%]"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"

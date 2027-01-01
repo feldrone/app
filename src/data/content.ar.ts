@@ -257,7 +257,7 @@ export const ar: Dictionary = {
     phoneLabel: "الخط المباشر",
     whatsapp: "واتساب",
     whatsappMessage: "مرحبًا FEL DRONE — طلب معلومات",
-    figcaption: "نفحص العتاد قبل كل رحلة.",
+    figcaption: "أرضك كما تبدو من الجو.",
   },
 
   expertise: {
@@ -2120,7 +2120,7 @@ export const ar: Dictionary = {
 
   media: {
     caption: "صورة توضيحية",
-    hero: "طائرة مسيّرة تحلّق فوق حقل عند غروب الشمس",
+    hero: "منظر جوي لأراضٍ زراعية وتلال عند غروب الشمس",
     control: "لقطة قريبة ليدَيْن تحملان وحدة تحكّم طائرة مسيّرة مثبّت عليها هاتف ذكي، في الهواء الطلق",
     safety: "ظلّ طيّار يمدّ يده نحو طائرة مسيّرة في الجو عند الغسق",
     services: {

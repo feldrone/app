@@ -241,7 +241,7 @@ export const en: Dictionary = {
     phoneLabel: "direct line",
     whatsapp: "WhatsApp",
     whatsappMessage: "Hello FEL DRONE — information request",
-    figcaption: "Pre-flight check on the ground before every flight.",
+    figcaption: "Your land, seen from above.",
   },
 
   expertise: {
@@ -2112,7 +2112,7 @@ export const en: Dictionary = {
 
   media: {
     caption: "Illustrative photo",
-    hero: "Drone in flight above a field at sunset",
+    hero: "Aerial view of farm plots and hills at sunset",
     control: "Close-up of hands holding a drone controller with a smartphone attached, outdoors",
     safety: "Silhouette of a pilot reaching towards a drone in flight, at dusk",
     services: {

@@ -17,7 +17,7 @@ import { publishedServices } from "../data/sections";
  * home cards; the photographs stay on `/services` and on each service page.
  *
  * Kept from the brand: navy / signal palette, square corners, the tick rule,
- * Lexend + IBM Plex. Strings come from the dictionary only (`askTitle`,
+ * Lexend wordmark. Strings come from the dictionary only (`askTitle`,
  * `ctaQuote`, `ctaCall`, `formula`, `intro`): no price, no client, no figure.
  * The whole card opens the service page; the quote button above hands no
  * service so the visitor picks it in the wizard.

@@ -3,8 +3,8 @@
 /* ------------------------------------------------------------------ */
 /* Design tokens — White-first premium corporate art direction          */
 /*                                                                      */
-/* Type: IBM Plex Sans — single superfamily (V10 direction). One family */
-/*     for UI and display, weights 400–700, no second family.           */
+/* Type: Open Sans + Noto Sans Arabic (DJI reference). One pairing     */
+/*     for UI and display, weights 400–700; Lexend only for the logo.   */
 /* Color: paper/off-white dominant, deep aviation navy as the dark      */
 /*     register, one warm signal accent used sparingly.                 */
 /* ------------------------------------------------------------------ */
@@ -13,15 +13,18 @@
      sentence, or a wilaya name inside a French one) resolves per glyph run, so
      no text is ever set in a fallback face. Arabic keeps fatāḥa/tanwīn and
      digits upright — no synthetic ligatures, no letter-spacing on Arabic. */
+  /* 2027-01-01 — type follows the DJI reference the owner chose: Open Sans
+     (dji.com's text face; its display face « Dji » is proprietary) for Latin,
+     Noto Sans Arabic (drawn to pair with Open Sans) for Arabic. */
   --font-sans:
-    "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Open Sans", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display:
-    "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Open Sans", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* The wordmark is the brand's own voice: Lexend 700 (approved final typeface),
      self-hosted via @fontsource so the lockup renders offline as well. The rest
-     of the site's type stays on the frozen IBM Plex superfamily. */
+     of the site's type uses Open Sans + Noto Sans Arabic. */
   --font-wordmark:
-    "Lexend", "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Lexend", "Open Sans", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Neutrals */
   --color-paper: #fbfaf8;
@@ -152,8 +155,8 @@ footer a:active {
      height and slightly smaller optical sizes instead of tightening. */
 html[lang="ar"] body {
   font-synthesis-weight: none;
-  /* IBM Plex Sans Arabic at 400 reads too thin on phone screens: Arabic
-     copy is set one step heavier, with the same family (identity unchanged). */
+  /* Arabic copy at 400 reads too thin on phone screens (owner feedback):
+     Noto Sans Arabic is set one step heavier. */
   font-weight: 500;
 }
 html[lang="ar"] .font-normal { font-weight: 500; }

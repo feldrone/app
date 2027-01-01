@@ -78,8 +78,12 @@ export const heroImage: Img = photo({
      company's name (ELITE POWER GROUP). 997134 (Peter Fazekas, Pexels licence)
      carries no readable name or logo: a drone in flight above a field at
      sunset, native 2:3, cropped to this slot's 4:5. */
-  id: 997134,
-  alt: "Drone en vol au-dessus d'un champ au coucher du soleil",
+  /* 2027-01-01 (later) — the owner did not like 997134. 24334982 (Julien R,
+     Pexels licence) is an aerial view of farmland and hills at sunset, taken
+     from a drone: no aircraft, no name, no logo in frame, native 4:5. It says
+     the headline (« measured from the air ») rather than showing a product. */
+  id: 24334982,
+  alt: "Vue aérienne de parcelles agricoles et de collines au coucher du soleil",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 100vw, 44vw",
 });
@@ -177,5 +181,5 @@ export const serviceImages: Record<string, Img> = {
   }),
 };
 
-/** 1200×630 crop for social preview cards — the hero frame (997134). */
-export const ogImageUrl = pexels(997134, 1200, 630);
+/** 1200×630 crop for social preview cards — the hero frame (24334982). */
+export const ogImageUrl = pexels(24334982, 1200, 630);

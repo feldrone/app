@@ -47,7 +47,7 @@ required: https://www.pexels.com/license/).
 
 | Slot | Photo ID | What the photograph shows | Pexels page |
 | --- | --- | --- | --- |
-| Hero + `og:image` | 997134 | A drone in flight above a field at sunset (Peter Fazekas) | [page](https://www.pexels.com/photo/photo-of-drone-flying-in-the-field-997134/) |
+| Hero + `og:image` | 24334982 | Aerial view of farm plots and hills at sunset, no aircraft or logo in frame (Julien R), replaces 997134 at the owner's request (2027-01-01) | [page](https://www.pexels.com/photo/drone-shot-of-a-countryside-landscape-at-sunset-24334982/) |
 | L'expertise (`control`) | 8981852 | Close-up of hands holding a drone controller with a smartphone attached, outdoors | [page](https://www.pexels.com/photo/close-up-shot-of-a-person-operating-a-drone-controller-8981852/) |
 | Sécurité & normes (`safety`) | 16469575 | Silhouette of a pilot reaching towards a drone in flight, at dusk (Dmitrii Eremin) | [page](https://www.pexels.com/photo/silhouette-of-man-with-hand-raised-to-drone-at-sunset-16469575/) |
 | Topographie | 20434945 | Aerial view of an earthworks site with a pile of stones (Raju Shrestha) | [page](https://www.pexels.com/photo/aerial-view-of-the-construction-site-with-a-pile-of-collected-stones-20434945/) |
