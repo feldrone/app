@@ -6,6 +6,7 @@ import Demonstration from "../components/Demonstration";
 import Equipment from "../components/Equipment";
 import FactsLine from "../components/FactsLine";
 import Contact from "../components/Contact";
+import Portfolio from "../components/Portfolio";
 import { useDict } from "../i18n";
 import { usePageMeta } from "../router/seo";
 
@@ -55,6 +56,8 @@ export default function HomePage() {
           the gated anchors `/#demonstration` and `/#equipement` keep their target. */}
       <Demonstration />
       <Equipment />
+      {/* Real FEL DRONE work only; renders nothing while src/data/portfolio.ts is empty. */}
+      <Portfolio />
       <Contact />
       <FactsLine />
     </>

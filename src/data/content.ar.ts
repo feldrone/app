@@ -604,6 +604,11 @@ export const ar: Dictionary = {
     seatLine: "حي 150 مسكنًا B، بلدية عين العسل، ولاية الطارف، الجزائر",
   },
 
+  portfolio: {
+    eyebrow: "أعمالنا",
+    title: "نماذج من أعمالنا",
+  },
+
   contact: {
     eyebrow: "الاتصال وعرض السعر",
     title: "لنتحدّث عن مشروعك.",

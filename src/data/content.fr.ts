@@ -606,6 +606,11 @@ export const fr: Dictionary = {
     seatLine: `${company.addressLine1}, ${company.addressLine2}, Algérie`,
   },
 
+  portfolio: {
+    eyebrow: "Réalisations",
+    title: "Exemples de nos réalisations",
+  },
+
   contact: {
     eyebrow: "Contact & devis",
     title: "Parlons de votre projet.",

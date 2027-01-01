@@ -533,6 +533,12 @@ export type Dictionary = {
     seatLine: string;
   };
 
+  /** Home page — « Nos réalisations », shown only when src/data/portfolio.ts has entries. */
+  portfolio: {
+    eyebrow: string;
+    title: string;
+  };
+
   contact: {
     eyebrow: string;
     title: string;

@@ -591,6 +591,11 @@ export const en: Dictionary = {
     seatLine: "Cité 150 Logements B, Commune of Aïn El Assel, El Tarf Province, Algeria",
   },
 
+  portfolio: {
+    eyebrow: "Our work",
+    title: "Examples of our work",
+  },
+
   contact: {
     eyebrow: "Contact & quotations",
     title: "Let's talk about your project.",
