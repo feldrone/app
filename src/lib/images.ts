@@ -74,8 +74,12 @@ export const heroImage: Img = photo({
      (2026-09-17). 33751637 is a civilian field technician preparing an aircraft
      for launch beside a utility truck, verified on its Pexels page, and it is
      natively 4:5 — this slot's ratio — so the pinned crop loses nothing. */
-  id: 33751637,
-  alt: "Technicien préparant un drone pour le décollage à côté d'un camion utilitaire, en extérieur",
+  /* 2027-01-01 — 33751637 showed a utility truck lettered with another
+     company's name (ELITE POWER GROUP). 997134 (Peter Fazekas, Pexels licence)
+     carries no readable name or logo: a drone in flight above a field at
+     sunset, native 2:3, cropped to this slot's 4:5. */
+  id: 997134,
+  alt: "Drone en vol au-dessus d'un champ au coucher du soleil",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 100vw, 44vw",
 });
@@ -88,8 +92,10 @@ export const controlImage: Img = photo({
 });
 
 export const safetyImage: Img = photo({
-  id: 34585109,
-  alt: "Vue de dessus d'un drone et de sa radiocommande posés sur une table en extérieur, prêts pour le vol",
+  /* 2027-01-01 — 34585109 showed a printed form of another company and a
+     maker logo on the controller. 16469575 is a silhouette, no mark. */
+  id: 16469575,
+  alt: "Silhouette d'un télépilote tendant la main vers un drone en vol, au crépuscule",
   ratio: [4, 5],
   sizes: "(max-width: 1023px) 92vw, 32vw",
 });
@@ -109,8 +115,11 @@ export const serviceImages: Record<string, Img> = {
     /* Was 1087180 (a small consumer drone). 34585109 is already in the
        catalogue (the safety band, not on the home page): a folding survey-class
        drone, its controller and a flight sheet on a field table. */
-    id: 34585109,
-    alt: "Vue de dessus d'un drone, de sa radiocommande et d'une fiche de vol posés sur une table en extérieur",
+    /* 2027-01-01 — 34585109 replaced (third-party name on the form, maker
+       logo on the controller). 20434945: aerial view of an earthworks site,
+       no readable name or logo. */
+    id: 20434945,
+    alt: "Vue aérienne d'un terrain en terrassement, avec un tas de pierres et une route",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
@@ -121,8 +130,10 @@ export const serviceImages: Record<string, Img> = {
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   maintenance: photo({
-    id: 32208773,
-    alt: "Homme réparant un drone à l'établi avec une pince, dans un atelier",
+    /* 2027-01-01 — 32208773 showed a third-party brand on the equipment.
+       5583091: three screwdrivers on a workbench, no mark. */
+    id: 5583091,
+    alt: "Trois tournevis posés sur un plan de travail en bois",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
@@ -130,8 +141,10 @@ export const serviceImages: Record<string, Img> = {
     /* C7 — was 442150, which is an IT technician cabling a server rack: not a
        drone photograph, and a false description of a thermal service. 3823555 is
        a quadcopter carrying an infrared camera, verified on its Pexels page. */
-    id: 3823555,
-    alt: "Drone équipé d'une caméra infrarouge en vol au-dessus d'une zone arborée",
+    /* 2027-01-01 — 3823555 showed the model name printed on the arm.
+       Service not published today; 16469575 has no mark. */
+    id: 16469575,
+    alt: "Silhouette d'un télépilote tendant la main vers un drone en vol, au crépuscule",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
@@ -142,8 +155,10 @@ export const serviceImages: Record<string, Img> = {
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
   vente: photo({
-    id: 9182739,
-    alt: "Gros plan d'un drone et de sa radiocommande posés sur une surface texturée, au coucher du soleil",
+    /* 2027-01-01 — 9182739 showed the maker logo on the controller.
+       11620150: a drone far away above fields, no readable mark. */
+    id: 11620150,
+    alt: "Drone en vol dans un ciel bleu au-dessus de champs cultivés",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
@@ -162,5 +177,5 @@ export const serviceImages: Record<string, Img> = {
   }),
 };
 
-/** 1200×630 crop for social preview cards — the hero frame (C6: 33751637). */
-export const ogImageUrl = pexels(33751637, 1200, 630);
+/** 1200×630 crop for social preview cards — the hero frame (997134). */
+export const ogImageUrl = pexels(997134, 1200, 630);

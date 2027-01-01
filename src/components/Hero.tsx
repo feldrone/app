@@ -141,7 +141,9 @@ export default function Hero() {
                   width={heroImage.width}
                   height={heroImage.height}
                   alt={dict.media.hero}
-                  className="h-full w-full object-cover"
+                  /* The drone sits in the top fifth of 997134: keep it in the
+                     wide mobile frame instead of centring on the sunset. */
+                  className="h-full w-full object-cover object-[50%_14%]"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"

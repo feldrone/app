@@ -2101,16 +2101,16 @@ export const en: Dictionary = {
 
   media: {
     caption: "Illustrative photo",
-    hero: "Field technician preparing a drone for take-off beside a utility truck, outdoors",
+    hero: "Drone in flight above a field at sunset",
     control: "Close-up of hands holding a drone controller with a smartphone attached, outdoors",
-    safety: "Top view of a drone and its controller laid out on a table outdoors, ready for flight",
+    safety: "Silhouette of a pilot reaching towards a drone in flight, at dusk",
     services: {
-      topographie: "Top view of a drone, its controller and a flight sheet on an outdoor table",
+      topographie: "Aerial view of an earthworks site, with a pile of stones and a road",
       inspection: "Drone in flight near an urban construction site",
-      maintenance: "Man repairing a drone at a workbench with pliers, in a workshop",
-      thermographie: "Drone carrying an infrared camera, in flight above a wooded area",
+      maintenance: "Three screwdrivers on a wooden workbench",
+      thermographie: "Silhouette of a pilot reaching towards a drone in flight, at dusk",
       agriculture: "Spraying drone in flight over a plot, mountains in the background",
-      vente: "Close-up of a drone and its controller on a textured surface, at sunset",
+      vente: "Drone in flight in a blue sky above cultivated fields",
       location: "Drone ready for take-off in a field at sunrise",
       prestations: "Spraying drone in flight over a cultivated plot",
     },

@@ -37,17 +37,25 @@ Every subject below was read off the photograph's own Pexels page (its
 `Description` field) and re-verified on 2026-09-17 for C7. Photo IDs in
 `src/lib/images.ts` are the single source of truth; this table mirrors them.
 
+**2027-01-01 — brand-free pass.** Every photograph that showed a readable
+company name or logo was replaced: 33751637 (a truck lettered ELITE POWER
+GROUP), 34585109 (a third-party printed form, a maker logo on the controller),
+32208773 (a brand on the equipment), 9182739 (a maker logo on the controller),
+3823555 (the model name on the arm). Each replacement was viewed at full size
+for text and logos; all are under the Pexels licence (free use, no attribution
+required: https://www.pexels.com/license/).
+
 | Slot | Photo ID | What the photograph shows | Pexels page |
 | --- | --- | --- | --- |
-| Hero + `og:image` | 33751637 | A field technician preparing a drone for launch beside a utility truck | [page](https://www.pexels.com/photo/33751637/) |
+| Hero + `og:image` | 997134 | A drone in flight above a field at sunset (Peter Fazekas) | [page](https://www.pexels.com/photo/photo-of-drone-flying-in-the-field-997134/) |
 | L'expertise (`control`) | 8981852 | Close-up of hands holding a drone controller with a smartphone attached, outdoors | [page](https://www.pexels.com/photo/close-up-shot-of-a-person-operating-a-drone-controller-8981852/) |
-| Sécurité & normes (`safety`) | 34585109 | Top view of a drone and its controller laid out on a table outdoors, ready for flight | [page](https://www.pexels.com/photo/drone-and-controller-on-outdoor-table-setup-34585109/) |
-| Topographie | 1087180 | Close-up of a drone in flight outdoors | [page](https://www.pexels.com/photo/flying-white-drone-tilt-shift-lens-photography-1087180/) |
+| Sécurité & normes (`safety`) | 16469575 | Silhouette of a pilot reaching towards a drone in flight, at dusk (Dmitrii Eremin) | [page](https://www.pexels.com/photo/silhouette-of-man-with-hand-raised-to-drone-at-sunset-16469575/) |
+| Topographie | 20434945 | Aerial view of an earthworks site with a pile of stones (Raju Shrestha) | [page](https://www.pexels.com/photo/aerial-view-of-the-construction-site-with-a-pile-of-collected-stones-20434945/) |
 | Inspection | 6165166 | Drone in flight near an urban construction site | [page](https://www.pexels.com/photo/low-angle-shot-of-a-drone-camera-flying-6165166/) |
-| Maintenance | 32208773 | Man repairing a drone at a workbench with pliers, in a workshop | [page](https://www.pexels.com/photo/man-repairs-drone-using-pliers-in-workshop-32208773/) |
-| Thermographie — **withdrawn (C6)**, slot unreferenced | 3823555 | Quadcopter carrying an infrared video camera, in flight above a wooded area | [page](https://www.pexels.com/photo/drone-flying-near-green-trees-in-forest-3823555/) |
+| Maintenance | 5583091 | Three screwdrivers on a wooden workbench (Polina Tankilevitch) | [page](https://www.pexels.com/photo/close-up-shot-of-screwdrivers-5583091/) |
+| Thermographie — **withdrawn (C6)**, slot unreferenced | 16469575 | Silhouette of a pilot reaching towards a drone in flight, at dusk | [page](https://www.pexels.com/photo/silhouette-of-man-with-hand-raised-to-drone-at-sunset-16469575/) |
 | Agriculture (+ legacy `prestations`) — **withdrawn (C6)**, slot unreferenced | 34182367 | Spraying drone in flight over a plot, mountains in the background | [page](https://www.pexels.com/photo/advanced-agricultural-drone-spraying-crops-34182367/) |
-| Vente | 9182739 | Close-up of a drone and its controller on a textured surface, at sunset | [page](https://www.pexels.com/photo/close-up-photo-of-a-dji-mavic-drone-9182739/) |
+| Vente | 11620150 | A drone in flight in a blue sky above fields (Altaf Shah) | [page](https://www.pexels.com/photo/a-drone-flying-over-the-field-under-the-blue-sky-11620150/) |
 | Location | 37288723 | Drone ready for take-off in a field at sunrise | [page](https://www.pexels.com/photo/drone-in-scenic-agricultural-landscape-at-sunrise-37288723/) |
 
 The `og:image` social card is a 1200×630 crop of the hero photograph.
