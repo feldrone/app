@@ -137,7 +137,18 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   // Back/forward: the browser owns the URL, we only mirror it.
   useEffect(() => {
-    const onPop = () => setLocation(readLocation());
+    const onPop = () => {
+      const next = readLocation();
+      /* A hash typed on the current page (`/#mentions-legales`) arrives here,
+         not through a fresh load: send it to the legal notice page too. */
+      if (next.hash === "mentions-legales" && next.path !== "/mentions-legales") {
+        window.history.replaceState({}, "", routeHref("/mentions-legales"));
+        setLocation({ path: "/mentions-legales", hash: "" });
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      setLocation(next);
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
