@@ -6,7 +6,7 @@ import { useDict } from "../i18n";
 import { visibleSectors } from "../data/prestations";
 import { COVERAGE } from "../data/coverage";
 import { publishedReviewLink, publishedSocial } from "../data/site";
-import { hasLegalDocuments, publishedLegalDocuments } from "../data/legal/documents";
+import { publishedLegalDocuments } from "../data/legal/documents";
 import { hasPosts } from "../data/blog";
 import Logo from "./Logo";
 
@@ -35,7 +35,8 @@ import Logo from "./Logo";
  * footer cannot advertise a page the site does not serve: a sector with no
  * active capability, a legal document with neither text nor PDF, a blog with no
  * article, a social network with no address and a reviews link with no address
- * simply do not appear. The guarantee sentence is rendered only while
+ * simply do not appear — and no sentence tells the visitor that a document is
+ * missing: an absent document is simply not listed. The guarantee sentence is rendered only while
  * `dict.footer.guarantee` is not null — it is null today, because no commitment
  * has been written down yet.
  */
@@ -216,9 +217,6 @@ export default function Footer() {
         {/* The seat address is a fact of the registry, not a column of links. */}
         <address className="mt-6 text-[12.5px] leading-relaxed text-white/70 not-italic">
           <p>{dict.place.seatLine}</p>
-          {!hasLegalDocuments() ? (
-            <p className="mt-2 text-white/55">{dict.legal.notSupplied}</p>
-          ) : null}
         </address>
       </div>
     </footer>
