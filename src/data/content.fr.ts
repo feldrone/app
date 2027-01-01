@@ -541,14 +541,14 @@ export const fr: Dictionary = {
   credentials: {
     eyebrow: "Transparence",
     title: "Ce que nous publions — et ce que nous refusons d'affirmer.",
-    lede: "Aucun avis client, aucune note, aucun logo, aucune statistique et aucun prix ne sont affichés tant qu'ils ne reposent pas sur une base vérifiable. À la place : les faits contrôlables — identité légale, activités déclarées, coordonnées réelles, méthode publiée.",
-    ledePartial: "Des références sont publiées ci-dessous ; tout le reste demeure absent tant qu'il ne repose pas sur une base vérifiable. Les faits contrôlables restent publiés : identité légale, activités déclarées, coordonnées réelles, méthode publiée.",
+    lede: "Aucun avis client, aucune note, aucun logo, aucune statistique et aucun prix ne sont affichés tant qu'ils ne reposent pas sur une base vérifiable. À la place : les faits contrôlables — identité légale, activités de la société, coordonnées, méthode publiée.",
+    ledePartial: "Des références sont publiées ci-dessous ; tout le reste demeure absent tant qu'il ne repose pas sur une base vérifiable. Les faits contrôlables restent publiés : identité légale, activités de la société, coordonnées, méthode publiée.",
     factsTitle: "Faits vérifiables",
     publishTitle: "Publié, parce que vérifiable",
     publish: [
       "Identité légale et siège social — dans les mentions légales, en bas de page",
-      "Activités déclarées de la société, telles qu'enregistrées",
-      "Coordonnées réelles : ligne téléphonique, e-mail, WhatsApp et Plus Code du siège",
+      "Activités de la société, telles qu'inscrites au registre de commerce",
+      "Coordonnées : ligne téléphonique, e-mail, WhatsApp et Plus Code du siège",
       "Méthode en huit étapes et déroulé détaillé de chaque prestation",
     ],
     refuseTitle: "Non publié, faute de base vérifiable",
@@ -1338,7 +1338,7 @@ export const fr: Dictionary = {
     aria: "Choisir une démarche",
     tiles: {
       service: { title: "Faire réaliser une prestation", line: "Topographie, suivi de chantier, maintenance — demande en quelques étapes." },
-      rental: { title: "Louer un drone", line: "Location d'aéronefs télépilotés, activité déclarée." },
+      rental: { title: "Louer un drone", line: "Location d'aéronefs télépilotés." },
       purchase: { title: "Acheter du matériel", line: "Drones et accessoires, commande sur demande." },
       maintenance: { title: "Faire réparer ou entretenir mon drone", line: "Diagnostic, réparation et étalonnage à l'atelier." },
       training: { title: "Me former", line: "Formation au pilotage de drone." },
@@ -1353,10 +1353,9 @@ export const fr: Dictionary = {
   trust: {
     aria: "Repères",
     items: [
-      { term: "Société enregistrée", value: "SARL — activités déclarées au registre de commerce" },
+      { term: "Société enregistrée", value: "SARL inscrite au registre de commerce" },
       { term: "Devis avant mission", value: "Le prix dépend de la mission, des livrables et des contraintes d'accès" },
       { term: "Après la mission", value: "Remise des livrables convenus au devis et archivage des données" },
-      { term: "Coordonnées publiées", value: "Ligne téléphonique, e-mail et WhatsApp réels" },
     ],
     ratingLabel: "Note Google",
     ratingCount: (n) => `${n} avis`,

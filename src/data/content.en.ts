@@ -526,14 +526,14 @@ export const en: Dictionary = {
   credentials: {
     eyebrow: "Transparency",
     title: "What we publish — and what we refuse to claim.",
-    lede: "No customer review, no rating, no logo, no statistic and no price is displayed unless it rests on a verifiable basis. Instead: the facts that can be checked — legal identity, declared activities, real contact details, published method.",
-    ledePartial: "Some references are published below; everything else stays absent until it rests on a verifiable basis. The checkable facts remain published: legal identity, declared activities, real contact details, published method.",
+    lede: "No customer review, no rating, no logo, no statistic and no price is displayed unless it rests on a verifiable basis. Instead: the facts that can be checked — legal identity, company activities, contact details, published method.",
+    ledePartial: "Some references are published below; everything else stays absent until it rests on a verifiable basis. The checkable facts remain published: legal identity, company activities, contact details, published method.",
     factsTitle: "Verifiable facts",
     publishTitle: "Published, because it can be verified",
     publish: [
       "Legal identity and registered office — in the legal notice, at the bottom of the page",
-      "The declared activities of the company, as registered",
-      "Real contact details: phone line, email, WhatsApp and the Plus Code of the office",
+      "The activities of the company, as listed in the commercial register",
+      "Contact details: phone line, email, WhatsApp and the Plus Code of the office",
       "The eight-step method and the detailed workflow of every service",
     ],
     refuseTitle: "Not published, for lack of a verifiable basis",
@@ -1320,7 +1320,7 @@ export const en: Dictionary = {
     aria: "Choose a path",
     tiles: {
       service: { title: "Have a service carried out", line: "Surveying, site monitoring, maintenance — a request in a few steps." },
-      rental: { title: "Rent a drone", line: "Remotely piloted aircraft rental, a declared activity." },
+      rental: { title: "Rent a drone", line: "Remotely piloted aircraft rental." },
       purchase: { title: "Buy equipment", line: "Drones and accessories, order on request." },
       maintenance: { title: "Have my drone repaired or serviced", line: "Diagnosis, repair and calibration in the workshop." },
       training: { title: "Get trained", line: "Drone piloting training." },
@@ -1335,10 +1335,9 @@ export const en: Dictionary = {
   trust: {
     aria: "Markers",
     items: [
-      { term: "Registered company", value: "LLC — activities declared to the commercial register" },
+      { term: "Registered company", value: "LLC listed in the commercial register" },
       { term: "Quote before the mission", value: "The price depends on the mission, the deliverables and the access constraints" },
       { term: "After the mission", value: "Hand-over of the deliverables agreed in the quote, and archiving of the data" },
-      { term: "Published contact details", value: "Real phone line, e-mail and WhatsApp" },
     ],
     ratingLabel: "Google rating",
     ratingCount: (n) => `${n} review${n === 1 ? "" : "s"}`,
@@ -2115,7 +2114,7 @@ export const en: Dictionary = {
     control: "Close-up of hands holding a drone controller with a smartphone attached, outdoors",
     safety: "Top view of a drone and its controller laid out on a table outdoors, ready for flight",
     services: {
-      topographie: "Close-up of a drone in flight outdoors",
+      topographie: "Top view of a drone, its controller and a flight sheet on an outdoor table",
       inspection: "Drone in flight near an urban construction site",
       maintenance: "Man repairing a drone at a workbench with pliers, in a workshop",
       thermographie: "Drone carrying an infrared camera, in flight above a wooded area",

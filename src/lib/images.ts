@@ -106,8 +106,11 @@ export const safetyImage: Img = photo({
 
 export const serviceImages: Record<string, Img> = {
   topographie: photo({
-    id: 1087180,
-    alt: "Gros plan d'un drone en vol en extérieur",
+    /* Was 1087180 (a small consumer drone). 34585109 is already in the
+       catalogue (the safety band, not on the home page): a folding survey-class
+       drone, its controller and a flight sheet on a field table. */
+    id: 34585109,
+    alt: "Vue de dessus d'un drone, de sa radiocommande et d'une fiche de vol posés sur une table en extérieur",
     ratio: [16, 10],
     sizes: "(max-width: 767px) 92vw, (max-width: 1279px) 45vw, 29vw",
   }),
