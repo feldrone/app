@@ -152,7 +152,13 @@ footer a:active {
      height and slightly smaller optical sizes instead of tightening. */
 html[lang="ar"] body {
   font-synthesis-weight: none;
+  /* IBM Plex Sans Arabic at 400 reads too thin on phone screens: Arabic
+     copy is set one step heavier, with the same family (identity unchanged). */
+  font-weight: 500;
 }
+html[lang="ar"] .font-normal { font-weight: 500; }
+html[lang="ar"] .font-medium { font-weight: 600; }
+html[lang="ar"] .font-semibold { font-weight: 700; }
 html[lang="ar"] :is(p, li, dd, dt, h1, h2, h3, a, button, label, input, select, textarea, span) {
   letter-spacing: normal;
 }
