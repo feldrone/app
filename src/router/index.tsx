@@ -161,6 +161,13 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   // A hard navigation to `/#services` (or a hash typed in the bar) must scroll too.
   useLayoutEffect(() => {
+    /* The legal notice was an in-page band (`#mentions-legales`) before it got
+       its own page: an old link lands there instead of on nothing. */
+    if (location.hash === "mentions-legales" && location.path !== "/mentions-legales") {
+      window.history.replaceState({}, "", routeHref("/mentions-legales"));
+      setLocation({ path: "/mentions-legales", hash: "" });
+      return;
+    }
     if (location.hash) window.requestAnimationFrame(() => scrollToTarget(location.hash, false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

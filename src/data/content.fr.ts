@@ -288,6 +288,7 @@ export const fr: Dictionary = {
        lede names only the five services that can be ordered. */
     lede: "Topographie & photogrammétrie, suivi & inspection de chantier, maintenance & diagnostic drone en priorité. Vente et location en appui.",
     priorityBadge: "Priorité",
+    othersTitle: "Autres services",
     stepsToggle: "Comment ça fonctionne ?",
     coverageLabel: (service) => `Ce que couvre ${service}`,
     list: services,
@@ -340,6 +341,16 @@ export const fr: Dictionary = {
         desc: "Livraison des livrables convenus et archivage.",
       },
     ],
+    summary: {
+      title: "Comment se déroule une mission",
+      phases: [
+        { steps: "01–02", title: "Votre besoin", desc: "Vous décrivez le projet. Nous vérifions la faisabilité technique et réglementaire." },
+        { steps: "03–04", title: "Devis et plan de vol", desc: "Un devis selon la mission et les livrables, puis le plan de vol et les autorisations." },
+        { steps: "05–06", title: "Sur le terrain", desc: "Contrôle pré-vol au sol, puis vol supervisé." },
+        { steps: "07–08", title: "Vos données", desc: "Traitement, contrôle qualité, livraison des livrables convenus et archivage." },
+      ],
+      detailLink: "Voir les huit étapes",
+    },
   },
 
   demonstration: {
@@ -599,6 +610,8 @@ export const fr: Dictionary = {
     eyebrow: "Contact & devis",
     title: "Parlons de votre projet.",
     lede: "Devis sur étude, selon la mission.",
+    homeQuote: "Demander un devis",
+    homeWrite: "Nous écrire",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
     whatsappNote: "Message pré-rempli selon le service et la wilaya",
     whatsappMessage: (service, wilaya) =>
@@ -1203,6 +1216,15 @@ export const fr: Dictionary = {
       eyebrow: "Informations légales",
       title: "Document.",
       lede: "Le texte fourni par la société, sans clause ajoutée.",
+    },
+    legalNotice: {
+      meta: {
+        title: "Mentions légales — FEL DRONE",
+        description: "Dénomination, forme juridique, registre de commerce, siège et contact de SARL FEL DRONE.",
+      },
+      eyebrow: "Informations légales",
+      title: "Mentions légales",
+      lede: "L'identité légale de la société.",
     },
 
     notFound: {

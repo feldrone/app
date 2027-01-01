@@ -1,10 +1,5 @@
 import Hero from "../components/Hero";
 import AnnouncementBanner from "../components/AnnouncementBanner";
-import IntentTiles from "../components/IntentTiles";
-import TrustBar from "../components/TrustBar";
-import Offers from "../components/Offers";
-import ClientLogos from "../components/ClientLogos";
-import Reviews from "../components/Reviews";
 import Services from "../components/Services";
 import Method from "../components/Method";
 import Demonstration from "../components/Demonstration";
@@ -46,34 +41,22 @@ export default function HomePage() {
 
   return (
     <>
+      {/* The home page, kept short (at most eight phone screens): the opening
+          and the quote button, the services (three priority cards and a short
+          list of the others), the method in four phases with a link to the
+          eight steps, then contact and one line of verifiable facts. The other
+          bands live on their own pages (`/services`, `/a-propos`, `/contact`,
+          `/mentions-legales`); none was deleted from the site. */}
       <Hero />
-      {/* Phase 3 — under the opening: the closable announcement (only with a
-          supplied sentence), the intent tiles, the trust bar, the two offers,
-          then the client logos and the reviews, both of which render nothing
-          until the owner supplies them. */}
       <AnnouncementBanner />
-      <IntentTiles />
-      <TrustBar />
-      <Offers />
-      <ClientLogos />
-      <Reviews />
-      {/* Services as cards (photograph, number, « Priorité », aligned actions),
-          back from main; the point list and the method stay on /services. */}
       <Services />
-      <Method />
+      <Method variant="summary" />
+      {/* Both render nothing until verified data exists (C2); they stay here so
+          the gated anchors `/#demonstration` and `/#equipement` keep their target. */}
       <Demonstration />
       <Equipment />
-      {/* C4 — the leadership band is no longer on the landing page. The owner's
-          brief: "full leadership only on /a-propos". /a-propos already carried
-          the complete version — every member, role, note and the footnote — so
-          this removed a duplicate rather than content, and took the tallest
-          single band off the phone's home page. The `#direction` anchor moved
-          with it (see router/routes.ts). */}
-      {/* V13 — transparency band: verified facts, and the claims we refuse to
-          make without evidence. It now lands directly before the conversion
-          zone, which is where a credibility statement does the most work. */}
-      <FactsLine />
       <Contact />
+      <FactsLine />
     </>
   );
 }

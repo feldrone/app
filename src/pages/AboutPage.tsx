@@ -3,6 +3,7 @@ import PageHeader from "../components/PageHeader";
 import { openWizard } from "../utils/wizard";
 import Reveal from "../components/Reveal";
 import Safety from "../components/Safety";
+import Method from "../components/Method";
 import Expertise from "../components/Expertise";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
@@ -207,6 +208,7 @@ export default function AboutPage() {
           the dark footer. `#securite` and `#expertise` moved with the content,
           and the nav entries now point at `/a-propos#securite` and
           `/a-propos#expertise`. */}
+      <Method />
       <Safety />
       <Expertise />
     </>

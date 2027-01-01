@@ -3,7 +3,7 @@ import { I18nProvider, useI18n } from "./i18n";
 import { RouterProvider, useRouter } from "./router";
 import { PATHS } from "./router/routes";
 import Header from "./components/Header";
-import LegalNotice from "./components/LegalNotice";
+import LegalNoticePage from "./pages/LegalNoticePage";
 import Footer from "./components/Footer";
 import MobileActionDock from "./components/MobileActionDock";
 import WizardHost from "./components/WizardHost";
@@ -146,6 +146,8 @@ function RouteView() {
       return <MonEspacePage />;
     case "data":
       return <DataPage />;
+    case "legalNotice":
+      return <LegalNoticePage />;
     case "admin":
       return <AdminPage />;
     case "notFound":
@@ -162,7 +164,6 @@ function Shell() {
       <main id="main" tabIndex={-1} className="outline-none">
         <RouteView />
       </main>
-      <LegalNotice />
       <Footer />
       {/* V13 — the conversion action stays one tap away on a phone. Rendered
           after the footer and below the mobile sheet in stacking order

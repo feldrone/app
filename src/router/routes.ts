@@ -56,6 +56,7 @@ export type RouteName =
   | "post"
   | "cookies"
   | "legal"
+  | "legalNotice"
   | "login"
   | "forgot"
   | "reset"
@@ -135,6 +136,8 @@ export const PATHS = {
   reset: "/nouveau-mot-de-passe",
   account: "/mon-espace",
   data: "/donnees-personnelles",
+  /** The full legal notice (formerly a band above every footer). */
+  legalNotice: "/mentions-legales",
   /** Phase 2 — private register. Deliberately absent from `allPaths()`, so it
    *  never reaches `public/sitemap.xml`; the page also asks for `noindex`. */
   admin: "/admin",
@@ -264,6 +267,7 @@ export function allPaths(): string[] {
     PATHS.contact,
     PATHS.about,
     PATHS.data,
+    PATHS.legalNotice,
   ];
 }
 
@@ -291,6 +295,7 @@ export function matchRoute(path: string): RouteMatch {
   if (path === PATHS.devis) return { name: "devis", path };
   if (path === PATHS.contact) return { name: "contact", path };
   if (path === PATHS.about) return { name: "about", path };
+  if (path === PATHS.legalNotice) return { name: "legalNotice", path };
   if (path === PATHS.prestations) return { name: "prestations", path };
   if (path.startsWith("/prestations/")) {
     const slug = path.slice("/prestations/".length);

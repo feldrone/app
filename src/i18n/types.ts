@@ -356,6 +356,8 @@ export type RoutesCopy = {
   post: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
   cookies: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
   legal: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
+  /** `/mentions-legales` — the full legal notice, on its own page. */
+  legalNotice: { meta: MetaCopy; eyebrow: string; title: string; lede: string };
 
   /**
    * Phase 9 — client accounts. Published only while the Supabase variables
@@ -444,6 +446,8 @@ export type Dictionary = {
     title: string;
     lede: string;
     priorityBadge: string;
+    /** Home page — heading of the short list of the other services. */
+    othersTitle: string;
     stepsToggle: string;
     coverageLabel: (service: string) => string;
     list: Service[];
@@ -455,6 +459,13 @@ export type Dictionary = {
     lede: string;
     aria: string;
     steps: MethodStep[];
+    /** Home page — the eight steps grouped in four phases, with a link to the
+     *  full list on `/a-propos#methode`. `steps` names the step numbers. */
+    summary: {
+      title: string;
+      phases: { steps: string; title: string; desc: string }[];
+      detailLink: string;
+    };
   };
 
   demonstration: {
@@ -526,6 +537,9 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     lede: string;
+    /** Home page — the two links that replace the form there. */
+    homeQuote: string;
+    homeWrite: string;
     plusCode: (code: string) => string;
     whatsappNote: string;
     whatsappMessage: (service: string, wilaya: string) => string;

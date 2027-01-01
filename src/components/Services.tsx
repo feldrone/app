@@ -56,14 +56,37 @@ export default function Services() {
               </li>
             ))}
           </ul>
+          {/* The other services: a short list, not more cards. */}
           {secondary.length > 0 ? (
-            <ul className="mt-4 grid grid-cols-1 gap-4 md:mt-5 md:grid-cols-2 md:gap-5 xl:mt-7 xl:grid-cols-3 xl:gap-7" role="list">
-              {secondary.map((service) => (
-                <li key={service.slug} className="flex">
-                  <ServiceCard service={service} />
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6 border-t border-line pt-5 md:mt-8">
+              <h3 className="text-[13px] font-semibold text-navy-700">{t.othersTitle}</h3>
+              <ul className="mt-2 divide-y divide-line" role="list">
+                {secondary.map((service) => {
+                  const detailRoute = routeForLegacyService(service.slug);
+                  return (
+                    <li key={service.slug} className="flex min-h-12 items-center justify-between gap-4 py-2">
+                      {detailRoute ? (
+                        <Link
+                          to={detailRoute as string}
+                          className="text-[15px] font-medium text-navy-900 underline-offset-4 hover:underline"
+                        >
+                          {service.title}
+                        </Link>
+                      ) : (
+                        <span className="text-[15px] font-medium text-navy-900">{service.title}</span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => openWizard(service.apiValue)}
+                        className="inline-flex min-h-11 shrink-0 items-center text-[12.5px] font-semibold text-signal-700 hover:text-navy-900"
+                      >
+                        {service.cta.label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           ) : null}
         </Reveal>
       </div>

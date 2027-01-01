@@ -179,12 +179,12 @@ export default function Footer() {
                       )}
                     </li>
                   ))}
-                  {/* The legal notice stays an anchor on the page that carries it. */}
+                  {/* The full legal notice has its own page. */}
                   {column.title === t.columns.legal ? (
                     <li>
-                      <a href="#mentions-legales" className="text-[13.5px] transition-colors hover:text-white">
+                      <Link to={PATHS.legalNotice} className="text-[13.5px] transition-colors hover:text-white">
                         {t.legalLink}
-                      </a>
+                      </Link>
                     </li>
                   ) : null}
                 </ul>

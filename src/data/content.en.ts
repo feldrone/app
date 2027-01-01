@@ -274,6 +274,7 @@ export const en: Dictionary = {
        lede names only the five services that can be ordered. */
     lede: "Surveying & photogrammetry, site monitoring & inspection, drone maintenance & diagnostics first. Sales and rental in support.",
     priorityBadge: "Priority",
+    othersTitle: "Other services",
     stepsToggle: "How does it work?",
     coverageLabel: (service) => `What ${service} covers`,
     list: services,
@@ -326,6 +327,16 @@ export const en: Dictionary = {
         desc: "Delivery of the agreed deliverables, and archiving.",
       },
     ],
+    summary: {
+      title: "How a mission runs",
+      phases: [
+        { steps: "01–02", title: "Your need", desc: "You describe the project. We check technical and regulatory feasibility." },
+        { steps: "03–04", title: "Quote and flight plan", desc: "A quote based on the mission and deliverables, then the flight plan and permits." },
+        { steps: "05–06", title: "On site", desc: "Pre-flight check on the ground, then a supervised flight." },
+        { steps: "07–08", title: "Your data", desc: "Processing, quality check, delivery of the agreed deliverables and archiving." },
+      ],
+      detailLink: "See the eight steps",
+    },
   },
 
   demonstration: {
@@ -584,6 +595,8 @@ export const en: Dictionary = {
     eyebrow: "Contact & quotations",
     title: "Let's talk about your project.",
     lede: "Quotes on study, according to the mission.",
+    homeQuote: "Request a quote",
+    homeWrite: "Write to us",
     plusCode: (code) => `Plus Code ${code} — Aïn El Assel`,
     whatsappNote: "Pre-filled message according to service and wilaya",
     whatsappMessage: (service, wilaya) =>
@@ -1185,6 +1198,15 @@ export const en: Dictionary = {
       eyebrow: "Legal information",
       title: "Document.",
       lede: "The text the company supplied, with no clause added.",
+    },
+    legalNotice: {
+      meta: {
+        title: "Legal notice — FEL DRONE",
+        description: "Company name, legal form, trade register, registered office and contact of SARL FEL DRONE.",
+      },
+      eyebrow: "Legal information",
+      title: "Legal notice",
+      lede: "The legal identity of the company.",
     },
 
     notFound: {

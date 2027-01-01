@@ -56,7 +56,7 @@ export default function Hero() {
     <section
       id="accueil"
       aria-label={hero.aria}
-      className="hero-stage relative overflow-hidden bg-paper pb-14 pt-[calc(var(--header-h)+2.5rem)] md:pb-20 md:pt-[calc(var(--header-h)+4rem)] lg:pb-28 lg:pt-[calc(var(--header-h)+6.5rem)]"
+      className="hero-stage relative overflow-hidden bg-paper pb-10 pt-[calc(var(--header-h)+1.75rem)] md:pb-20 md:pt-[calc(var(--header-h)+4rem)] lg:pb-28 lg:pt-[calc(var(--header-h)+6.5rem)]"
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-x-12 gap-y-10 px-6 md:gap-y-14 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-7">
@@ -169,24 +169,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div
-        data-i="6"
-        className="mx-auto mt-10 max-w-[1400px] border-t border-line px-6 md:mt-16 lg:mt-20 lg:px-12"
-      >
-        <dl className="grid grid-cols-1 gap-x-10 gap-y-5 py-7 sm:grid-cols-2 md:gap-y-8 md:py-9 lg:grid-cols-4">
-          {dict.sectors.map((sector) => (
-            <div key={sector.label}>
-              <dt className="flex items-center gap-3 text-[13.5px] font-semibold text-navy-900">
-                <span className="tick-rule text-signal-600" aria-hidden="true" />
-                {sector.label}
-              </dt>
-              <dd className="mt-2 text-[13px] leading-snug text-ink-soft ps-[54px]">
-                {sector.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   );
 }

@@ -17,20 +17,13 @@ import { useDict } from "../i18n";
  *
  * V11: the eight steps and every caption come from the active dictionary.
  *
- * A4: this band also carries the landing page's compact safety note — three short
- * lines and a link to the full band on `/a-propos`, in existing wording only. It
- * sits here rather than in a band of its own because steps 04 and 05 are the two
- * standards in practice; see the comment at the strip.
+ * The full list lives on `/a-propos#methode`, right before the safety band; the
+ * home page shows the four-phase summary below (`variant="summary"`).
  */
-export default function Method() {
+export default function Method({ variant = "full" }: { variant?: "full" | "summary" }) {
   const dict = useDict();
   const t = dict.method;
-  /* A4 — the compact safety note that closes this band reuses the safety band's
-     own wording and the navigation's own label for it, so nothing below is new
-     copy: `safety.eyebrow`, the two standard labels, and the nav entry that
-     already points at `/a-propos#securite`. */
-  const safety = dict.safety;
-  const safetyLink = dict.nav.links.find((link) => link.href === "/a-propos#securite");
+  if (variant === "summary") return <MethodSummary />;
 
   return (
     <section
@@ -72,47 +65,41 @@ export default function Method() {
           </div>
         </div>
 
-        {/* A4 — the compact safety note, back on the landing page at the owner's
-            request: at most three short lines and a link to the full band. It
-            closes this band instead of opening one of its own, because the two
-            standards that remain are exactly what steps 04 and 05 above implement
-            — the formalised flight plan and the pre-flight check — so the note
-            points at the register rather than repeating it.
+      </div>
+    </section>
+  );
+}
 
-            Every word is existing dictionary copy: `safety.eyebrow`, the two
-            standard labels, and the navigation's own label for
-            `/a-propos#securite`. No new sentence, and no claim of a certified or
-            licensed pilot — `scripts/check-i18n.mjs` and harness section Y both
-            fail on one, in the dictionaries and in what a visitor can read.
-
-            Deliberately no `id`: `#securite` belongs to the band on `/a-propos`
-            alone, so an older `/#securite` link must keep resolving to nothing
-            here rather than to a summary of the thing it asked for. */}
-        <div className="mt-10 border-t border-line pt-6 md:mt-14 md:pt-8">
-          <p className="flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium text-navy-700">
-            <span className="tick-rule text-signal-600" aria-hidden="true" />
-            {safety.eyebrow}
-          </p>
-          <div className="mt-4 flex flex-wrap items-baseline gap-x-7 gap-y-3">
-            {safety.standards.map((item) => (
-              <p key={item.n} className="flex items-baseline gap-2.5 text-[14px] leading-snug text-ink">
-                {/* Clause designation, held LTR in Arabic exactly as the dark band does. */}
-                <span dir="ltr" className="font-display text-[13px] font-medium tracking-wide text-signal-700">
-                  {item.n}
-                </span>
-                {item.label}
+/**
+ * Home page — the eight steps grouped in four phases, then a link to the full
+ * list on `/a-propos#methode`. Keeps `id="methode"`, so `/#methode` still lands
+ * on the method.
+ */
+function MethodSummary() {
+  const dict = useDict();
+  const t = dict.method;
+  return (
+    <section id="methode" aria-labelledby="methode-heading" className="bg-white py-10 md:py-16 lg:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
+        <SectionHeading id="methode-heading" eyebrow={t.eyebrow} title={t.summary.title} className="mb-6 lg:mb-10" />
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" aria-label={t.aria}>
+          {t.summary.phases.map((phase, index) => (
+            <li key={phase.steps} className="border border-line bg-paper p-4 sm:p-5">
+              <p className="flex items-center gap-2 text-[12px] font-semibold text-signal-700">
+                <span dir="ltr" className="tabular-nums">{index + 1}</span>
+                <span className="text-mute font-normal" dir="ltr">({phase.steps})</span>
               </p>
-            ))}
-            {safetyLink ? (
-              <Link
-                to={safetyLink.href}
-                className="inline-flex min-h-11 items-center border-b border-line-strong pb-0.5 text-[12.5px] font-semibold text-navy-900 transition-colors hover:border-signal-600 hover:text-signal-700"
-              >
-                {safetyLink.label}
-              </Link>
-            ) : null}
-          </div>
-        </div>
+              <h3 className="mt-1 text-[15.5px] leading-snug font-semibold text-navy-900">{phase.title}</h3>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-ink-soft">{phase.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <Link
+          to="/a-propos#methode"
+          className="mt-5 inline-flex min-h-11 items-center border-b border-line-strong text-[13px] font-semibold text-navy-900 transition-colors hover:border-signal-600 hover:text-signal-700"
+        >
+          {t.summary.detailLink}
+        </Link>
       </div>
     </section>
   );
