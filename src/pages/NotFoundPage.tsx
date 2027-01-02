@@ -1,4 +1,4 @@
-import { ArrowRight, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { Link } from "../router";
 import { PATHS } from "../router/routes";
 import { useDict } from "../i18n";
@@ -30,11 +30,11 @@ export default function NotFoundPage({ path }: { path: string }) {
     <section aria-labelledby="notfound-heading" className="bg-paper pt-[calc(var(--header-h)+4rem)] pb-24 lg:pt-[calc(var(--header-h)+6rem)] lg:pb-32">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="max-w-3xl">
-          <p className="flex flex-wrap items-center gap-3 text-[11px] font-medium tracking-[0.24em] text-mute uppercase sm:text-[12px]">
-            <span className="h-px w-8 bg-signal-600" aria-hidden="true" />
+          <p className="flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium text-navy-700">
+            <span className="tick-rule text-signal-600" aria-hidden="true" />
             {t.code}
           </p>
-          <h1 id="notfound-heading" className="mt-5 font-display text-[2.2rem] leading-[1.08] font-medium tracking-tight text-navy-900 sm:text-[3rem]">
+          <h1 id="notfound-heading" className="mt-5 font-display text-[clamp(2rem,4.4vw,2.9rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-navy-900">
             {t.title}
           </h1>
           <p className="mt-7 text-[15.5px] leading-relaxed text-ink-soft">{t.body}</p>
@@ -46,14 +46,11 @@ export default function NotFoundPage({ path }: { path: string }) {
                 to={link.to}
                 className={
                   link.primary
-                    ? "group inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white shadow-[0_16px_32px_-18px_rgba(14,31,48,0.65)] transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
+                    ? "inline-flex items-center gap-2 bg-navy-900 px-6 py-3.5 text-[13px] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-navy-800 active:translate-y-px"
                     : "inline-flex items-center gap-2 border border-line-strong px-6 py-3.5 text-[13px] font-medium tracking-wide text-navy-900 transition-colors hover:border-navy-900 hover:bg-white"
                 }
               >
                 {link.label}
-                {link.primary && (
-                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
-                )}
               </Link>
             ))}
           </div>

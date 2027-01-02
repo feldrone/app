@@ -43,7 +43,7 @@ function Wordmark({
   const common = {
     y: baseline,
     fill: ink,
-    fontFamily: "var(--font-wordmark, 'Lexend', 'IBM Plex Sans')",
+    fontFamily: "var(--font-wordmark, 'Lexend', 'Open Sans')",
     fontWeight: 700,
     fontSize: type.size,
     lengthAdjust: "spacing" as const,

@@ -1,63 +1,213 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Route list — kept in sync by hand with `allPaths()` in src/router/routes.ts
+
+  Phase 8 (2026-12-30): `/reglementation` is listed — the legal framework exists
+  whatever the company's answers are. `/formation` is NOT listed: FORMATION is
+  answered "non", so `allPaths()` omits it and the address answers with `/`. It
+  comes back here the day the capability is switched on.
+
+  Phase 10 (2026-12-30): three URLs added — `/rejoindre` (the pilot network),
+  `/recrutement` (openings and the spontaneous application) and `/cookies` (what
+  the browser really keeps). Twenty-three URLs, matching `allPaths()`.
+  `/blog` and `/blog/[id]` are NOT listed and must not be added by hand while
+  `POSTS` in src/data/blog.ts is empty, and neither are `/cgu`, `/cgv`,
+  `/conditions-location` and `/renonciation` while the four documents in
+  src/data/legal/documents.ts carry neither text nor PDF: `allPaths()` publishes
+  them the day the data exists, and until then those addresses answer with `/`.
+
+  Phase 9 (2026-12-30): `/connexion`, `/mot-de-passe-oublie`,
+  `/nouveau-mot-de-passe` and `/mon-espace` are NOT listed and must not be added
+  by hand. They exist only while the Supabase variables are set
+  (`ACCOUNTS_ENABLED` in src/lib/accounts.ts), they ask for `noindex`, and a
+  private space is not a page to crawl. `allPaths()` omits them today, so the
+  count below stays in step with the route table either way.
+
   (V12 introduced the service, quote, contact and about routes). Only real,
   public pages belong here: the 404 view is noindex and is not listed.
+
+  C6 (2026-09-17): `/services/thermographie` and `/services/agriculture` are NOT
+  listed and must not be re-added by hand. The owner answered "no" to
+  `THERMAL_SENSOR` and `MULTISPECTRAL_SENSOR`, so both services are withdrawn:
+  `allPaths()` filters them out, and an older URL answers with the catalogue and
+  replaces the address (see `matchRoute` in src/router/routes.ts). Listing them
+  here would ask a crawler to index a page that no longer exists. They return to
+  this file by flipping one boolean in `OWNER_SENSOR_INPUTS`
+  (src/data/sections.ts) and re-running the build — nine URLs, not eleven.
+
+  `lastmod` (V13) is the date the rendered output of the route last changed, not
+  a rolling "today": every URL below changed together in the competitive upgrade
+  (transparency band, assisted selection, service sheet, quote-form quick-fill
+  and per-route structured data). Update it per URL on the next content change —
+  a lastmod that always reads "today" is worse than none, because crawlers stop
+  trusting it.
+
+  Phase 7 (2026-12-30): `/boutique` added (BOUTIQUE = oui). `/boutique/[id]` is
+  NOT listed and must not be added by hand while `PRODUCTS` in
+  src/data/products.ts is empty: `allPaths()` publishes a sheet the day a product
+  exists, and until then that address answers with `/boutique`.
+
+  Phase 6 (2026-12-30): `/location` added (LOCATION = oui). `/location/drones`
+  and `/location/[id]` are NOT listed and must not be added by hand while
+  `FLEET` in src/data/fleet.ts is empty: `allPaths()` publishes them the day a
+  drone exists, and until then those addresses answer with `/location`.
+
+  Phase 5 (2026-12-30): `/support` added — a public page, reachable from the
+  main menu as soon as its route exists (`mainNav()` in src/data/site.ts).
+
+  Phase 4 (2026-12-30): six URLs added — `/prestations` and the three sectors
+  that publish at least three prestations (construction-btp, mines-carrieres,
+  immobilier), `/guide`, and `/zones/el-tarf`. The other three sectors
+  (audiovisuel-medias, agriculture-viticulture, industrie-logistique) are NOT
+  listed and must not be added by hand: every prestation they carry needs a
+  capability the owner answered "non" to, so `visibleSectors()` hides them and
+  their address answers with `/services`. They return to this file by switching
+  PHOTO_VIDEO / CAPTEUR_MULTISPECTRAL / INSPECTION_INDUSTRIELLE on in
+  src/data/features.ts — the same rule `allPaths()` applies.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.feldrone.dz/</loc>
+    <loc>https://feldrone.vercel.app/</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services</loc>
+    <loc>https://feldrone.vercel.app/services</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/topographie</loc>
+    <loc>https://feldrone.vercel.app/services/topographie</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/inspection</loc>
+    <loc>https://feldrone.vercel.app/services/inspection</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/maintenance</loc>
+    <loc>https://feldrone.vercel.app/services/maintenance</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/thermographie</loc>
+    <loc>https://feldrone.vercel.app/services/vente-location</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/services/agriculture</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.feldrone.dz/services/vente-location</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.feldrone.dz/devis</loc>
+    <loc>https://feldrone.vercel.app/prestations</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/contact</loc>
+    <loc>https://feldrone.vercel.app/prestations/construction-btp</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.feldrone.dz/a-propos</loc>
+    <loc>https://feldrone.vercel.app/prestations/mines-carrieres</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/prestations/immobilier</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/guide</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/support</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/location</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/boutique</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/rejoindre</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/recrutement</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/cookies</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/zones/el-tarf</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/devis</loc>
+    <lastmod>2026-09-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/contact</loc>
+    <lastmod>2026-09-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/a-propos</loc>
+    <lastmod>2026-09-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/reglementation</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/donnees-personnelles</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://feldrone.vercel.app/mentions-legales</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

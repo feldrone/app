@@ -8,6 +8,11 @@ import { cn } from "../utils/cn";
  * the page lede. Keeping one component means every route opens with the same
  * rhythm — the same measure, the same type scale, the same clearance under the
  * fixed header — instead of each page inventing its own top block.
+ *
+ * V14: the eyebrow keeps the tick rule instead of the dash + tracked capitals,
+ * and the H1 joins the one type scale the whole site now uses
+ * (clamp 2rem → 3.1rem, semibold, -0.03em) so a route page opens with the same
+ * voice as the landing hero rather than a smaller, lighter cut.
  */
 export default function PageHeader({
   eyebrow,
@@ -65,11 +70,11 @@ export default function PageHeader({
         </nav>
 
         <div className="max-w-4xl">
-          <p className="flex flex-wrap items-center gap-3 text-[11px] font-medium tracking-[0.24em] text-mute uppercase sm:text-[12px]">
-            <span className="h-px w-8 bg-signal-600" aria-hidden="true" />
+          <p className="flex flex-wrap items-center gap-3 text-[13px] leading-snug font-medium text-navy-700">
+            <span className="tick-rule text-signal-600" aria-hidden="true" />
             {eyebrow}
           </p>
-          <h1 className="mt-5 font-display text-[2rem] leading-[1.1] font-medium tracking-tight text-navy-900 sm:text-[2.6rem] lg:text-[3rem]">
+          <h1 className="mt-5 font-display text-[clamp(2rem,4.4vw,3.1rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-navy-900">
             {title}
           </h1>
           {lede && <p className="mt-6 max-w-3xl text-[15.5px] leading-relaxed text-ink-soft sm:text-[16.5px]">{lede}</p>}

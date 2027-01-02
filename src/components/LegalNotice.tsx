@@ -16,7 +16,7 @@ import { useDict } from "../i18n";
 function Term({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-mute">
+      <dt className="text-[12px] font-medium text-mute">
         {term}
       </dt>
       <dd className="mt-1 text-[13.5px] leading-relaxed text-ink-soft">{children}</dd>
@@ -33,12 +33,12 @@ export default function LegalNotice() {
     <section
       id="mentions-legales"
       aria-labelledby="legal-heading"
-      className="scroll-mt-24 border-t border-line bg-paper py-14 lg:py-16"
+      className="scroll-mt-24 border-t border-line bg-paper py-10 md:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-5xl px-6 lg:px-12">
         <h2
           id="legal-heading"
-          className="text-[12px] font-semibold uppercase tracking-[0.2em] text-navy-900"
+          className="font-display text-[13px] font-semibold tracking-[-0.01em] text-navy-900"
         >
           {t.heading}
         </h2>
@@ -63,7 +63,7 @@ export default function LegalNotice() {
             </a>
           </Term>
           <div className="sm:col-span-2 lg:col-span-3">
-            <dt className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-mute">
+            <dt className="text-[12px] font-medium text-mute">
               {t.activities}
             </dt>
             <dd className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">

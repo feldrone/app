@@ -137,7 +137,18 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   // Back/forward: the browser owns the URL, we only mirror it.
   useEffect(() => {
-    const onPop = () => setLocation(readLocation());
+    const onPop = () => {
+      const next = readLocation();
+      /* A hash typed on the current page (`/#mentions-legales`) arrives here,
+         not through a fresh load: send it to the legal notice page too. */
+      if (next.hash === "mentions-legales" && next.path !== "/mentions-legales") {
+        window.history.replaceState({}, "", routeHref("/mentions-legales"));
+        setLocation({ path: "/mentions-legales", hash: "" });
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      setLocation(next);
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -161,6 +172,13 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   // A hard navigation to `/#services` (or a hash typed in the bar) must scroll too.
   useLayoutEffect(() => {
+    /* The legal notice was an in-page band (`#mentions-legales`) before it got
+       its own page: an old link lands there instead of on nothing. */
+    if (location.hash === "mentions-legales" && location.path !== "/mentions-legales") {
+      window.history.replaceState({}, "", routeHref("/mentions-legales"));
+      setLocation({ path: "/mentions-legales", hash: "" });
+      return;
+    }
     if (location.hash) window.requestAnimationFrame(() => scrollToTarget(location.hash, false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -169,11 +187,20 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   const isActive = useCallback(
     (to: string) => {
-      const target = normalizePath(to.split("#")[0] || "/", BASE);
-      if (target === "/") return location.path === "/";
-      return location.path === target || location.path.startsWith(`${target}/`);
+      const [pathPart, hashPart] = to.split("#");
+      const target = normalizePath(pathPart || "/", BASE);
+      const onRoute =
+        target === "/" ? location.path === "/" : location.path === target || location.path.startsWith(`${target}/`);
+      if (!onRoute) return false;
+      // B3: a link to `/#section` is not "the active route". Stripping the hash
+      // made every section link match the landing page at once, which is how
+      // the header came to mark all six as current. A hash now has to match the
+      // router's own hash — and scroll position, which no router can know, is
+      // the caller's business (the header's scroll-spy owns it).
+      if (hashPart) return location.hash === hashPart;
+      return true;
     },
-    [location.path],
+    [location.path, location.hash],
   );
 
   const value = useMemo<RouterValue>(

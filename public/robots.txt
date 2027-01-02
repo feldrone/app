@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.feldrone.dz/sitemap.xml
+Sitemap: https://feldrone.vercel.app/sitemap.xml

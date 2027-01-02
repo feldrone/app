@@ -10,12 +10,15 @@
  *  · nothing is invented — descriptions restate what the page actually says;
  *  · the canonical URL is the real path on the production domain;
  *  · the structured data in `template.html` (Organization) stays truthful and
- *    is not duplicated per route;
+ *    is not duplicated per route — V13 adds the *route's own* node (FAQPage,
+ *    ItemList, Service, BreadcrumbList) through `src/router/jsonld.ts`, which
+ *    references that one Organization by `@id` instead of re-declaring it;
  *  · `og:image` keeps the existing, real photograph — no fake social card.
  */
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { company } from "../data/company";
 import { useI18n } from "../i18n";
+import { applyJsonLd, type JsonLdNode } from "./jsonld";
 
 const SITE_NAME = "FEL DRONE";
 
@@ -43,12 +46,26 @@ export type PageMeta = {
   path: string;
   /** 404 and other non-indexable views. */
   noindex?: boolean;
+  /**
+   * V13 — the route's own structured data. Omitted (or empty) on views that
+   * must not advertise anything, such as the 404.
+   */
+  jsonLd?: JsonLdNode[];
 };
 
-export function usePageMeta({ title, description, path, noindex }: PageMeta) {
+export function usePageMeta({ title, description, path, noindex, jsonLd }: PageMeta) {
   const { locale } = useI18n();
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
   const canonical = `${company.url.replace(/\/+$/, "")}${path === "/" ? "/" : path}`;
+
+  /* The node array a page passes is a fresh literal on every render, so it
+     cannot be a dependency: the serialized form is the stable key, and the ref
+     hands the effect the current nodes without re-parsing. Everything here is
+     idempotent (`applyJsonLd` compares before writing), so StrictMode's double
+     effect and repeated renders never duplicate the script tag. */
+  const nodesRef = useRef<JsonLdNode[]>(jsonLd ?? []);
+  nodesRef.current = noindex ? [] : jsonLd ?? [];
+  const jsonLdKey = JSON.stringify(nodesRef.current);
 
   // Layout effect: the head is correct before the first paint of the new route.
   useLayoutEffect(() => {
@@ -77,7 +94,10 @@ export function usePageMeta({ title, description, path, noindex }: PageMeta) {
       }
       if (link.getAttribute("href") !== canonical) link.setAttribute("href", canonical);
     }
-  }, [fullTitle, description, canonical, noindex]);
+
+    // A non-indexable view carries no structured data either.
+    applyJsonLd(nodesRef.current);
+  }, [fullTitle, description, canonical, noindex, jsonLdKey]);
 
   // The OG locale follows the reading language (the URL does not carry it).
   useEffect(() => {
